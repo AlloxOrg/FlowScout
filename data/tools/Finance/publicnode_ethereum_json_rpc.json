@@ -1,0 +1,50 @@
+{
+  "tool_name": "PublicNode Ethereum JSON-RPC",
+  "tool_description": "Read the latest Ethereum mainnet block height using read-only eth_blockNumber; result is hexadecimal.",
+  "title": "PublicNode Ethereum JSON-RPC",
+  "home_url": "https://ethereum.publicnode.com/",
+  "api_list": [
+    {
+      "name": "eth_blockNumber",
+      "api_description": "Read the latest Ethereum mainnet block height using read-only eth_blockNumber; result is hexadecimal.",
+      "required_parameters": [
+        {
+          "name": "jsonrpc",
+          "type": "string",
+          "description": "Native jsonrpc parameter; preserve the documented type."
+        },
+        {
+          "name": "id",
+          "type": "integer",
+          "description": "Native id parameter; preserve the documented type."
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "description": "Native method parameter; preserve the documented type.",
+          "enum": [
+            "eth_blockNumber"
+          ]
+        },
+        {
+          "name": "params",
+          "type": "array",
+          "description": "Native params parameter; preserve the documented type.",
+          "items": {},
+          "maxItems": 0
+        }
+      ],
+      "optional_parameters": [],
+      "url": "https://ethereum-rpc.publicnode.com",
+      "method": "POST",
+      "documentation_url": "https://ethereum.publicnode.com/",
+      "reconstruction_source": "public API observation; exact snapshot replay",
+      "description": "Read the latest Ethereum mainnet block height using read-only eth_blockNumber; result is hexadecimal."
+    }
+  ],
+  "provenance": {
+    "kind": "supplementary_public_api",
+    "retrieved_at": "2026-11-10T06:40:01.259763+00:00",
+    "documentation_url": "https://ethereum.publicnode.com/"
+  }
+}

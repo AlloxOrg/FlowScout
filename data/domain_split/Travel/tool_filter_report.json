@@ -1,0 +1,8 @@
+{
+  "criterion": "Attributable nonerror recorded observations in the frozen snapshot for every catalog endpoint",
+  "catalog_sha256": "4d2cfeda4e37d86592eeca217d684aeba2895f6f5d4da3c7b5d4dd16ff750424",
+  "usable_apis": 126,
+  "usable_providers": 36,
+  "not_a_live_availability_check": true,
+  "parameter_schema": "Recorded argument names and provider-supported JSON types; corrections are listed in recovery_manifest.json"
+}

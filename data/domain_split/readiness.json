@@ -1,0 +1,202 @@
+{
+  "Finance": {
+    "opt": {
+      "exists": true,
+      "queries": 450,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 450,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 450,
+      "missing_or_invalid_references": 0
+    },
+    "dev": {
+      "exists": true,
+      "queries": 184,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 184,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 184,
+      "missing_or_invalid_references": 0
+    },
+    "test_seen_query": {
+      "exists": true,
+      "queries": 280,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 280,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 280,
+      "missing_or_invalid_references": 0
+    },
+    "test_unseen_tool": {
+      "exists": true,
+      "queries": 280,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 280,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 280,
+      "missing_or_invalid_references": 0
+    }
+  },
+  "Sports": {
+    "opt": {
+      "exists": true,
+      "queries": 247,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 247,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 247,
+      "missing_or_invalid_references": 0
+    },
+    "dev": {
+      "exists": true,
+      "queries": 97,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 97,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 97,
+      "missing_or_invalid_references": 0
+    },
+    "test_seen_query": {
+      "exists": true,
+      "queries": 152,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 152,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 152,
+      "missing_or_invalid_references": 0
+    },
+    "test_unseen_tool": {
+      "exists": true,
+      "queries": 152,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 152,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 152,
+      "missing_or_invalid_references": 0
+    }
+  },
+  "Travel": {
+    "opt": {
+      "exists": true,
+      "queries": 204,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 204,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 204,
+      "missing_or_invalid_references": 0
+    },
+    "dev": {
+      "exists": true,
+      "queries": 83,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 83,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 83,
+      "missing_or_invalid_references": 0
+    },
+    "test_seen_query": {
+      "exists": true,
+      "queries": 133,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 133,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 133,
+      "missing_or_invalid_references": 0
+    },
+    "test_unseen_tool": {
+      "exists": true,
+      "queries": 133,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 133,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 133,
+      "missing_or_invalid_references": 0
+    }
+  },
+  "Weather": {
+    "opt": {
+      "exists": true,
+      "queries": 83,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 83,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 83,
+      "missing_or_invalid_references": 0
+    },
+    "dev": {
+      "exists": true,
+      "queries": 33,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 33,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 33,
+      "missing_or_invalid_references": 0
+    },
+    "test_seen_query": {
+      "exists": true,
+      "queries": 50,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 50,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 50,
+      "missing_or_invalid_references": 0
+    },
+    "test_unseen_tool": {
+      "exists": true,
+      "queries": 50,
+      "record_schema_ready": true,
+      "paper_ready": false,
+      "error": null,
+      "evaluation_ready": true,
+      "exact_replay_covered_records": 50,
+      "paper_ready_reason": "Reconstructed weakly supervised dataset, not the original manually validated paper release",
+      "reference_records": 50,
+      "missing_or_invalid_references": 0
+    }
+  }
+}

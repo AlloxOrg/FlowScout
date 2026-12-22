@@ -1,0 +1,30 @@
+{
+  "tool_name": "Wikidata City Facts",
+  "tool_description": "Read a Wikidata city entity by entity_id. P1082 statements give population with point-in-time qualifiers; preserve references, dates, ranks and administrative boundaries. Wikidata CC0.",
+  "title": "Wikidata City Facts",
+  "home_url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+  "api_list": [
+    {
+      "name": "Entity Data",
+      "api_description": "Read a Wikidata city entity by entity_id. P1082 statements give population with point-in-time qualifiers; preserve references, dates, ranks and administrative boundaries. Wikidata CC0.",
+      "required_parameters": [
+        {
+          "name": "entity_id",
+          "type": "string",
+          "description": "Native entity_id parameter; preserve the documented type."
+        }
+      ],
+      "optional_parameters": [],
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/{entity_id}.json",
+      "method": "GET",
+      "documentation_url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+      "reconstruction_source": "public API observation; exact snapshot replay",
+      "description": "Read a Wikidata city entity by entity_id. P1082 statements give population with point-in-time qualifiers; preserve references, dates, ranks and administrative boundaries. Wikidata CC0."
+    }
+  ],
+  "provenance": {
+    "kind": "supplementary_public_api",
+    "retrieved_at": "2026-11-10T06:39:58.791996+00:00",
+    "documentation_url": "https://www.wikidata.org/wiki/Wikidata:Data_access"
+  }
+}

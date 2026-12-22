@@ -1,0 +1,2448 @@
+[
+  {
+    "category_name": "Sports",
+    "tool_name": "Bet-at-Home",
+    "api_name": "Matches",
+    "tool_description": "Games and pre-game Odds for Bet-at-Home.",
+    "api_description": "Latest matches by Bet-at-Home",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Bet-at-Home",
+    "api_name": "Odds",
+    "tool_description": "Games and pre-game Odds for Bet-at-Home.",
+    "api_description": "Latest Odds by Bet-at-Home",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Betcity",
+    "api_name": "Matches",
+    "tool_description": "Games and pre-game Odds for Betcity",
+    "api_description": "Latest matches by Betcity",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Betcity",
+    "api_name": "Odds",
+    "tool_description": "Games and pre-game Odds for Betcity",
+    "api_description": "Latest Odds by Betcity",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Betigolo Predictions",
+    "api_name": "Sample predictions",
+    "tool_description": "The Betigolo Predictions API is a powerful tool that provides probability estimates for various sports events, such as football, basketball, and baseball. It can be used for sports betting with EV+ to help users make informed decisions about their bets. The API is easy to use and can be integrated into sports betting applications with the help of detailed documentation and code examples provided by Rapid API. With the Betigolo Predictions API, users can access accurate and up-to-date probabil...",
+    "api_description": "Get a list of a sample of matches of the previous day, including predictions for many markets.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Betigolo Tips",
+    "api_name": "Premium History",
+    "tool_description": "Historical results here: https://www.betigolo.com/tips_silver.php\n\nThe Betigolo Tips API is a powerful tool that provides EV+ tips for football matches, based on machine Learning algorithms predictions to helping users make informed decisions about their bets. The API is easy to use and can be integrated into sports betting applications with the help of detailed documentation and code examples provided by Rapid API. With the Betigolo Tips API, users can access accurate and up-to-date tips for...",
+    "api_description": "Historical result of Premium Tips in past 30 days",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Betmaster",
+    "api_name": "Matches",
+    "tool_description": "Games and pre-game Odds for Betmaster",
+    "api_description": "Latest Matches by Betmaster",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Betmaster",
+    "api_name": "Odds",
+    "tool_description": "Games and pre-game Odds for Betmaster",
+    "api_description": "Latest Odds by Betmaster.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Bildbet",
+    "api_name": "Matches",
+    "tool_description": "Games and pre-game Odds for Bildbet",
+    "api_description": "Latest Matches for Bildbet",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Bildbet",
+    "api_name": "Odds",
+    "tool_description": "Games and pre-game Odds for Bildbet",
+    "api_description": "Latest Odds for Bildbet",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cbet",
+    "api_name": "Matches",
+    "tool_description": "Games and pre-game Odds for Cbet",
+    "api_description": "Latest Matches for Cbet",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cbet",
+    "api_name": "Odds",
+    "tool_description": "Games and pre-game Odds for Cbet",
+    "api_description": "Latest Odds for Cbet",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Chillybets",
+    "api_name": "Matches",
+    "tool_description": "Games and pre-game Odds for Chillybets",
+    "api_description": "Latest Matches for Chillybets",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Chillybets",
+    "api_name": "Odds",
+    "tool_description": "Games and pre-game Odds for Chillybets",
+    "api_description": "Latest Odds for Chillybets",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricbuzz Cricket",
+    "api_name": "matches/get-leanback",
+    "tool_description": "This API helps to query for live cricket scores, commentary, latest cricket news and editorials, schedules of upcoming matches, rankings, stats, records, etc",
+    "api_description": "Get match leanback",
+    "required_parameters": [
+      {
+        "name": "matchid",
+        "type": "integer",
+        "description": "The value of matchId field returned in …/matches/list, …/schedules/list, …/series/get-matches, …/teams/get-schedules, …/teams/get-results, …/venues/get-matches endpoints.",
+        "example_value": "40381"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricbuzz Cricket",
+    "api_name": "schedules/list",
+    "tool_description": "This API helps to query for live cricket scores, commentary, latest cricket news and editorials, schedules of upcoming matches, rankings, stats, records, etc",
+    "api_description": "List scheduled matches",
+    "required_parameters": [
+      {
+        "name": "type",
+        "type": "string",
+        "description": "One of the followings : `international`|`league`|`domestic`|`women`",
+        "example_value": "international"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "lasttime",
+        "type": "integer",
+        "description": "For paging purpose, leave empty to load the first page, or an Epoch timestamp value in milliseconds (Ex : 1640883600000) to load the next page. You are interested in the 'startDt' field returned right in this endpoint."
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricbuzz Cricket",
+    "api_name": "series/get-news",
+    "tool_description": "This API helps to query for live cricket scores, commentary, latest cricket news and editorials, schedules of upcoming matches, rankings, stats, records, etc",
+    "api_description": "Get news by series",
+    "required_parameters": [
+      {
+        "name": "seriesid",
+        "type": "integer",
+        "description": "The value of id field returned in …/series/list or …/series/list-archives endpoints.",
+        "example_value": "3636"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricbuzz Cricket",
+    "api_name": "series/get-players",
+    "tool_description": "This API helps to query for live cricket scores, commentary, latest cricket news and editorials, schedules of upcoming matches, rankings, stats, records, etc",
+    "api_description": "Get players by squad and series",
+    "required_parameters": [
+      {
+        "name": "squadid",
+        "type": "integer",
+        "description": "The value of squadId field returned in …/series/get-squads endpoint",
+        "example_value": "15826"
+      },
+      {
+        "name": "seriesid",
+        "type": "integer",
+        "description": "The value of id field returned in …/series/list or …/series/list-archives endpoints.",
+        "example_value": "3718"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricbuzz Cricket",
+    "api_name": "series/get-stats",
+    "tool_description": "This API helps to query for live cricket scores, commentary, latest cricket news and editorials, schedules of upcoming matches, rankings, stats, records, etc",
+    "api_description": "Get stats",
+    "required_parameters": [
+      {
+        "name": "seriesid",
+        "type": "integer",
+        "description": "The value of id field returned in …/series/list or …/series/list-archives endpoints.",
+        "example_value": "3718"
+      },
+      {
+        "name": "statstype",
+        "type": "string",
+        "description": "The value of 'value' field returned in …/series/get-stats-filter endpoint",
+        "example_value": "mostRuns"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricbuzz Cricket",
+    "api_name": "series/get-venues",
+    "tool_description": "This API helps to query for live cricket scores, commentary, latest cricket news and editorials, schedules of upcoming matches, rankings, stats, records, etc",
+    "api_description": "Get venues by series",
+    "required_parameters": [
+      {
+        "name": "seriesid",
+        "type": "integer",
+        "description": "\nThe value of id field returned in …/series/list or …/series/list-archives endpoints.",
+        "example_value": "3718"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricbuzz Cricket",
+    "api_name": "series/list",
+    "tool_description": "This API helps to query for live cricket scores, commentary, latest cricket news and editorials, schedules of upcoming matches, rankings, stats, records, etc",
+    "api_description": "List series",
+    "required_parameters": [
+      {
+        "name": "type",
+        "type": "string",
+        "description": "One of the followings : `international`|`league`|`domestic`|`women`",
+        "example_value": "international"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricbuzz Cricket",
+    "api_name": "teams/get-news",
+    "tool_description": "This API helps to query for live cricket scores, commentary, latest cricket news and editorials, schedules of upcoming matches, rankings, stats, records, etc",
+    "api_description": "Get news by team",
+    "required_parameters": [
+      {
+        "name": "teamid",
+        "type": "integer",
+        "description": "The value of teamId field returned in …/teams/list endpoint",
+        "example_value": "2"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricbuzz Cricket",
+    "api_name": "teams/list",
+    "tool_description": "This API helps to query for live cricket scores, commentary, latest cricket news and editorials, schedules of upcoming matches, rankings, stats, records, etc",
+    "api_description": "List teams",
+    "required_parameters": [
+      {
+        "name": "type",
+        "type": "string",
+        "description": "`international`|`league`|`domestic`|`women`",
+        "example_value": "international"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricket Live Data",
+    "api_name": "Fixtures",
+    "tool_description": "Fixtures, Results, and scorecards for the worlds most popular cricket tournaments",
+    "api_description": "Lists next 50 fixtures across all series'",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricket Live Data",
+    "api_name": "Fixtures By Date",
+    "tool_description": "Fixtures, Results, and scorecards for the worlds most popular cricket tournaments",
+    "api_description": "Lists fixtures for a given date",
+    "required_parameters": [
+      {
+        "name": "date",
+        "type": "string",
+        "description": "",
+        "example_value": "2020-09-21"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricket Live Data",
+    "api_name": "Fixtures By Series",
+    "tool_description": "Fixtures, Results, and scorecards for the worlds most popular cricket tournaments",
+    "api_description": "Lists Fixtures and Results for a given tournament.",
+    "required_parameters": [
+      {
+        "name": "series_id",
+        "type": "integer",
+        "description": "",
+        "example_value": "606"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricket Live Data",
+    "api_name": "Match Scorecard",
+    "tool_description": "Fixtures, Results, and scorecards for the worlds most popular cricket tournaments",
+    "api_description": "Lists full scorecard (updated live) for a given match id.",
+    "required_parameters": [
+      {
+        "name": "match_id",
+        "type": "integer",
+        "description": "",
+        "example_value": "2432999"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricket Live Data",
+    "api_name": "Results",
+    "tool_description": "Fixtures, Results, and scorecards for the worlds most popular cricket tournaments",
+    "api_description": "Lists last 50 Results across all series'",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricket Live Data",
+    "api_name": "Results By Date",
+    "tool_description": "Fixtures, Results, and scorecards for the worlds most popular cricket tournaments",
+    "api_description": "Lists results for given date",
+    "required_parameters": [
+      {
+        "name": "date",
+        "type": "string",
+        "description": "",
+        "example_value": "2020-09-20"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Cricket Live Data",
+    "api_name": "Series",
+    "tool_description": "Fixtures, Results, and scorecards for the worlds most popular cricket tournaments",
+    "api_description": "Lists available cricket series' to query",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Dafabet",
+    "api_name": "Matches",
+    "tool_description": "Games and pre-game Odds for Dafabet",
+    "api_description": "Latest Matches for Dafabet",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Dafabet",
+    "api_name": "Odds",
+    "tool_description": "Games and pre-game Odds for Dafabet",
+    "api_description": "Latest Odds for Dafabet",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Dreambet",
+    "api_name": "Matches",
+    "tool_description": "Games and pre-game Odds for Dreambet",
+    "api_description": "Latest Matches for Dreambet",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Dreambet",
+    "api_name": "Odds",
+    "tool_description": "Games and pre-game Odds for Dreambet",
+    "api_description": "Latest Odds for Dreambet",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "F1 Race Schedule",
+    "api_name": "Race List",
+    "tool_description": "This API provides the user with up-to-date dates and timings for all the races in the ongoing F1 season.",
+    "api_description": "Lists down all the races in the schedule",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "F1 Race Schedule",
+    "api_name": "Select Race based on ID",
+    "tool_description": "This API provides the user with up-to-date dates and timings for all the races in the ongoing F1 season.",
+    "api_description": "Returns the race using the ID used in the database for each individual race.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "string",
+        "description": "",
+        "example_value": "6141c76615d27e0de553b9d7"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "F1 Race Schedule",
+    "api_name": "Select Race based on Race Number",
+    "tool_description": "This API provides the user with up-to-date dates and timings for all the races in the ongoing F1 season.",
+    "api_description": "Returns the details for the race based on the race number for the track in the F1 season.",
+    "required_parameters": [
+      {
+        "name": "race_no",
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FDJ",
+    "api_name": "Matches",
+    "tool_description": "Games and pre-game Odds for FDJ",
+    "api_description": "Latest Matches for FDJ",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FDJ",
+    "api_name": "Odds",
+    "tool_description": "Games and pre-game Odds for FDJ",
+    "api_description": "Latest Odds for FDJ",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FIA Formula 1 Championship Statistics",
+    "api_name": "Constructors Standings",
+    "tool_description": "FIA Formula 1 Championship Statistics is a REST API. Gain access to statistical data about FIA F1 championships. ",
+    "api_description": "Use this endpoint to retrieve constructor standings data about a specific F1 championship by specifying a year. If you ommit the ***year *** query parameter, a default value will be set to current year.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FIA Formula 1 Championship Statistics",
+    "api_name": "Drivers Standings",
+    "tool_description": "FIA Formula 1 Championship Statistics is a REST API. Gain access to statistical data about FIA F1 championships. ",
+    "api_description": "Use this endpoint to retrieve drivers standings data about a specifit F1 championship by specifying a year. If you ommit the ***year*** query parameter, a default value will be set to current year. The response data will contain information about the position in the rank list, driver's name, nationality, team and total points accumulated.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FIA Formula 1 Championship Statistics",
+    "api_name": "Fastest Laps Result",
+    "tool_description": "FIA Formula 1 Championship Statistics is a REST API. Gain access to statistical data about FIA F1 championships. ",
+    "api_description": "Use this endpoint to retrieve information about fastest laps for a specific race by passing path parameters location & year. The path parameters are required.",
+    "required_parameters": [
+      {
+        "name": "location",
+        "type": "string",
+        "description": "",
+        "example_value": "bahrain"
+      },
+      {
+        "name": "year",
+        "type": "integer",
+        "description": "",
+        "example_value": "2022"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FIA Formula 1 Championship Statistics",
+    "api_name": "Pitstop Summary",
+    "tool_description": "FIA Formula 1 Championship Statistics is a REST API. Gain access to statistical data about FIA F1 championships. ",
+    "api_description": "Use this endpoint to retrieve the pitstop summary about a specific race by passing path parameters year & location. The path parameters are required.",
+    "required_parameters": [
+      {
+        "name": "year",
+        "type": "integer",
+        "description": "",
+        "example_value": "2021"
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "description": "",
+        "example_value": "abu dhabi"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FIA Formula 1 Championship Statistics",
+    "api_name": "Practice Session Results",
+    "tool_description": "FIA Formula 1 Championship Statistics is a REST API. Gain access to statistical data about FIA F1 championships. ",
+    "api_description": "Use this endpoint to retrieve information about a specific practice session by passing path parameters for **session number**, **year** &  **location**.",
+    "required_parameters": [
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "2021"
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "description": "",
+        "example_value": "Bahrain"
+      },
+      {
+        "name": "session_number",
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FIA Formula 1 Championship Statistics",
+    "api_name": "Qualifying Results",
+    "tool_description": "FIA Formula 1 Championship Statistics is a REST API. Gain access to statistical data about FIA F1 championships. ",
+    "api_description": "Use this endpoint to retrieve the qualifying results for a specific race by specifying the year and location as path parameters. The parameters are required.",
+    "required_parameters": [
+      {
+        "name": "year",
+        "type": "integer",
+        "description": "",
+        "example_value": "2014"
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "description": "",
+        "example_value": "austria"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FIA Formula 1 Championship Statistics",
+    "api_name": "Race Calendar",
+    "tool_description": "FIA Formula 1 Championship Statistics is a REST API. Gain access to statistical data about FIA F1 championships. ",
+    "api_description": "Use this endpoint to retrieve the current championship schedule and information about the **next round**. Time zone is GMT +00:00 Europe/London",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FIA Formula 1 Championship Statistics",
+    "api_name": "Starting Grid",
+    "tool_description": "FIA Formula 1 Championship Statistics is a REST API. Gain access to statistical data about FIA F1 championships. ",
+    "api_description": "Use this endpoint to retrieve information about a specific race starting grid by passing path parameters for year & location. The parameters are required.",
+    "required_parameters": [
+      {
+        "name": "year",
+        "type": "integer",
+        "description": "",
+        "example_value": "2021"
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "description": "",
+        "example_value": "United States"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FIA Formula 1 Championship Statistics",
+    "api_name": "Teams",
+    "tool_description": "FIA Formula 1 Championship Statistics is a REST API. Gain access to statistical data about FIA F1 championships. ",
+    "api_description": "Use this endpoint to retrieve information about this year's F1 teams. The result will be a breakdown of the Team's Rank (current position in the standings), Points, Team name & Drivers.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FootApi",
+    "api_name": "LeagueMedia",
+    "tool_description": "FootApi offers real-time football scores of all live matches that are being played. FootApi covers hundreds of soccer leagues, cups and tournaments with live updated results, statistics, league tables, video highlights and fixtures. From most popular football leagues (UEFA Champions League, UEFA Europa League, Premier League, LaLiga, Bundesliga, Serie A, Ligue 1, Brasileiro Série A), top players ratings and statistics to football matches played in a date, our FootApi covers all the informatio...",
+    "api_description": "Get media for a football league, including images and videos.",
+    "required_parameters": [
+      {
+        "name": "tournamentid",
+        "type": "integer",
+        "description": "The ID of the tournament for which you want to retrieve the media.",
+        "example_value": 7
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FootApi",
+    "api_name": "LeaguePowerRankingRounds",
+    "tool_description": "FootApi offers real-time football scores of all live matches that are being played. FootApi covers hundreds of soccer leagues, cups and tournaments with live updated results, statistics, league tables, video highlights and fixtures. From most popular football leagues (UEFA Champions League, UEFA Europa League, Premier League, LaLiga, Bundesliga, Serie A, Ligue 1, Brasileiro Série A), top players ratings and statistics to football matches played in a date, our FootApi covers all the informatio...",
+    "api_description": "This operation returns the power ranking rounds for the specified tournament and season ID for a football league.",
+    "required_parameters": [
+      {
+        "name": "tournamentid",
+        "type": "integer",
+        "description": "The unique ID of the tournament for which you want to retrieve the power ranking rounds.",
+        "example_value": 16
+      },
+      {
+        "name": "seasonid",
+        "type": "integer",
+        "description": "The season ID for which you want to retrieve the power ranking rounds.",
+        "example_value": 41087
+      }
+    ],
+    "optional_parameters": []
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FootApi",
+    "api_name": "LeagueRounds",
+    "tool_description": "FootApi offers real-time football scores of all live matches that are being played. FootApi covers hundreds of soccer leagues, cups and tournaments with live updated results, statistics, league tables, video highlights and fixtures. From most popular football leagues (UEFA Champions League, UEFA Europa League, Premier League, LaLiga, Bundesliga, Serie A, Ligue 1, Brasileiro Série A), top players ratings and statistics to football matches played in a date, our FootApi covers all the informatio...",
+    "api_description": "This operation returns the rounds for the specified tournament and season ID for a football league.",
+    "required_parameters": [
+      {
+        "name": "tournamentid",
+        "type": "integer",
+        "description": "The unique ID of the tournament for which you want to retrieve the rounds.",
+        "example_value": 7
+      },
+      {
+        "name": "seasonid",
+        "type": "integer",
+        "description": "The season ID for which you want to retrieve the rounds.",
+        "example_value": 36886
+      }
+    ],
+    "optional_parameters": []
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FootApi",
+    "api_name": "LeagueSeasonInfo",
+    "tool_description": "FootApi offers real-time football scores of all live matches that are being played. FootApi covers hundreds of soccer leagues, cups and tournaments with live updated results, statistics, league tables, video highlights and fixtures. From most popular football leagues (UEFA Champions League, UEFA Europa League, Premier League, LaLiga, Bundesliga, Serie A, Ligue 1, Brasileiro Série A), top players ratings and statistics to football matches played in a date, our FootApi covers all the informatio...",
+    "api_description": "Get the season information of a specific Football league.",
+    "required_parameters": [
+      {
+        "name": "tournamentid",
+        "type": "integer",
+        "description": "The unique tournament ID you want to retrieve the league's season information from.",
+        "example_value": 7
+      },
+      {
+        "name": "seasonid",
+        "type": "integer",
+        "description": "The season ID you want to retrieve the league's season information from.",
+        "example_value": 36886
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "FootApi",
+    "api_name": "PreMatchForm",
+    "tool_description": "FootApi offers real-time football scores of all live matches that are being played. FootApi covers hundreds of soccer leagues, cups and tournaments with live updated results, statistics, league tables, video highlights and fixtures. From most popular football leagues (UEFA Champions League, UEFA Europa League, Premier League, LaLiga, Bundesliga, Serie A, Ligue 1, Brasileiro Série A), top players ratings and statistics to football matches played in a date, our FootApi covers all the informatio...",
+    "api_description": "This operation returns the pre-match form for a specific football match, including team statistics and player data.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "The ID of the football match for which you want to get pre-match form.",
+        "example_value": 10114139
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Football Betting Odds",
+    "api_name": "/provider2/live/inplaying",
+    "tool_description": "Live and Upcoming Football Betting Odds",
+    "api_description": "get inplaying matches list",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Football Betting Odds",
+    "api_name": "/provider2/live/list",
+    "tool_description": "Live and Upcoming Football Betting Odds",
+    "api_description": "get all matches",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Football Betting Odds",
+    "api_name": "/provider2/live/upcoming",
+    "tool_description": "Live and Upcoming Football Betting Odds",
+    "api_description": "get upcoming matches list",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Football Betting Odds",
+    "api_name": "/provider3/live/list",
+    "tool_description": "Live and Upcoming Football Betting Odds",
+    "api_description": "get all matches",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Football Betting Odds",
+    "api_name": "/provider3/live/upcoming",
+    "tool_description": "Live and Upcoming Football Betting Odds",
+    "api_description": "get upcoming matches list",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Football Betting Odds",
+    "api_name": "/provider4/live/inplaying",
+    "tool_description": "Live and Upcoming Football Betting Odds",
+    "api_description": "get inplaying matches list",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Formula 1 - fixed",
+    "api_name": "Constructorstandingsafterarace",
+    "tool_description": "F1",
+    "api_description": "To list the constructor standings after a specific race (round) in a season(year), use this endpoint.\n\n",
+    "required_parameters": [
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "year"
+      },
+      {
+        "name": "round",
+        "type": "string",
+        "description": "",
+        "example_value": "round"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Formula 1 - fixed",
+    "api_name": "Currentconstructor'sstanding",
+    "tool_description": "F1",
+    "api_description": "Current constructor standings can always be obtained using this endpoint.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Formula 1 - fixed",
+    "api_name": "Driverstandingsbyspecifyingthedriver",
+    "tool_description": "F1",
+    "api_description": "Driver standings by giving in the driverid(name of the driver).",
+    "required_parameters": [
+      {
+        "name": "driverid",
+        "type": "string",
+        "description": "",
+        "example_value": "driverid"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Formula 1 - fixed",
+    "api_name": "Laptime",
+    "tool_description": "F1",
+    "api_description": "This endpoint requires the season(year), race(round) and lap number(lapnumber) to be specified.",
+    "required_parameters": [
+      {
+        "name": "lapnumber",
+        "type": "string",
+        "description": "",
+        "example_value": "lapnumber"
+      },
+      {
+        "name": "round",
+        "type": "string",
+        "description": "",
+        "example_value": "round"
+      },
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "year"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Formula 1 - fixed",
+    "api_name": "Listofallconstructorswithinaraceinayear",
+    "tool_description": "F1",
+    "api_description": "This endpoint is to obtain a list of all constructors in a particular race(round) of a season(year)",
+    "required_parameters": [
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "year"
+      },
+      {
+        "name": "round",
+        "type": "string",
+        "description": "",
+        "example_value": "round"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Formula 1 - fixed",
+    "api_name": "Pitstopdataforarace",
+    "tool_description": "F1",
+    "api_description": "This endpoint requires the season(year) and race(round) to be specified.\n",
+    "required_parameters": [
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "year"
+      },
+      {
+        "name": "round",
+        "type": "string",
+        "description": "",
+        "example_value": "round"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Formula 1 - fixed",
+    "api_name": "QualifyingResults",
+    "tool_description": "F1",
+    "api_description": " ",
+    "required_parameters": [
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "year"
+      },
+      {
+        "name": "round",
+        "type": "string",
+        "description": "",
+        "example_value": "round"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Formula 1 - fixed",
+    "api_name": "RaceResult",
+    "tool_description": "F1",
+    "api_description": "This endpoint gives the result for a specific race (round) in a season(year).\n\n\nIf the results for the specified race are not yet available the RaceTable element in the response will be empty.\n\n",
+    "required_parameters": [
+      {
+        "name": "round",
+        "type": "string",
+        "description": "",
+        "example_value": "round"
+      },
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "year"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Formula 1 - fixed",
+    "api_name": "Scheduleofthecurrentseason",
+    "tool_description": "F1",
+    "api_description": "To obtain the schedule of races for the current season, use this endpoint.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Formula 1 Standings",
+    "api_name": "Constructor Standings",
+    "tool_description": "F1 Constructor and Drivers Standings.",
+    "api_description": "Get the current season constructor standings.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Formula 1 Standings",
+    "api_name": "Driver Standings",
+    "tool_description": "F1 Constructor and Drivers Standings.",
+    "api_description": "Will return the current F1 season driver standings.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Formula 1 Standings",
+    "api_name": "Races",
+    "tool_description": "F1 Constructor and Drivers Standings.",
+    "api_description": "It will return the current season races with basic information.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Free NBA",
+    "api_name": "Get All Games",
+    "tool_description": "Unofficial NBA API for Historical NBA Data",
+    "api_description": "This endpoint retrieves all games.  Seasons are represented by the year they began. For example, 2018 represents season 2018-2019.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Free NBA",
+    "api_name": "Get All Players",
+    "tool_description": "Unofficial NBA API for Historical NBA Data",
+    "api_description": "This endpoint retrieves all players from all seasons.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Free NBA",
+    "api_name": "Get All Stats",
+    "tool_description": "Unofficial NBA API for Historical NBA Data",
+    "api_description": "Retrieves all stats",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Free NBA",
+    "api_name": "Get All Teams",
+    "tool_description": "Unofficial NBA API for Historical NBA Data",
+    "api_description": "This endpoint retrieves all teams for the current season.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Free NBA",
+    "api_name": "Get Specific Player",
+    "tool_description": "Unofficial NBA API for Historical NBA Data",
+    "api_description": "This endpoint retrieves a specific player.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "The ID of the player to retrieve"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Free NBA",
+    "api_name": "Get a Specific Game",
+    "tool_description": "Unofficial NBA API for Historical NBA Data",
+    "api_description": "This endpoint retrieves a specific game",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "string",
+        "description": "ID of the game"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Free NBA",
+    "api_name": "Get a Specific Team",
+    "tool_description": "Unofficial NBA API for Historical NBA Data",
+    "api_description": "This endpoint retrieves a specific team",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "string",
+        "description": "The ID of the team"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Golf Leaderboard Data",
+    "api_name": "Fixtures",
+    "tool_description": "Major golf tours, fixtures, results and up to the minute leaderboard data to enhance your applications.",
+    "api_description": "Lists tournament fixtures for a given tour_id and season_id. You'll need to query the \"Tours\" endpoint to get the correct tour_id and season_id you're looking for.",
+    "required_parameters": [
+      {
+        "name": "tour_id",
+        "type": "integer",
+        "description": "",
+        "example_value": "2"
+      },
+      {
+        "name": "season_id",
+        "type": "integer",
+        "description": "",
+        "example_value": "2021"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Golf Leaderboard Data",
+    "api_name": "Leaderboard",
+    "tool_description": "Major golf tours, fixtures, results and up to the minute leaderboard data to enhance your applications.",
+    "api_description": "Lists information for a given tournament_id. Includes leaderboard and per player round information. Also includes live tournament status.",
+    "required_parameters": [
+      {
+        "name": "tournament_id",
+        "type": "integer",
+        "description": "",
+        "example_value": "25"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Golf Leaderboard Data",
+    "api_name": "Projected PGA Rankings",
+    "tool_description": "Major golf tours, fixtures, results and up to the minute leaderboard data to enhance your applications.",
+    "api_description": "This endpoint allows you to see the projected PGA rankings throughout a PGA event",
+    "required_parameters": [
+      {
+        "name": "season",
+        "type": "string",
+        "description": "",
+        "example_value": "2022"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Golf Leaderboard Data",
+    "api_name": "Tours",
+    "tool_description": "Major golf tours, fixtures, results and up to the minute leaderboard data to enhance your applications.",
+    "api_description": "Lists available tours and seasons",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Golf Leaderboard Data",
+    "api_name": "World Rankings",
+    "tool_description": "Major golf tours, fixtures, results and up to the minute leaderboard data to enhance your applications.",
+    "api_description": "World Golf Rankings for players across all tours. Big file, shouldn't be queried often.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Ice Hockey Data",
+    "api_name": "Daily Match List-All",
+    "tool_description": "Broadage Ice Hockey API will give you wide range of data of world's top ice hockey leagues, including fixtures, standings, match lists and many more. Our Ice Hockey Coverage includes the biggest ice hockey tournaments from all around the world with in-depth coverage, giving you the opportunity to present the best sports data to users located anywhere.<br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=icehockey_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Daily match list including scheduled, live and finished matches.\n\n**The data will return for only -+7 days period, so endpoint can be tested with date range of today - 7 days.**",
+    "required_parameters": [
+      {
+        "name": "date",
+        "type": "string",
+        "description": "The date of the match. The format is {dd/MM/yyyy}. Match list data can be retrieved for only ± 7 days.",
+        "example_value": "29/01/2021"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Ice Hockey Data",
+    "api_name": "Daily Match List-Live",
+    "tool_description": "Broadage Ice Hockey API will give you wide range of data of world's top ice hockey leagues, including fixtures, standings, match lists and many more. Our Ice Hockey Coverage includes the biggest ice hockey tournaments from all around the world with in-depth coverage, giving you the opportunity to present the best sports data to users located anywhere.<br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=icehockey_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Daily match list including live matches.\n\n**The data will return for only -+7 days period, so endpoint can be tested with date range of today - 7 days.**",
+    "required_parameters": [
+      {
+        "name": "date",
+        "type": "string",
+        "description": "The date of the match. The format is {dd/MM/yyyy}. Match list data can be retrieved for only ± 7 days.",
+        "example_value": "28/01/2021"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Ice Hockey Data",
+    "api_name": "Daily Match List-Results",
+    "tool_description": "Broadage Ice Hockey API will give you wide range of data of world's top ice hockey leagues, including fixtures, standings, match lists and many more. Our Ice Hockey Coverage includes the biggest ice hockey tournaments from all around the world with in-depth coverage, giving you the opportunity to present the best sports data to users located anywhere.<br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=icehockey_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Daily match list including finished matches.\n\n**The data will return for only -+7 days period, so endpoint can be tested with date range of today - 7 days.**",
+    "required_parameters": [
+      {
+        "name": "date",
+        "type": "string",
+        "description": "The date of the match. The format is {dd/MM/yyyy}. Match list data can be retrieved for only ± 7 days.",
+        "example_value": "28/01/2021"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Ice Hockey Data",
+    "api_name": "Daily Match List-Scheduled",
+    "tool_description": "Broadage Ice Hockey API will give you wide range of data of world's top ice hockey leagues, including fixtures, standings, match lists and many more. Our Ice Hockey Coverage includes the biggest ice hockey tournaments from all around the world with in-depth coverage, giving you the opportunity to present the best sports data to users located anywhere.<br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=icehockey_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Daily match list including scheduled matches.\n\n**The data will return for only -+7 days period, so endpoint can be tested with date range of today - 7 days.**",
+    "required_parameters": [
+      {
+        "name": "date",
+        "type": "string",
+        "description": "The date of the match. The format is {dd/MM/yyyy}. Match list data can be retrieved for only ± 7 days.",
+        "example_value": "29/01/2021"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Ice Hockey Data",
+    "api_name": "Recent Match List",
+    "tool_description": "Broadage Ice Hockey API will give you wide range of data of world's top ice hockey leagues, including fixtures, standings, match lists and many more. Our Ice Hockey Coverage includes the biggest ice hockey tournaments from all around the world with in-depth coverage, giving you the opportunity to present the best sports data to users located anywhere.<br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=icehockey_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Provides the result list of the last 20 matches between the two teams in overall, with home and away filters.\n\n**The data will return for only -+7 days period, so endpoint can be tested with match that its date is in today +- 7 days. You can choose suitable match from Ice Hockey Match List or Fixture endpoints.**",
+    "required_parameters": [
+      {
+        "name": "matchid",
+        "type": "integer",
+        "description": "The id of the match.",
+        "example_value": "106557"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Ice Hockey Data",
+    "api_name": "Tournament Fixture",
+    "tool_description": "Broadage Ice Hockey API will give you wide range of data of world's top ice hockey leagues, including fixtures, standings, match lists and many more. Our Ice Hockey Coverage includes the biggest ice hockey tournaments from all around the world with in-depth coverage, giving you the opportunity to present the best sports data to users located anywhere.<br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=icehockey_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Full match list with period and final scores.",
+    "required_parameters": [
+      {
+        "name": "tournamentid",
+        "type": "integer",
+        "description": "The id of the tournament.",
+        "example_value": "6"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Ice Hockey Data",
+    "api_name": "Tournament Info",
+    "tool_description": "Broadage Ice Hockey API will give you wide range of data of world's top ice hockey leagues, including fixtures, standings, match lists and many more. Our Ice Hockey Coverage includes the biggest ice hockey tournaments from all around the world with in-depth coverage, giving you the opportunity to present the best sports data to users located anywhere.<br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=icehockey_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Current season, stage structure(divisions,conferences etc.), country and many more information about a tournament.",
+    "required_parameters": [
+      {
+        "name": "tournamentid",
+        "type": "integer",
+        "description": "The id of the tournament.",
+        "example_value": "6"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Ice Hockey Data",
+    "api_name": "Tournament List",
+    "tool_description": "Broadage Ice Hockey API will give you wide range of data of world's top ice hockey leagues, including fixtures, standings, match lists and many more. Our Ice Hockey Coverage includes the biggest ice hockey tournaments from all around the world with in-depth coverage, giving you the opportunity to present the best sports data to users located anywhere.<br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=icehockey_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "List of tournaments in your data coverage.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Ice Hockey Data",
+    "api_name": "Tournament Standings",
+    "tool_description": "Broadage Ice Hockey API will give you wide range of data of world's top ice hockey leagues, including fixtures, standings, match lists and many more. Our Ice Hockey Coverage includes the biggest ice hockey tournaments from all around the world with in-depth coverage, giving you the opportunity to present the best sports data to users located anywhere.<br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=icehockey_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Team Rankings for a specific competition.",
+    "required_parameters": [
+      {
+        "name": "tournamentid",
+        "type": "integer",
+        "description": "The id of the tournament.",
+        "example_value": "6"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Ice Hockey Data",
+    "api_name": "Tournament Teams",
+    "tool_description": "Broadage Ice Hockey API will give you wide range of data of world's top ice hockey leagues, including fixtures, standings, match lists and many more. Our Ice Hockey Coverage includes the biggest ice hockey tournaments from all around the world with in-depth coverage, giving you the opportunity to present the best sports data to users located anywhere.<br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=icehockey_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "List of teams participating in a specific tournament.",
+    "required_parameters": [
+      {
+        "name": "tournamentid",
+        "type": "integer",
+        "description": "The id of the tournament.",
+        "example_value": "6"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "IceHockeyApi",
+    "api_name": "LiveMatches",
+    "tool_description": "IceHockeyApi offers you real time hockey livescore, tables, statistics, fixtures and results for more than 70 ice hockey leagues, cups and tournaments.\nFor increased rates and more sports, please look at: https://rapidapi.com/fluis.lacasse/api/allsportsapi2/",
+    "api_description": "Get all live ice hockey matches.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "IceHockeyApi",
+    "api_name": "MatchBestPlayers",
+    "tool_description": "IceHockeyApi offers you real time hockey livescore, tables, statistics, fixtures and results for more than 70 ice hockey leagues, cups and tournaments.\nFor increased rates and more sports, please look at: https://rapidapi.com/fluis.lacasse/api/allsportsapi2/",
+    "api_description": "Get the best players for a specific Ice Hockey match using the match id.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "The id of the match for which you want to retrieve the best players.",
+        "example_value": 10745761
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "IceHockeyApi",
+    "api_name": "MatchDetails",
+    "tool_description": "IceHockeyApi offers you real time hockey livescore, tables, statistics, fixtures and results for more than 70 ice hockey leagues, cups and tournaments.\nFor increased rates and more sports, please look at: https://rapidapi.com/fluis.lacasse/api/allsportsapi2/",
+    "api_description": "Get detailed information for a specific ice hockey match by providing the match ID.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "The ID of the ice hockey match for which to retrieve details.",
+        "example_value": 10745629
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "IceHockeyApi",
+    "api_name": "MatchManagers",
+    "tool_description": "IceHockeyApi offers you real time hockey livescore, tables, statistics, fixtures and results for more than 70 ice hockey leagues, cups and tournaments.\nFor increased rates and more sports, please look at: https://rapidapi.com/fluis.lacasse/api/allsportsapi2/",
+    "api_description": "Get the managers for a specific Ice Hockey match using the match id.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "The id of the match for which you want to retrieve managers.",
+        "example_value": 10745761
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "IceHockeyApi",
+    "api_name": "MatchSchedules",
+    "tool_description": "IceHockeyApi offers you real time hockey livescore, tables, statistics, fixtures and results for more than 70 ice hockey leagues, cups and tournaments.\nFor increased rates and more sports, please look at: https://rapidapi.com/fluis.lacasse/api/allsportsapi2/",
+    "api_description": "Get the schedules of ice hockey matches for a given date, including match timings, teams, and other relevant information.",
+    "required_parameters": [
+      {
+        "name": "day",
+        "type": "integer",
+        "description": "The day of the month for which you want to retrieve the schedules (1-31).",
+        "example_value": 28
+      },
+      {
+        "name": "year",
+        "type": "integer",
+        "description": "The year for which you want to retrieve the schedules (e.g., 2022).",
+        "example_value": 2022
+      },
+      {
+        "name": "month",
+        "type": "integer",
+        "description": "The month for which you want to retrieve the schedules (1-12).",
+        "example_value": 11
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "IceHockeyApi",
+    "api_name": "MatchStatistics",
+    "tool_description": "IceHockeyApi offers you real time hockey livescore, tables, statistics, fixtures and results for more than 70 ice hockey leagues, cups and tournaments.\nFor increased rates and more sports, please look at: https://rapidapi.com/fluis.lacasse/api/allsportsapi2/",
+    "api_description": "This operation returns statistics for a specific ice hockey match, including player statistics and other relevant data.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "The ID of the match for which you want to retrieve statistics.",
+        "example_value": 10745680
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "IceHockeyApi",
+    "api_name": "TeamTournaments",
+    "tool_description": "IceHockeyApi offers you real time hockey livescore, tables, statistics, fixtures and results for more than 70 ice hockey leagues, cups and tournaments.\nFor increased rates and more sports, please look at: https://rapidapi.com/fluis.lacasse/api/allsportsapi2/",
+    "api_description": "This operation returns the unique tournaments in which an Ice Hockey team has participated.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "The ID of the team for which you want to retrieve the tournaments.",
+        "example_value": 3682
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Live Golf Data",
+    "api_name": "earnings",
+    "tool_description": "PGA Tour and LIV Tour live golf data for your application needs such as rankings, leaderboards, scorecards, and results.",
+    "api_description": "Fetch the player earnings for a given `tournId` and `year`.",
+    "required_parameters": [
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "2022"
+      },
+      {
+        "name": "tournid",
+        "type": "string",
+        "description": "",
+        "example_value": "475"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Live Golf Data",
+    "api_name": "leaderboards",
+    "tool_description": "PGA Tour and LIV Tour live golf data for your application needs such as rankings, leaderboards, scorecards, and results.",
+    "api_description": "Fetch the most recent leaderboard for a given `tournId`, `year`,  and `roundId`. Query the `schedule` endpoint for the desired `tournId` and `year`.\n\nLeaderboards are available 1-2 days before the event begins.",
+    "required_parameters": [
+      {
+        "name": "orgid",
+        "type": "string",
+        "description": "Choose 1 for PGA Tour or  2 for LIV Tour."
+      },
+      {
+        "name": "tournid",
+        "type": "string",
+        "description": "",
+        "example_value": "475"
+      },
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "2022"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "roundid",
+        "type": "integer",
+        "description": ""
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Live Golf Data",
+    "api_name": "organizations",
+    "tool_description": "PGA Tour and LIV Tour live golf data for your application needs such as rankings, leaderboards, scorecards, and results.",
+    "api_description": "Fetch the organizations that are supported by this golf data API.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Live Golf Data",
+    "api_name": "players",
+    "tool_description": "PGA Tour and LIV Tour live golf data for your application needs such as rankings, leaderboards, scorecards, and results.",
+    "api_description": "Fetch a PGA Tour player by his last name, first name, playerId, or a combination of these parameters.\n\nYou must provide at least one search parameter to the API.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Live Golf Data",
+    "api_name": "points",
+    "tool_description": "PGA Tour and LIV Tour live golf data for your application needs such as rankings, leaderboards, scorecards, and results.",
+    "api_description": "Fetch official FedExCup points earned per player for a given `tournId` and `year`. Note that PGA Tour non-members will not be officially ranked.",
+    "required_parameters": [
+      {
+        "name": "tournid",
+        "type": "string",
+        "description": "",
+        "example_value": "475"
+      },
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "2022"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Live Golf Data",
+    "api_name": "schedules",
+    "tool_description": "PGA Tour and LIV Tour live golf data for your application needs such as rankings, leaderboards, scorecards, and results.",
+    "api_description": "Fetch the schedule for the desired year and organization.",
+    "required_parameters": [
+      {
+        "name": "orgid",
+        "type": "string",
+        "description": "Choose 1 for PGA Tour or  2 for LIV Tour."
+      },
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "2022"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Live Golf Data",
+    "api_name": "scorecards",
+    "tool_description": "PGA Tour and LIV Tour live golf data for your application needs such as rankings, leaderboards, scorecards, and results.",
+    "api_description": "Fetch a scorecard for a given `tournId`, `year`, `playerId`, and `roundId`.  Scorecards include shot-by-shot granularity.",
+    "required_parameters": [
+      {
+        "name": "orgid",
+        "type": "string",
+        "description": "Choose 1 for PGA Tour or  2 for LIV Tour."
+      },
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "2022"
+      },
+      {
+        "name": "playerid",
+        "type": "string",
+        "description": "",
+        "example_value": "47504"
+      },
+      {
+        "name": "tournid",
+        "type": "string",
+        "description": "",
+        "example_value": "475"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "roundid",
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Live Golf Data",
+    "api_name": "tournaments",
+    "tool_description": "PGA Tour and LIV Tour live golf data for your application needs such as rankings, leaderboards, scorecards, and results.",
+    "api_description": "Fetch tournament information, such as metadata, players, courses, and earnings. Query the `schedule` endpoint to retrieve the necessary `tournId` and `year` parameters. This info will be updated with a players entry list the Friday before the tournament.",
+    "required_parameters": [
+      {
+        "name": "orgid",
+        "type": "string",
+        "description": "Choose 1 for PGA Tour or  2 for LIV Tour."
+      },
+      {
+        "name": "tournid",
+        "type": "string",
+        "description": "",
+        "example_value": "475"
+      },
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "2022"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NBA Statistics API",
+    "api_name": "allPlayersBySeason",
+    "tool_description": "NBA Statistics API\n\nView Documentation: https://documenter.getpostman.com/view/24232555/2s93shzpR3",
+    "api_description": "_season is specified in the url._",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NBA Statistics API",
+    "api_name": "topAssistsBySeasonTotalAssists",
+    "tool_description": "NBA Statistics API\n\nView Documentation: https://documenter.getpostman.com/view/24232555/2s93shzpR3",
+    "api_description": "## Return top 20 players by assists in descending order.\n\n_Season is specified in the URL._",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NBA Statistics API",
+    "api_name": "topAssistsInThePlayoffsBySeasonTotalAssists",
+    "tool_description": "NBA Statistics API\n\nView Documentation: https://documenter.getpostman.com/view/24232555/2s93shzpR3",
+    "api_description": "## Return top 20 players by assists (playoffs) in descending order.\n\n_Playoffs season is specified in the URL._",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NBA Statistics API",
+    "api_name": "topScorersBySeasonTotalPoints",
+    "tool_description": "NBA Statistics API\n\nView Documentation: https://documenter.getpostman.com/view/24232555/2s93shzpR3",
+    "api_description": "## Return top players by total points in descending order.\n\n_Season is specified in the URL._",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NBA Statistics API",
+    "api_name": "topScorersInThePlayoffsBySeasonTotalPoints",
+    "tool_description": "NBA Statistics API\n\nView Documentation: https://documenter.getpostman.com/view/24232555/2s93shzpR3",
+    "api_description": "## Return top players (playoffs) by total points in descending order.\n\n_Playoffs season is specified in the URL._",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NCAA Champions",
+    "api_name": "Get NCAA Men 2000-2021",
+    "tool_description": "API that provides yearly historical data for NCAA Division I  tournaments",
+    "api_description": "This endpoint retrieves NCAA championship data from 2000 until 2021",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NCAA Final Four",
+    "api_name": "Final Four",
+    "tool_description": "Historical data for every NCAA Men's Final Four.  Get champions, coaches, records, seeds, final four teams and more in JSON format.",
+    "api_description": "Get the Final Four teams for the given year.",
+    "required_parameters": [
+      {
+        "name": "identifier",
+        "type": "string",
+        "description": "",
+        "example_value": "1966"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NCAA Final Four",
+    "api_name": "Fourth Place",
+    "tool_description": "Historical data for every NCAA Men's Final Four.  Get champions, coaches, records, seeds, final four teams and more in JSON format.",
+    "api_description": "Get fourth place team data (only available between 1946 and 1981) for the given year.",
+    "required_parameters": [
+      {
+        "name": "identifier",
+        "type": "string",
+        "description": "",
+        "example_value": "1962"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NCAA Final Four",
+    "api_name": "Location",
+    "tool_description": "Historical data for every NCAA Men's Final Four.  Get champions, coaches, records, seeds, final four teams and more in JSON format.",
+    "api_description": "Get the Final Four city and venue for the given year.",
+    "required_parameters": [
+      {
+        "name": "identifier",
+        "type": "string",
+        "description": "",
+        "example_value": "1952"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NCAA Final Four",
+    "api_name": "Runner-up",
+    "tool_description": "Historical data for every NCAA Men's Final Four.  Get champions, coaches, records, seeds, final four teams and more in JSON format.",
+    "api_description": "Get runner-up team data for the given year.",
+    "required_parameters": [
+      {
+        "name": "identifier",
+        "type": "string",
+        "description": "",
+        "example_value": "1959"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NCAA Final Four",
+    "api_name": "Schools",
+    "tool_description": "Historical data for every NCAA Men's Final Four.  Get champions, coaches, records, seeds, final four teams and more in JSON format.",
+    "api_description": "Get number of schools in tournament for the given year.",
+    "required_parameters": [
+      {
+        "name": "identifier",
+        "type": "string",
+        "description": "",
+        "example_value": "1959"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NCAA Final Four",
+    "api_name": "Summary",
+    "tool_description": "Historical data for every NCAA Men's Final Four.  Get champions, coaches, records, seeds, final four teams and more in JSON format.",
+    "api_description": "Get the basic Final Four data set for the given year.",
+    "required_parameters": [
+      {
+        "name": "identifier",
+        "type": "string",
+        "description": "",
+        "example_value": "1980"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NCAA Final Four",
+    "api_name": "Third Place",
+    "tool_description": "Historical data for every NCAA Men's Final Four.  Get champions, coaches, records, seeds, final four teams and more in JSON format.",
+    "api_description": "Get third place data (only available between 1946 and 1981) for the given year.",
+    "required_parameters": [
+      {
+        "name": "identifier",
+        "type": "string",
+        "description": "",
+        "example_value": "1970"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL API",
+    "api_name": "Get Play By Play",
+    "tool_description": "This API provides instant access to the latest data for all operations and players in the NHL. It features scores, odds, bookmakers' stats, standings, and historical data.",
+    "api_description": "This endpoint gets the NHL game play-by-play data for a specified game",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "string",
+        "description": "Game id",
+        "example_value": "401458986"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL API",
+    "api_name": "NHL Box Score",
+    "tool_description": "This API provides instant access to the latest data for all operations and players in the NHL. It features scores, odds, bookmakers' stats, standings, and historical data.",
+    "api_description": "From the NHL, this endpoint retrieves game box score data for a specific game.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "string",
+        "description": "Game id",
+        "example_value": "401458986"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL API",
+    "api_name": "NHL Picks",
+    "tool_description": "This API provides instant access to the latest data for all operations and players in the NHL. It features scores, odds, bookmakers' stats, standings, and historical data.",
+    "api_description": "With this endpoint you can get the NHL PickCenter data for a specified game",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "string",
+        "description": "Game id",
+        "example_value": "401458986"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL API",
+    "api_name": "NHL Schedules",
+    "tool_description": "This API provides instant access to the latest data for all operations and players in the NHL. It features scores, odds, bookmakers' stats, standings, and historical data.",
+    "api_description": "This endpoint will get NHL schedule data for a specified date when available.",
+    "required_parameters": [
+      {
+        "name": "day",
+        "type": "string",
+        "description": "",
+        "example_value": "11"
+      },
+      {
+        "name": "month",
+        "type": "string",
+        "description": "",
+        "example_value": "05"
+      },
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "2022"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL API",
+    "api_name": "NHL Score board",
+    "tool_description": "This API provides instant access to the latest data for all operations and players in the NHL. It features scores, odds, bookmakers' stats, standings, and historical data.",
+    "api_description": "This API endpoint will get the NHL scoreboard data for a specified date if available.",
+    "required_parameters": [
+      {
+        "name": "day",
+        "type": "string",
+        "description": "",
+        "example_value": "11"
+      },
+      {
+        "name": "year",
+        "type": "string",
+        "description": "",
+        "example_value": "2022"
+      },
+      {
+        "name": "month",
+        "type": "string",
+        "description": "",
+        "example_value": "05"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "limit",
+        "type": "string",
+        "description": "Default: 10",
+        "example_value": "5"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL API",
+    "api_name": "NHL Summary",
+    "tool_description": "This API provides instant access to the latest data for all operations and players in the NHL. It features scores, odds, bookmakers' stats, standings, and historical data.",
+    "api_description": "With this endpoint you can get the game summary data for a specified game.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "string",
+        "description": "Game id",
+        "example_value": "401458986"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL API",
+    "api_name": "NHL Team Info",
+    "tool_description": "This API provides instant access to the latest data for all operations and players in the NHL. It features scores, odds, bookmakers' stats, standings, and historical data.",
+    "api_description": "This API endpoint will return the team info for a specific NHL team.",
+    "required_parameters": [
+      {
+        "name": "teamid",
+        "type": "string",
+        "description": "Team Id",
+        "example_value": "17"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL API",
+    "api_name": "NHL Team List",
+    "tool_description": "This API provides instant access to the latest data for all operations and players in the NHL. It features scores, odds, bookmakers' stats, standings, and historical data.",
+    "api_description": "This API endpoint will return the list of all NHL teams",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL API",
+    "api_name": "NHL Team Players",
+    "tool_description": "This API provides instant access to the latest data for all operations and players in the NHL. It features scores, odds, bookmakers' stats, standings, and historical data.",
+    "api_description": "This API endpoint will return the team roster information for a specific NHL team.",
+    "required_parameters": [
+      {
+        "name": "teamid",
+        "type": "string",
+        "description": "Team Id",
+        "example_value": "17"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL Stats and Live Data",
+    "api_name": "getDraft",
+    "tool_description": "Get live data and stats about any NHL game, teams, players, drafts and many more.\n",
+    "api_description": " ",
+    "required_parameters": [],
+    "optional_parameters": []
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL Stats and Live Data",
+    "api_name": "getPlayer",
+    "tool_description": "Get live data and stats about any NHL game, teams, players, drafts and many more.\n",
+    "api_description": " ",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "The ID of the player.",
+        "example_value": 8466138
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL Stats and Live Data",
+    "api_name": "getStandingTypes",
+    "tool_description": "Get live data and stats about any NHL game, teams, players, drafts and many more.\n",
+    "api_description": " ",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL Stats and Live Data",
+    "api_name": "getTeam",
+    "tool_description": "Get live data and stats about any NHL game, teams, players, drafts and many more.\n",
+    "api_description": " ",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "The ID of the team.",
+        "example_value": 28
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "expand",
+        "type": "string",
+        "description": "Expand your response for some additional data.",
+        "example_value": "team.roster"
+      },
+      {
+        "name": "season",
+        "type": "integer",
+        "description": "Return a team's specific season.",
+        "example_value": 20172018
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL Stats and Live Data",
+    "api_name": "getTeamRoster",
+    "tool_description": "Get live data and stats about any NHL game, teams, players, drafts and many more.\n",
+    "api_description": " ",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "The ID of the team.",
+        "example_value": 28
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "season",
+        "type": "integer",
+        "description": "Return a team's specific season.",
+        "example_value": 20172018
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL Stats and Live Data",
+    "api_name": "getTeamStats",
+    "tool_description": "Get live data and stats about any NHL game, teams, players, drafts and many more.\n",
+    "api_description": " ",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "The ID of the team.",
+        "example_value": 28
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "NHL Stats and Live Data",
+    "api_name": "getTeams",
+    "tool_description": "Get live data and stats about any NHL game, teams, players, drafts and many more.\n",
+    "api_description": " ",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Soccer Data",
+    "api_name": "Goal Analysis: Goal Minutes in Between",
+    "tool_description": "Broadage Soccer API brings a wide range of data for Soccer in fixtures, livescores, standings and many more. Team, tournament or match, retrieve real time data for any perspective you need. Our Soccer Coverage includes 350+ tournaments from all around the world with in-depth coverage, giving the chance to present the best sports data from users located anywhere. <br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=soccer_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Provides the goals statistics of the teams between in the minutes intervals(0-10, 11-20, 21-30...etc.)\n\nThe data will return for only -+7 days period, so endpoint can be tested with match that its date is in today +- 7 days. You can choose suitable match from Soccer Match List or Fixture endpoints.",
+    "required_parameters": [
+      {
+        "name": "matchid",
+        "type": "integer",
+        "description": "The id of the match.",
+        "example_value": "1452254"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Soccer Data",
+    "api_name": "Market Statistics: Goals",
+    "tool_description": "Broadage Soccer API brings a wide range of data for Soccer in fixtures, livescores, standings and many more. Team, tournament or match, retrieve real time data for any perspective you need. Our Soccer Coverage includes 350+ tournaments from all around the world with in-depth coverage, giving the chance to present the best sports data from users located anywhere. <br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=soccer_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Provides the market goals statistics which are “Both Teams to Score”, “Under/Over” and also “Total Goals” for both two teams against the other teams in the tournament.\n\nP.S.\nFull data is available at Market Statistics: Goals endpoint but can not be shown in mock response.\n\nThe data will return for only -+7 days period, so endpoint can be tested with match that its date is in today +- 7 days. You can choose suitable match from Soccer Match List or Fixture endpoints.",
+    "required_parameters": [
+      {
+        "name": "matchid",
+        "type": "integer",
+        "description": "The id of the match.",
+        "example_value": "1452254"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Soccer Data",
+    "api_name": "Recent Match List",
+    "tool_description": "Broadage Soccer API brings a wide range of data for Soccer in fixtures, livescores, standings and many more. Team, tournament or match, retrieve real time data for any perspective you need. Our Soccer Coverage includes 350+ tournaments from all around the world with in-depth coverage, giving the chance to present the best sports data from users located anywhere. <br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=soccer_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Provides the result list of the last 20 matches between the two teams in overall, with home and away filters.\n\nThe data will return for only -+7 days period, so endpoint can be tested with match that its date is in today +- 7 days. You can choose suitable match from Soccer Match List or Fixture endpoints.\n\nP.S.\nFull data is available at Recent Match List endpoint but can not be shown in mock response.",
+    "required_parameters": [
+      {
+        "name": "matchid",
+        "type": "integer",
+        "description": "The id of the match.",
+        "example_value": "1452254"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Soccer Data",
+    "api_name": "Result Statistics",
+    "tool_description": "Broadage Soccer API brings a wide range of data for Soccer in fixtures, livescores, standings and many more. Team, tournament or match, retrieve real time data for any perspective you need. Our Soccer Coverage includes 350+ tournaments from all around the world with in-depth coverage, giving the chance to present the best sports data from users located anywhere. <br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=soccer_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Provides the result list of the last 20 matches between the two teams in overall, with home and away filters.\n\nThe data will return for only -+7 days period, so endpoint can be tested with match that its date is in today +- 7 days. You can choose suitable match from Soccer Match List or Fixture endpoints.",
+    "required_parameters": [
+      {
+        "name": "matchid",
+        "type": "integer",
+        "description": "The id of the match.",
+        "example_value": "1452254"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Soccer Data",
+    "api_name": "Seasonal Goal Analysis: Conceding First",
+    "tool_description": "Broadage Soccer API brings a wide range of data for Soccer in fixtures, livescores, standings and many more. Team, tournament or match, retrieve real time data for any perspective you need. Our Soccer Coverage includes 350+ tournaments from all around the world with in-depth coverage, giving the chance to present the best sports data from users located anywhere. <br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=soccer_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Provides the conceding first goal statistics of the teams against to other teams in the tournament in the minutes intervals(0-10, 11-20, 21-30...etc.)\n\nThe data will return for only -+7 days period, so endpoint can be tested with match that its date is in today +- 7 days. You can choose suitable match from Soccer Match List or Fixture endpoints.",
+    "required_parameters": [
+      {
+        "name": "matchid",
+        "type": "integer",
+        "description": "The id of the match.",
+        "example_value": "1452254"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Soccer Data",
+    "api_name": "Seasonal Goal Analysis: Goal Minutes",
+    "tool_description": "Broadage Soccer API brings a wide range of data for Soccer in fixtures, livescores, standings and many more. Team, tournament or match, retrieve real time data for any perspective you need. Our Soccer Coverage includes 350+ tournaments from all around the world with in-depth coverage, giving the chance to present the best sports data from users located anywhere. <br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=soccer_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Provides the goals statistics of the teams against to the other teams(in tournament) in the minutes intervals(0-10, 11-20, 21-30...etc.)\n\nThe data will return for only -+7 days period, so endpoint can be tested with match that its date is in today +- 7 days. You can choose suitable match from Soccer Match List or Fixture endpoints.",
+    "required_parameters": [
+      {
+        "name": "matchid",
+        "type": "integer",
+        "description": "The id of the match.",
+        "example_value": "1452254"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Soccer Data",
+    "api_name": "Seasonal Goal Analysis: Scoring First",
+    "tool_description": "Broadage Soccer API brings a wide range of data for Soccer in fixtures, livescores, standings and many more. Team, tournament or match, retrieve real time data for any perspective you need. Our Soccer Coverage includes 350+ tournaments from all around the world with in-depth coverage, giving the chance to present the best sports data from users located anywhere. <br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=soccer_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Provides the scoring first goal statistics of the teams against to other teams in tournaments in the minutes intervals(0-10, 11-20, 21-30...etc.)\n\n**The data will return for only -+7 days period, so endpoint can be tested with match that its date is in today +- 7 days. You can choose suitable match from Soccer Match List or Fixture endpoints.**",
+    "required_parameters": [
+      {
+        "name": "matchid",
+        "type": "integer",
+        "description": "The id of the match.",
+        "example_value": "1456548"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Soccer Data",
+    "api_name": "Seasonal Statistics: Goals",
+    "tool_description": "Broadage Soccer API brings a wide range of data for Soccer in fixtures, livescores, standings and many more. Team, tournament or match, retrieve real time data for any perspective you need. Our Soccer Coverage includes 350+ tournaments from all around the world with in-depth coverage, giving the chance to present the best sports data from users located anywhere. <br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=soccer_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Provides the goal statistics of the team in the tournament.",
+    "required_parameters": [
+      {
+        "name": "teamid",
+        "type": "integer",
+        "description": "The id of the team.",
+        "example_value": "803"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Soccer Data",
+    "api_name": "Team Streaks",
+    "tool_description": "Broadage Soccer API brings a wide range of data for Soccer in fixtures, livescores, standings and many more. Team, tournament or match, retrieve real time data for any perspective you need. Our Soccer Coverage includes 350+ tournaments from all around the world with in-depth coverage, giving the chance to present the best sports data from users located anywhere. <br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=soccer_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Provides the streaks(winning, draw, losing...etc.) of both two teams in tournament.\n\nThe data will return for only -+7 days period, so endpoint can be tested with match that its date is in today +- 7 days. You can choose suitable match from Soccer Match List or Fixture endpoints.",
+    "required_parameters": [
+      {
+        "name": "matchid",
+        "type": "integer",
+        "description": "The id of the match.",
+        "example_value": "1452254"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "Soccer Data",
+    "api_name": "Tournament List",
+    "tool_description": "Broadage Soccer API brings a wide range of data for Soccer in fixtures, livescores, standings and many more. Team, tournament or match, retrieve real time data for any perspective you need. Our Soccer Coverage includes 350+ tournaments from all around the world with in-depth coverage, giving the chance to present the best sports data from users located anywhere. <br>This is a limited version in RapidApi. <a href=\"https://www.broadage.com/signup/api/free?utm_source=rapidapi&utm_medium=click&utm_campaign=soccer_api\" target=”_blank”>Please, click here to start your Free Trial and try the endpoints with live data now!</a>",
+    "api_description": "Provides list of tournaments.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "SofaSport",
+    "api_name": "Form",
+    "tool_description": "SofaSport has everything, from simple live scores to deep statistics and detailed player analysis. We cover 20+ sports, more than 5000 leagues, tournaments and special events.   We use the best sources for statistics and calculate precise player ratings. Heatmaps visually represent player effort on the field. Find all transfers, player strengths and weaknesses. Ratings and video of matches.  **Partners and customers**: (Opta sports) statsperform.com , sofascore.com, aiscore.com  **Support**: ...",
+    "api_description": "Get pregame team form by event_id",
+    "required_parameters": [
+      {
+        "name": "event_id",
+        "type": "integer",
+        "description": "Event id",
+        "example_value": "10236820"
+      }
+    ],
+    "optional_parameters": []
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "WOSTI-Futbol TV Peru",
+    "api_name": "GetCompetitions",
+    "tool_description": "Guía de partidos de fútbol televisados en Perú. Horarios y canales (TV&streaming legales). Futbolenvivoperu.com Support: info@wosti.com",
+    "api_description": "Obtener el listado de competiciones de partidos de fútbol televisados en Perú.\n\n> Este endpoints no requiere de ningún parámetro.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "WOSTI-Futbol TV Peru",
+    "api_name": "GetCompetitionsId",
+    "tool_description": "Guía de partidos de fútbol televisados en Perú. Horarios y canales (TV&streaming legales). Futbolenvivoperu.com Support: info@wosti.com",
+    "api_description": "Obtener competición por identificador único del listado de competiciones de partidos de fútbol televisados en Perú.\n\n> Este endpoints requiere de un parámetro denominado Id.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": ""
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "WOSTI-Futbol TV Peru",
+    "api_name": "GetEvents",
+    "tool_description": "Guía de partidos de fútbol televisados en Perú. Horarios y canales (TV&streaming legales). Futbolenvivoperu.com Support: info@wosti.com",
+    "api_description": "Obtener el listado de eventos de partidos de fútbol televisados en Perú.\n\n> Este endpoints no requiere de ningún parámetro.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "WOSTI-Futbol TV Peru",
+    "api_name": "GetEventsId",
+    "tool_description": "Guía de partidos de fútbol televisados en Perú. Horarios y canales (TV&streaming legales). Futbolenvivoperu.com Support: info@wosti.com",
+    "api_description": "Obtener el evento por identificador único  del listado de eventos de partidos de fútbol televisados en Perú.\n\n> Este endpoints requiere de un parámetro denominado Id.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": ""
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "WOSTI-Futbol TV Peru",
+    "api_name": "GetTeams",
+    "tool_description": "Guía de partidos de fútbol televisados en Perú. Horarios y canales (TV&streaming legales). Futbolenvivoperu.com Support: info@wosti.com",
+    "api_description": "Obtener el listado de equipos de fútbol televisados en Perú.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "WOSTI-Futbol TV Spain",
+    "api_name": "GetCompetitions",
+    "tool_description": "Guía de partidos de fútbol televisados en España. Horarios y canales (TV&streaming legales). Futbolenlatv.es Support: info@wosti.com",
+    "api_description": "Obtener el listado de competiciones de partidos de fútbol televisados en España.\n\n> Este endpoints no requiere de ningún parámetro.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "WOSTI-Futbol TV Spain",
+    "api_name": "GetCompetitionsId",
+    "tool_description": "Guía de partidos de fútbol televisados en España. Horarios y canales (TV&streaming legales). Futbolenlatv.es Support: info@wosti.com",
+    "api_description": "Obtener competición por identificador único del listado de competiciones de partidos de fútbol televisados en España.\n\n> Este endpoints requiere de un parámetro denominado Id.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": ""
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "WOSTI-Futbol TV Spain",
+    "api_name": "GetEvents",
+    "tool_description": "Guía de partidos de fútbol televisados en España. Horarios y canales (TV&streaming legales). Futbolenlatv.es Support: info@wosti.com",
+    "api_description": "Obtener el listado de eventos de partidos de fútbol televisados en España.\n\n> Este endpoints no requiere de ningún parámetro.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Sports",
+    "tool_name": "WOSTI-Futbol TV Spain",
+    "api_name": "GetTeams",
+    "tool_description": "Guía de partidos de fútbol televisados en España. Horarios y canales (TV&streaming legales). Futbolenlatv.es Support: info@wosti.com",
+    "api_description": "Obtener el listado de equipos de fútbol televisados en España.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  }
+]

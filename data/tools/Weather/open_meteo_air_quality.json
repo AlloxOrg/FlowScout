@@ -1,0 +1,50 @@
+{
+  "tool_name": "Open-Meteo Air Quality",
+  "tool_description": "Read current modeled CAMS pollutant concentrations, their units and time at requested coordinates. Not a monitoring-station measurement or an interchangeable AQI score. Attribution: CAMS ENSEMBLE via Open-Meteo, CC BY 4.0.",
+  "title": "Open-Meteo Air Quality",
+  "home_url": "https://open-meteo.com/en/docs/air-quality-api",
+  "api_list": [
+    {
+      "name": "Current Concentrations",
+      "api_description": "Read current modeled CAMS pollutant concentrations, their units and time at requested coordinates. Not a monitoring-station measurement or an interchangeable AQI score. Attribution: CAMS ENSEMBLE via Open-Meteo, CC BY 4.0.",
+      "required_parameters": [
+        {
+          "name": "latitude",
+          "type": "number",
+          "description": "Native latitude parameter; preserve the documented type."
+        },
+        {
+          "name": "longitude",
+          "type": "number",
+          "description": "Native longitude parameter; preserve the documented type."
+        },
+        {
+          "name": "current",
+          "type": "string",
+          "description": "Native current parameter; preserve the documented type."
+        },
+        {
+          "name": "timezone",
+          "type": "string",
+          "description": "Native timezone parameter; preserve the documented type."
+        },
+        {
+          "name": "forecast_days",
+          "type": "integer",
+          "description": "Native forecast_days parameter; preserve the documented type."
+        }
+      ],
+      "optional_parameters": [],
+      "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+      "method": "GET",
+      "documentation_url": "https://open-meteo.com/en/docs/air-quality-api",
+      "reconstruction_source": "public API observation; exact snapshot replay",
+      "description": "Read current modeled CAMS pollutant concentrations, their units and time at requested coordinates. Not a monitoring-station measurement or an interchangeable AQI score. Attribution: CAMS ENSEMBLE via Open-Meteo, CC BY 4.0."
+    }
+  ],
+  "provenance": {
+    "kind": "supplementary_public_api",
+    "retrieved_at": "2026-11-10T06:39:57.190728+00:00",
+    "documentation_url": "https://open-meteo.com/en/docs/air-quality-api"
+  }
+}

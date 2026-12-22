@@ -1,0 +1,44 @@
+import numpy as np
+import pm4py
+from pm4py.algo.transformation.trace_encodings.variants import event_based
+from pm4py.algo.transformation.log_to_target.variants import next_activity
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import LSTM, Dense, TimeDistributed
+from pm4py.objects.log.obj import EventLog
+
+
+def execute_script():
+    log: EventLog = pm4py.read_xes("../tests/input_data/running-example.xes", return_legacy_log_object=True)
+
+    feature_names: list[str]
+    data, feature_names = event_based.apply(log)
+    target: list[list[list[int]]]
+    classes: list[str]
+    target, classes = next_activity.apply(log, parameters={"enable_padding": True})
+    target = np.array(target)
+
+    model = Sequential()
+    model.add(LSTM(50, input_shape=(data.shape[1], data.shape[2]), return_sequences=True))
+    model.add(TimeDistributed(Dense(len(classes), activation='softmax')))
+
+    model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
+
+    model.summary()
+
+    # train the model
+    model.fit(data, target, epochs=100)
+
+    # test the model on an event log (in this case the same)
+
+    # re-extract the features
+    data, feature_names = event_based.apply(log, parameters={"feature_names": feature_names})
+
+    # perform the prediction
+    predictions = model.predict(data)
+    predictions = [[classes[np.argmax(y)] for y in x] for x in predictions]
+
+    print(predictions)
+
+
+if __name__ == "__main__":
+    execute_script()

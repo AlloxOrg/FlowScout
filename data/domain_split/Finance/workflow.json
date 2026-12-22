@@ -1,0 +1,377 @@
+{
+  "nodes": {
+    "start": {
+      "name": "start",
+      "config": {},
+      "meta": {},
+      "executor_type": "",
+      "executor_kind": "boundary",
+      "node_role": "start"
+    },
+    "finish": {
+      "name": "finish",
+      "config": {},
+      "meta": {},
+      "executor_type": "",
+      "executor_kind": "boundary",
+      "node_role": "end"
+    },
+    "llm_plan": {
+      "name": "llm_plan",
+      "config": {
+        "executor_kind": "llm",
+        "node_role": "task_splitter",
+        "label": "Task Splitter",
+        "description": "Decompose a complex task into an ordered list of atomic subtasks.",
+        "prompt_template": "Break down the following complex task into atomic, executable subtasks.\n\nTask: {{query}}\n\nAvailable resources: {{resources}}\n\nRules:\n1. Each subtask must be independently executable.\n2. Preserve logical dependencies between subtasks.\n3. Return JSON only.\n\nReturn JSON:\n{\"subtasks\": [{\"id\": 1, \"description\": \"...\", \"depends_on\": []}]}",
+        "input_vars": [
+          "query",
+          "resources"
+        ],
+        "output_vars": [
+          "subtasks"
+        ],
+        "system_prompt": "You are a task planning expert. Decompose complex goals into clear, ordered, atomic subtasks.",
+        "response_format": "json",
+        "temperature": 0.2,
+        "max_tokens": 1000
+      },
+      "meta": {},
+      "executor_type": "",
+      "executor_kind": "llm",
+      "node_role": "task_splitter"
+    },
+    "tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate": {
+      "name": "Tool Retrieval",
+      "config": {
+        "node_id": "tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate",
+        "executor_kind": "tool",
+        "node_role": "custom",
+        "label": "Tool Retrieval",
+        "tool_name": "tool_retrieval",
+        "tool_description": "Call ToolBench API Simple Interest Payment Calculator./PaymentCalculatorSimple/Calculate.",
+        "description": " ",
+        "input_vars": [
+          "query",
+          "available_apis"
+        ],
+        "output_vars": [
+          "tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate_result"
+        ],
+        "tool_params": {
+          "capability_hint": "",
+          "category_name": "Finance",
+          "output_key": "tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate_result"
+        },
+        "display_label": "Tool Retrieval",
+        "retry_max": 2
+      },
+      "meta": {},
+      "executor_type": "",
+      "executor_kind": "tool",
+      "node_role": "custom"
+    },
+    "tbapi_finance__test_v3__price": {
+      "name": "Tool Retrieval: Get current price of a currency.",
+      "config": {
+        "node_id": "tbapi_finance__test_v3__price",
+        "executor_kind": "tool",
+        "node_role": "custom",
+        "label": "Tool Retrieval: Get current price of a currency.",
+        "tool_name": "tool_retrieval",
+        "tool_description": "Call ToolBench API Test_v3.Price.",
+        "description": "Get current price of a currency.",
+        "input_vars": [
+          "query",
+          "available_apis"
+        ],
+        "output_vars": [
+          "tbapi_finance__test_v3__price_result"
+        ],
+        "tool_params": {
+          "capability_hint": "Get current price of a currency.",
+          "category_name": "Finance",
+          "output_key": "tbapi_finance__test_v3__price_result"
+        },
+        "display_label": "Tool Retrieval: Get current price of a currency.",
+        "retry_max": 2
+      },
+      "meta": {},
+      "executor_type": "",
+      "executor_kind": "tool",
+      "node_role": "custom"
+    },
+    "variable_aggregator": {
+      "name": "variable_aggregator",
+      "config": {
+        "node_id": "variable_aggregator",
+        "executor_kind": "control",
+        "node_role": "aggregator",
+        "label": "Variable Aggregator",
+        "description": "Merge same-typed variables coming from conditional branches or different parallel paths into a single variable referenceable by downstream nodes.",
+        "input_vars": [],
+        "output_var": "aggregated"
+      },
+      "meta": {},
+      "executor_type": "",
+      "executor_kind": "control",
+      "node_role": "aggregator"
+    },
+    "composite_llm_reason_llm_synth": {
+      "name": "composite_llm_reason_llm_synth",
+      "config": {
+        "executor_kind": "llm",
+        "node_role": "custom",
+        "label": "Custom LLM",
+        "description": "General-purpose LLM node with a fully customizable prompt template.",
+        "prompt_template": "{{custom_prompt}}",
+        "input_vars": [
+          "custom_prompt"
+        ],
+        "output_vars": [
+          "output"
+        ],
+        "system_prompt": "You are a helpful assistant. Follow the instructions in the prompt carefully.",
+        "response_format": "text",
+        "temperature": 0.5,
+        "max_tokens": 2000,
+        "sub_chain": [
+          "llm_reason",
+          "llm_synth"
+        ]
+      },
+      "meta": {},
+      "executor_type": "",
+      "executor_kind": "llm",
+      "node_role": "synthesizer"
+    }
+  },
+  "edges": [
+    {
+      "source": "start",
+      "target": "llm_plan",
+      "kind": "normal",
+      "route": "",
+      "meta": {}
+    },
+    {
+      "source": "llm_plan",
+      "target": "tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate",
+      "kind": "parallel",
+      "route": "",
+      "meta": {}
+    },
+    {
+      "source": "llm_plan",
+      "target": "tbapi_finance__test_v3__price",
+      "kind": "parallel",
+      "route": "",
+      "meta": {}
+    },
+    {
+      "source": "tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate",
+      "target": "variable_aggregator",
+      "kind": "normal",
+      "route": "",
+      "meta": {}
+    },
+    {
+      "source": "tbapi_finance__test_v3__price",
+      "target": "variable_aggregator",
+      "kind": "normal",
+      "route": "",
+      "meta": {}
+    },
+    {
+      "source": "variable_aggregator",
+      "target": "composite_llm_reason_llm_synth",
+      "kind": "normal",
+      "route": "",
+      "meta": {}
+    },
+    {
+      "source": "composite_llm_reason_llm_synth",
+      "target": "finish",
+      "kind": "normal",
+      "route": "",
+      "meta": {}
+    }
+  ],
+  "entry": "",
+  "exits": [],
+  "control_blocks": {
+    "cb_parallel": {
+      "kind": "parallel",
+      "id": "cb_parallel",
+      "entry": "llm_plan",
+      "members": [
+        "llm_plan",
+        "tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate",
+        "tbapi_finance__test_v3__price",
+        "variable_aggregator"
+      ],
+      "branches": [
+        "tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate",
+        "tbapi_finance__test_v3__price"
+      ],
+      "join": "variable_aggregator"
+    },
+    "cb_retry_tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate_2": {
+      "kind": "retry",
+      "id": "cb_retry_tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate_2",
+      "entry": "tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate",
+      "members": [
+        "tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate"
+      ],
+      "body": "tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate",
+      "success_exit": "variable_aggregator",
+      "fail_exit": "variable_aggregator",
+      "max_retries": 2
+    },
+    "cb_retry_tbapi_finance__test_v3__price_2": {
+      "kind": "retry",
+      "id": "cb_retry_tbapi_finance__test_v3__price_2",
+      "entry": "tbapi_finance__test_v3__price",
+      "members": [
+        "tbapi_finance__test_v3__price"
+      ],
+      "body": "tbapi_finance__test_v3__price",
+      "success_exit": "variable_aggregator",
+      "fail_exit": "variable_aggregator",
+      "max_retries": 2
+    }
+  },
+  "meta": {
+    "id": "wf_558fd77e",
+    "name": "Workflow-DiversityInit",
+    "description": "Parallel Fork-Join: at one point the input is duplicated into multiple peer, independent branches that execute in parallel and are then merged into a single output node. Nin->{B1,B2,...,Bm}->Nout [refined]",
+    "query": "",
+    "metadata": {
+      "variant": "diversity_candidate",
+      "topology": "ParallelForkJoin",
+      "generator": "diversity_init",
+      "refined": true,
+      "refinement_reason": "The feedback reveals a critical design flaw: the current workflow uses a fixed SerialChain of finance tools (simple_interest_payment_calculator, price lookup) that are domain-specific and not universally applicable. The workflow fails on non-finance queries (food/diet, hotel recommendations, crypto sentiment, supply chain data) because it hardcodes finance capabilities. Adding a question_classifier node immediately after start allows runtime routing to select the appropriate capability set based on query type, rather than forcing all queries through finance tools. This aligns with the universal tool-capability rule: each tool node is a CAPABILITY SLOT that retrieves the right concrete tool at runtime. The classifier enables the workflow to branch to different capability combinations (ParallelForkJoin for independent capabilities, SerialChain only for genuine dependencies) based on the query domain. This minimal addition preserves the existing protected edges while enabling generalization across diverse query types.",
+      "k_samples": 10,
+      "alpha": 0.5,
+      "pattern_pool": {
+        "n_decompositions": 10,
+        "node_freq": {
+          "question_classifier": 7,
+          "answer": 7,
+          "llm": 3,
+          "variable_aggregator": 2,
+          "tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate": 1,
+          "tbapi_finance__kiann_options_project__opt_gamma": 1,
+          "tbapi_finance__test_v3__price": 1,
+          "tbapi_finance__sales_tax_calculator__supported_countries": 1,
+          "tbapi_finance__sales_tax_calculator__calculate": 1,
+          "tbapi_finance__currency_quake__market_status": 1,
+          "tbapi_finance__alpaca_trading__get_the_clock": 1,
+          "tbapi_finance__card_validator__generate_fake_credit_card_number": 1,
+          "tbapi_finance__wallet__total_user_balance": 1,
+          "tbapi_finance__european_central_bank_reference_rate__getreferencerates": 1,
+          "tbapi_finance__sundayfinance__get_the_yield": 1,
+          "tbapi_finance__ca_lottery__daily_3": 1,
+          "tbapi_finance__prague_stock_exchange__api_trades_stock": 1,
+          "tbapi_finance__piotrosky_f_score__getfscore": 1,
+          "tbapi_finance__kiann_options_project__normal_call": 1,
+          "tbapi_finance__involve_thailand_fx_rates__get_latest_fx_rates": 1,
+          "tbapi_finance__crowdsense__get_all_social_spikes_by_coin_name": 1,
+          "tbapi_finance__corporate_supply_chain__supply_chain": 1,
+          "tbapi_finance__demo_project_v3__get_product": 1,
+          "tbapi_finance__exchange_rates_api__latest": 1,
+          "tbapi_finance__mortgage_calculator_by_api_ninjas__v1_mortgagecalculator": 1,
+          "tbapi_finance__inflation_by_api_ninjas__v1_inflation": 1
+        },
+        "tool_freq": {
+          "tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate": 1,
+          "tbapi_finance__kiann_options_project__opt_gamma": 1,
+          "tbapi_finance__test_v3__price": 1,
+          "tbapi_finance__sales_tax_calculator__supported_countries": 1,
+          "tbapi_finance__sales_tax_calculator__calculate": 1,
+          "tbapi_finance__currency_quake__market_status": 1,
+          "tbapi_finance__alpaca_trading__get_the_clock": 1,
+          "tbapi_finance__card_validator__generate_fake_credit_card_number": 1,
+          "tbapi_finance__wallet__total_user_balance": 1,
+          "tbapi_finance__european_central_bank_reference_rate__getreferencerates": 1,
+          "tbapi_finance__sundayfinance__get_the_yield": 1,
+          "tbapi_finance__ca_lottery__daily_3": 1,
+          "tbapi_finance__prague_stock_exchange__api_trades_stock": 1,
+          "tbapi_finance__piotrosky_f_score__getfscore": 1,
+          "tbapi_finance__kiann_options_project__normal_call": 1,
+          "tbapi_finance__involve_thailand_fx_rates__get_latest_fx_rates": 1,
+          "tbapi_finance__crowdsense__get_all_social_spikes_by_coin_name": 1,
+          "tbapi_finance__corporate_supply_chain__supply_chain": 1,
+          "tbapi_finance__demo_project_v3__get_product": 1,
+          "tbapi_finance__exchange_rates_api__latest": 1,
+          "tbapi_finance__mortgage_calculator_by_api_ninjas__v1_mortgagecalculator": 1,
+          "tbapi_finance__inflation_by_api_ninjas__v1_inflation": 1
+        },
+        "llm_freq": {
+          "question_classifier": 7,
+          "answer": 7,
+          "llm": 3,
+          "variable_aggregator": 2
+        },
+        "edge_1gram": {
+          "question_classifier->llm": 3,
+          "llm->answer": 3,
+          "variable_aggregator->answer": 2,
+          "tbapi_finance__kiann_options_project__opt_gamma->answer": 1,
+          "question_classifier->tbapi_finance__kiann_options_project__opt_gamma": 1,
+          "question_classifier->tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate": 1,
+          "tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate->answer": 1,
+          "question_classifier->tbapi_finance__test_v3__price": 1,
+          "question_classifier->tbapi_finance__sales_tax_calculator__supported_countries": 1,
+          "question_classifier->tbapi_finance__sales_tax_calculator__calculate": 1,
+          "tbapi_finance__currency_quake__market_status->variable_aggregator": 1,
+          "question_classifier->tbapi_finance__alpaca_trading__get_the_clock": 1,
+          "tbapi_finance__alpaca_trading__get_the_clock->variable_aggregator": 1,
+          "question_classifier->tbapi_finance__currency_quake__market_status": 1,
+          "question_classifier->tbapi_finance__wallet__total_user_balance": 1,
+          "tbapi_finance__card_validator__generate_fake_credit_card_number->variable_aggregator": 1,
+          "question_classifier->tbapi_finance__card_validator__generate_fake_credit_card_number": 1,
+          "question_classifier->tbapi_finance__european_central_bank_reference_rate__getreferencerates": 1,
+          "tbapi_finance__wallet__total_user_balance->variable_aggregator": 1,
+          "tbapi_finance__european_central_bank_reference_rate__getreferencerates->variable_aggregator": 1,
+          "question_classifier->tbapi_finance__ca_lottery__daily_3": 1,
+          "tbapi_finance__sundayfinance__get_the_yield->answer": 1,
+          "question_classifier->tbapi_finance__sundayfinance__get_the_yield": 1,
+          "question_classifier->tbapi_finance__piotrosky_f_score__getfscore": 1,
+          "tbapi_finance__prague_stock_exchange__api_trades_stock->answer": 1,
+          "tbapi_finance__piotrosky_f_score__getfscore->answer": 1,
+          "question_classifier->tbapi_finance__prague_stock_exchange__api_trades_stock": 1,
+          "tbapi_finance__involve_thailand_fx_rates__get_latest_fx_rates->answer": 1,
+          "question_classifier->tbapi_finance__kiann_options_project__normal_call": 1,
+          "question_classifier->tbapi_finance__involve_thailand_fx_rates__get_latest_fx_rates": 1,
+          "tbapi_finance__kiann_options_project__normal_call->answer": 1,
+          "tbapi_finance__crowdsense__get_all_social_spikes_by_coin_name->tbapi_finance__corporate_supply_chain__supply_chain": 1,
+          "tbapi_finance__demo_project_v3__get_product->tbapi_finance__exchange_rates_api__latest": 1,
+          "tbapi_finance__mortgage_calculator_by_api_ninjas__v1_mortgagecalculator->tbapi_finance__inflation_by_api_ninjas__v1_inflation": 1
+        },
+        "path_2gram": {
+          "question_classifier->llm->answer": 3,
+          "question_classifier->tbapi_finance__kiann_options_project__opt_gamma->answer": 1,
+          "question_classifier->tbapi_finance__simple_interest_payment_calculator__paymentcalculatorsimple_calculate->answer": 1,
+          "question_classifier->tbapi_finance__currency_quake__market_status->variable_aggregator": 1,
+          "tbapi_finance__alpaca_trading__get_the_clock->variable_aggregator->answer": 1,
+          "question_classifier->tbapi_finance__alpaca_trading__get_the_clock->variable_aggregator": 1,
+          "tbapi_finance__currency_quake__market_status->variable_aggregator->answer": 1,
+          "tbapi_finance__wallet__total_user_balance->variable_aggregator->answer": 1,
+          "question_classifier->tbapi_finance__wallet__total_user_balance->variable_aggregator": 1,
+          "tbapi_finance__card_validator__generate_fake_credit_card_number->variable_aggregator->answer": 1,
+          "question_classifier->tbapi_finance__european_central_bank_reference_rate__getreferencerates->variable_aggregator": 1,
+          "tbapi_finance__european_central_bank_reference_rate__getreferencerates->variable_aggregator->answer": 1,
+          "question_classifier->tbapi_finance__card_validator__generate_fake_credit_card_number->variable_aggregator": 1,
+          "question_classifier->tbapi_finance__sundayfinance__get_the_yield->answer": 1,
+          "question_classifier->tbapi_finance__prague_stock_exchange__api_trades_stock->answer": 1,
+          "question_classifier->tbapi_finance__piotrosky_f_score__getfscore->answer": 1,
+          "question_classifier->tbapi_finance__kiann_options_project__normal_call->answer": 1,
+          "question_classifier->tbapi_finance__involve_thailand_fx_rates__get_latest_fx_rates->answer": 1
+        }
+      },
+      "toolbench_runtime_retrieval": true
+    }
+  }
+}

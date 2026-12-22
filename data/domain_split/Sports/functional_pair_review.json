@@ -1,0 +1,2302 @@
+[
+  {
+    "seen_tool": "Bet-at-Home",
+    "unseen_tool": "FDJ",
+    "capability": "sports betting matches and odds",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "Source-backed endpoint mappings support the listed capability only: Matches, Odds",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "Bet-at-Home": {
+        "metadata_path": "data/tools/Sports/bet_at_home.json",
+        "metadata_sha256": "c05069455f3903545b03b797b8dd72ce0c3bd9ec226302f7947602207ebe70c6",
+        "available_apis": [
+          "Matches",
+          "Odds"
+        ],
+        "active": true
+      },
+      "FDJ": {
+        "metadata_path": "data/tools/Sports/fdj.json",
+        "metadata_sha256": "b5321bf67ccc8a870450f4f6d0ef4e174d75c717c979a597ddb5193f9a8f9265",
+        "available_apis": [
+          "Matches",
+          "Odds"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "Matches",
+        "unseen_api": "Matches",
+        "argument_mapping": [],
+        "response_mapping": [
+          {
+            "seen_field": "*.bookie",
+            "unseen_field": "*.bookie",
+            "semantics": "Identifies the betting provider"
+          },
+          {
+            "seen_field": "*.country",
+            "unseen_field": "*.country",
+            "semantics": "Geographical coverage of the matches"
+          },
+          {
+            "seen_field": "*.sports",
+            "unseen_field": "*.sports",
+            "semantics": "Type of sport"
+          },
+          {
+            "seen_field": "*.game_url",
+            "unseen_field": "*.game_url",
+            "semantics": "URL for the match details"
+          },
+          {
+            "seen_field": "*.url",
+            "unseen_field": "*.url",
+            "semantics": "URL for betting on the match"
+          }
+        ],
+        "coverage_constraints": "Bet-at-Home focuses on Copa Sudamericana while FDJ focuses on the Women's World Cup. Match entity, location, period and units; resolve provider-local IDs independently. This is an endpoint capability contract, not an executable conversion or a claim of equal values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"Bet-at-Home\"}",
+          "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"FDJ\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"Bet-at-Home\"}",
+            "response_sha256": "1817b824f067f9d9eb29425d951b270cb49bee7d5b5d944e4db4f24c246b6964",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10305_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "361789d32b81c5059257fb5f748f9eccf17932527685bf7bb4cca1b623b6d413",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"FDJ\"}",
+            "response_sha256": "775dd2b2565db6d7fe5444d6133099b7badcca355ad7bb5bccc1325c35c9c802",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10744_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "aad0229edca9549923c6b014ec204b7cba3fc490d50fb62f31d5ddb0fc48e555",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false,
+        "input_bindings": {
+          "seen": {},
+          "unseen": {}
+        }
+      },
+      {
+        "seen_api": "Odds",
+        "unseen_api": "Odds",
+        "argument_mapping": [],
+        "response_mapping": [
+          {
+            "seen_field": "*.bookie",
+            "unseen_field": "*.bookie",
+            "semantics": "Identifies the betting provider"
+          },
+          {
+            "seen_field": "*.country",
+            "unseen_field": "*.country",
+            "semantics": "Geographical coverage of the odds"
+          },
+          {
+            "seen_field": "*.sport",
+            "unseen_field": "*.sport",
+            "semantics": "Type of sport"
+          },
+          {
+            "seen_field": "*.home_team",
+            "unseen_field": "*.home_team",
+            "semantics": "Home team in the match"
+          },
+          {
+            "seen_field": "*.away_team",
+            "unseen_field": "*.away_team",
+            "semantics": "Away team in the match"
+          },
+          {
+            "seen_field": "*.match",
+            "unseen_field": "*.match",
+            "semantics": "Match identifier"
+          },
+          {
+            "seen_field": "*.url",
+            "unseen_field": "*.url",
+            "semantics": "URL for betting on the odds"
+          }
+        ],
+        "coverage_constraints": "Bet-at-Home provides odds for various leagues while FDJ focuses on the Women's World Cup. Match entity, location, period and units; resolve provider-local IDs independently. This is an endpoint capability contract, not an executable conversion or a claim of equal values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Odds\",\"params\":{},\"tool_name\":\"Bet-at-Home\"}",
+          "{\"api_name\":\"Odds\",\"params\":{},\"tool_name\":\"FDJ\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Odds\",\"params\":{},\"tool_name\":\"Bet-at-Home\"}",
+            "response_sha256": "281c1dbc846b850d3422efe8dc0ce790502900572efc1c294a97cf2f76e5dc9a",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10305_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "361789d32b81c5059257fb5f748f9eccf17932527685bf7bb4cca1b623b6d413",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"Odds\",\"params\":{},\"tool_name\":\"FDJ\"}",
+            "response_sha256": "01282d95b5a485f7224d09d3241d9069c93f1f70c269e18dbfbeba851a01802b",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10744_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "aad0229edca9549923c6b014ec204b7cba3fc490d50fb62f31d5ddb0fc48e555",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false,
+        "input_bindings": {
+          "seen": {},
+          "unseen": {}
+        }
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": true,
+      "source_records_examined": {
+        "seen": 88,
+        "unseen": 54
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "Bet-at-Home",
+        "unseen_tool": "FDJ"
+      },
+      "outcome": "revalidated_existing_contract",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  },
+  {
+    "seen_tool": "Betcity",
+    "unseen_tool": "Dreambet",
+    "capability": "sports betting matches and odds",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "Source-backed endpoint mappings support the listed capability only: Matches",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "Betcity": {
+        "metadata_path": "data/tools/Sports/betcity.json",
+        "metadata_sha256": "ca8f8206b9e93d2c117d32fb0b06a827edfda4709270aabcb7cc4eaf725ad527",
+        "available_apis": [
+          "Matches",
+          "Odds"
+        ],
+        "active": true
+      },
+      "Dreambet": {
+        "metadata_path": "data/tools/Sports/dreambet.json",
+        "metadata_sha256": "cf21e18f0657a1d208b814a420a4c700e1ff197d1800bf5d685843738cdbd0ff",
+        "available_apis": [
+          "Matches",
+          "Odds"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "Matches",
+        "unseen_api": "Matches",
+        "argument_mapping": [],
+        "response_mapping": [
+          {
+            "seen_field": "*.bookie",
+            "unseen_field": "*.bookie",
+            "semantics": "Identifies the betting provider."
+          },
+          {
+            "seen_field": "*.country",
+            "unseen_field": "*.country",
+            "semantics": "Indicates the geographical region of the matches."
+          },
+          {
+            "seen_field": "*.game_url",
+            "unseen_field": "*.game_url",
+            "semantics": "URL to the specific game details."
+          },
+          {
+            "seen_field": "*.sports",
+            "unseen_field": "*.sports",
+            "semantics": "Type of sport for the matches."
+          },
+          {
+            "seen_field": "*.url",
+            "unseen_field": "*.url",
+            "semantics": "URL to the matches listing."
+          }
+        ],
+        "coverage_constraints": "Both APIs cover soccer matches, but specific match availability may vary by provider. Match entity, location, period and units; resolve provider-local IDs independently. This is an endpoint capability contract, not an executable conversion or a claim of equal values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"Betcity\"}",
+          "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"Dreambet\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"Betcity\"}",
+            "response_sha256": "89504be6d3a37ea0f498b51f5ed3ebd4125d4fa7eaf5db67978c69f4ce663003",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10353_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "2a39b93b393fa1d6c28199a44ea931d3aa8454857076a3402d7e4a326092fc23",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"Dreambet\"}",
+            "response_sha256": "d6dde6940678e4162780c7a4b6ea6849af9de8c0baec1f8e84dd72f4c76fea16",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10725_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "13eb01f40a821c7e4286b8bb4c58b7429b1d1d37884c883e66a9003c8e2d57e6",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false,
+        "input_bindings": {
+          "seen": {},
+          "unseen": {}
+        }
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": true,
+      "source_records_examined": {
+        "seen": 77,
+        "unseen": 70
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "Betcity",
+        "unseen_tool": "Dreambet"
+      },
+      "outcome": "revalidated_existing_contract",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  },
+  {
+    "seen_tool": "Cbet",
+    "unseen_tool": "Betmaster",
+    "capability": "sports betting matches and odds",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "Source-backed endpoint mappings support the listed capability only: Matches and Odds for soccer events",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "Cbet": {
+        "metadata_path": "data/tools/Sports/cbet.json",
+        "metadata_sha256": "d24340be0abb57e9577bbdab4617de690113fe84d92a2b1accb4f6e310e6f7ed",
+        "available_apis": [
+          "Matches",
+          "Odds"
+        ],
+        "active": true
+      },
+      "Betmaster": {
+        "metadata_path": "data/tools/Sports/betmaster.json",
+        "metadata_sha256": "8b951e43811d7b9a5657d40c462eb5012e8d653282de46bc0fa9e32185f81262",
+        "available_apis": [
+          "Matches",
+          "Odds"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "Matches",
+        "unseen_api": "Matches",
+        "argument_mapping": [],
+        "response_mapping": [
+          {
+            "seen_field": "*.bookie",
+            "unseen_field": "*.bookie",
+            "semantics": "Identifies the betting provider"
+          },
+          {
+            "seen_field": "*.country",
+            "unseen_field": "*.country",
+            "semantics": "Country of the match"
+          }
+        ],
+        "coverage_constraints": "Cbet focuses on 'copasud' while Betmaster uses 'world' for country coverage. Match entity, location, period and units; resolve provider-local IDs independently. This is an endpoint capability contract, not an executable conversion or a claim of equal values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"Cbet\"}",
+          "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"Betmaster\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"Cbet\"}",
+            "response_sha256": "55a8a21cdf0dd84fa716c5545440343d55aa4dd37ec9bf8c52632a1906363acc",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10774_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "3590157021cfdc6a031d9709f5b5c789d806c5af363555c50645ae9d74d7b022",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"Betmaster\"}",
+            "response_sha256": "d44797516b2d4d7b0aefc565ec597fa155373da0e7b00f363f186faf3516b436",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10580_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "f5902dda10e3c4ccad5dfa95c5e8b0270f250fe89799d51ed74ade3bf9fed80c",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false,
+        "input_bindings": {
+          "seen": {},
+          "unseen": {}
+        }
+      },
+      {
+        "seen_api": "Odds",
+        "unseen_api": "Odds",
+        "argument_mapping": [],
+        "response_mapping": [
+          {
+            "seen_field": "*.bookie",
+            "unseen_field": "*.bookie",
+            "semantics": "Identifies the betting provider"
+          },
+          {
+            "seen_field": "*.match",
+            "unseen_field": "*.match",
+            "semantics": "Description of the match"
+          },
+          {
+            "seen_field": "*.away_team",
+            "unseen_field": "*.away_team",
+            "semantics": "Name of the away team"
+          },
+          {
+            "seen_field": "*.home_team",
+            "unseen_field": "*.home_team",
+            "semantics": "Name of the home team"
+          }
+        ],
+        "coverage_constraints": "Cbet provides odds for 'world' while Betmaster also uses 'world' but with different teams. Match entity, location, period and units; resolve provider-local IDs independently. This is an endpoint capability contract, not an executable conversion or a claim of equal values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Odds\",\"params\":{},\"tool_name\":\"Cbet\"}",
+          "{\"api_name\":\"Odds\",\"params\":{},\"tool_name\":\"Betmaster\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Odds\",\"params\":{},\"tool_name\":\"Cbet\"}",
+            "response_sha256": "cb28f51a143830850e2f6c6068026b3b90b1ac112c5345f66674706cad383639",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10774_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "3590157021cfdc6a031d9709f5b5c789d806c5af363555c50645ae9d74d7b022",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"Odds\",\"params\":{},\"tool_name\":\"Betmaster\"}",
+            "response_sha256": "d44797516b2d4d7b0aefc565ec597fa155373da0e7b00f363f186faf3516b436",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10580_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "f5902dda10e3c4ccad5dfa95c5e8b0270f250fe89799d51ed74ade3bf9fed80c",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false,
+        "input_bindings": {
+          "seen": {},
+          "unseen": {}
+        }
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": true,
+      "source_records_examined": {
+        "seen": 71,
+        "unseen": 78
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "Cbet",
+        "unseen_tool": "Betmaster"
+      },
+      "outcome": "revalidated_existing_contract",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  },
+  {
+    "seen_tool": "Chillybets",
+    "unseen_tool": "Bildbet",
+    "capability": "sports betting matches and odds",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "Source-backed endpoint mappings support the listed capability only: Matches, Odds",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "Chillybets": {
+        "metadata_path": "data/tools/Sports/chillybets.json",
+        "metadata_sha256": "17110287812c2a248afaf0c5e6f25369afab9f1d257e140c0dda08b12ae8ec3f",
+        "available_apis": [
+          "Matches",
+          "Odds"
+        ],
+        "active": true
+      },
+      "Bildbet": {
+        "metadata_path": "data/tools/Sports/bildbet.json",
+        "metadata_sha256": "f57fa93f8ad37f69e41f16318470eacc8c4614122316dda301a00b5b51f51340",
+        "available_apis": [
+          "Matches",
+          "Odds"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "Matches",
+        "unseen_api": "Matches",
+        "argument_mapping": [],
+        "response_mapping": [
+          {
+            "seen_field": "*.bookie",
+            "unseen_field": "*.bookie",
+            "semantics": "Identifies the betting provider"
+          },
+          {
+            "seen_field": "*.country",
+            "unseen_field": "*.country",
+            "semantics": "Country where the match is taking place"
+          },
+          {
+            "seen_field": "*.sports",
+            "unseen_field": "*.sports",
+            "semantics": "Type of sport"
+          },
+          {
+            "seen_field": "*.url",
+            "unseen_field": "*.url",
+            "semantics": "Link to the match details"
+          }
+        ],
+        "coverage_constraints": "Different geographical coverage; Chillybets has matches from Norway, England, and others, while Bildbet has matches from Copasud. Match entity, location, period and units; resolve provider-local IDs independently. This is an endpoint capability contract, not an executable conversion or a claim of equal values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"Chillybets\"}",
+          "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"Bildbet\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"Chillybets\"}",
+            "response_sha256": "8eb4ffc9330183a776cc78c034e6f83c9b728c884fedfb72450ffa3eca908319",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10932_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "c64c498c15a21fc347318a50fbb8457be71e6e5908c7d6b6baebabad1c26c0b9",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"Matches\",\"params\":{},\"tool_name\":\"Bildbet\"}",
+            "response_sha256": "9197444b9d281a713851350262612a38364255717ad8d6f7ee201a1cb68976ce",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10978_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "e39a9deb7dc47b099e208813922172570028a2e21234e88c4b0705d15e5bed33",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false,
+        "input_bindings": {
+          "seen": {},
+          "unseen": {}
+        }
+      },
+      {
+        "seen_api": "Odds",
+        "unseen_api": "Odds",
+        "argument_mapping": [],
+        "response_mapping": [
+          {
+            "seen_field": "*.bookie",
+            "unseen_field": "*.bookie",
+            "semantics": "Identifies the betting provider"
+          },
+          {
+            "seen_field": "*.country",
+            "unseen_field": "*.country",
+            "semantics": "Country where the odds are applicable"
+          },
+          {
+            "seen_field": "*.match",
+            "unseen_field": "*.match",
+            "semantics": "Description of the match"
+          },
+          {
+            "seen_field": "*.home_team",
+            "unseen_field": "*.home_team",
+            "semantics": "Home team in the match"
+          },
+          {
+            "seen_field": "*.away_team",
+            "unseen_field": "*.away_team",
+            "semantics": "Away team in the match"
+          },
+          {
+            "seen_field": "*.away",
+            "unseen_field": "*.away",
+            "semantics": "Odds for the away team"
+          },
+          {
+            "seen_field": "*.home",
+            "unseen_field": "*.home",
+            "semantics": "Odds for the home team"
+          }
+        ],
+        "coverage_constraints": "Different geographical coverage; Chillybets has odds from Norway, while Bildbet has odds from a broader range including world matches. Match entity, location, period and units; resolve provider-local IDs independently. This is an endpoint capability contract, not an executable conversion or a claim of equal values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Odds\",\"params\":{},\"tool_name\":\"Chillybets\"}",
+          "{\"api_name\":\"Odds\",\"params\":{},\"tool_name\":\"Bildbet\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Odds\",\"params\":{},\"tool_name\":\"Chillybets\"}",
+            "response_sha256": "9843b002e33aef2b8865f406135d0a34ee708c428a0f3be90ad54a19178e0b5d",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10932_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "c64c498c15a21fc347318a50fbb8457be71e6e5908c7d6b6baebabad1c26c0b9",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"Odds\",\"params\":{},\"tool_name\":\"Bildbet\"}",
+            "response_sha256": "22e30ef26102d82a27d2aa50ccae6ced64ebf932759c3279f84ab6a7f222ec65",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10978_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "e39a9deb7dc47b099e208813922172570028a2e21234e88c4b0705d15e5bed33",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false,
+        "input_bindings": {
+          "seen": {},
+          "unseen": {}
+        }
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": true,
+      "source_records_examined": {
+        "seen": 66,
+        "unseen": 70
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "Chillybets",
+        "unseen_tool": "Bildbet"
+      },
+      "outcome": "revalidated_existing_contract",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  },
+  {
+    "seen_tool": "Dafabet",
+    "unseen_tool": "Football Betting Odds",
+    "capability": "football betting odds",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "Upcoming football match 1X2 odds. Match fixtures, market settlement and timestamp; bookmaker odds can differ.",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "Dafabet": {
+        "metadata_path": "data/tools/Sports/dafabet.json",
+        "metadata_sha256": "297fffe41292c6a1f3624d4283a33340ac9b03b558effcb9b14dac735a6f2f77",
+        "available_apis": [
+          "Matches",
+          "Odds"
+        ],
+        "active": true
+      },
+      "Football Betting Odds": {
+        "metadata_path": "data/tools/Sports/football_betting_odds.json",
+        "metadata_sha256": "5982eca9d55f5d7cdc99817e1ce5b6f5e9a504392b82b9cc4bf60e73a171a18b",
+        "available_apis": [
+          "/provider2/live/inplaying",
+          "/provider2/live/list",
+          "/provider2/live/upcoming",
+          "/provider3/live/list",
+          "/provider3/live/upcoming",
+          "/provider4/live/inplaying"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "Odds",
+        "unseen_api": "/provider2/live/upcoming",
+        "argument_mapping": [],
+        "input_bindings": {
+          "seen": {},
+          "unseen": {}
+        },
+        "response_mapping": [
+          {
+            "seen_field": "*.home_team",
+            "unseen_field": "*.home",
+            "semantics": "Home team."
+          },
+          {
+            "seen_field": "*.away_team",
+            "unseen_field": "*.away",
+            "semantics": "Away team."
+          },
+          {
+            "seen_field": "*.home",
+            "unseen_field": "*.odds.home",
+            "semantics": "Decimal home-win odds for the same market."
+          }
+        ],
+        "coverage_constraints": "Upcoming football match 1X2 odds. Match fixtures, market settlement and timestamp; bookmaker odds can differ. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Odds\",\"params\":{},\"tool_name\":\"Dafabet\"}",
+          "{\"api_name\":\"/provider2/live/upcoming\",\"params\":{},\"tool_name\":\"Football Betting Odds\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Odds\",\"params\":{},\"tool_name\":\"Dafabet\"}",
+            "response_sha256": "7f76401d5b7b06693e7e0ff712c27c2a89f13b6f522698af4f08a8700a255113",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10327_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "365126658d798b53af4a00a33f79e222f82f71a1c5d534fbc76a6f2b7aaadf9c",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"/provider2/live/upcoming\",\"params\":{},\"tool_name\":\"Football Betting Odds\"}",
+            "response_sha256": "ca943f13c455c9b7566bfff0755ec3dd290648521007f9868663757e78171ad6",
+            "source": {
+              "source_path": "data/tool_response_cache/Sports/football_betting_odds_for_Sports/provider2_live_upcoming.json",
+              "sha256": "586b478cf390362d247118ad04dfc26ddc951a4d11493f8cf573144770d0a58c",
+              "cache_key": "{}",
+              "validation": "unique_provider_cache_exact_arguments_and_recorded_prefix",
+              "prefix_characters": 1024,
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": false,
+      "source_records_examined": {
+        "seen": 65,
+        "unseen": 49
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "Dafabet",
+        "unseen_tool": "Football Betting Odds"
+      },
+      "outcome": "corrected_endpoint_mapping",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  },
+  {
+    "seen_tool": "Free NBA",
+    "unseen_tool": "NBA Statistics API",
+    "capability": "NBA player discovery",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "NBA player directory only; restrict source roster to players in the target season.",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "Free NBA": {
+        "metadata_path": "data/tools/Sports/free_nba.json",
+        "metadata_sha256": "5c0a57a67f4feb9e857b02c7267d5dd5f917e319c975491fc546d8dcd2e60f93",
+        "available_apis": [
+          "Get All Games",
+          "Get All Players",
+          "Get All Stats",
+          "Get All Teams",
+          "Get Specific Player",
+          "Get a Specific Game",
+          "Get a Specific Team"
+        ],
+        "active": true
+      },
+      "NBA Statistics API": {
+        "metadata_path": "data/tools/Sports/nba_statistics_api.json",
+        "metadata_sha256": "eb2c06d6f130b6c857850551fa5c0b815e04e8da8a2164dde9ef147a827d0d91",
+        "available_apis": [
+          "allPlayersBySeason",
+          "topAssistsBySeasonTotalAssists",
+          "topAssistsInThePlayoffsBySeasonTotalAssists",
+          "topScorersBySeasonTotalPoints",
+          "topScorersInThePlayoffsBySeasonTotalPoints"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "Get All Players",
+        "unseen_api": "allPlayersBySeason",
+        "argument_mapping": [],
+        "input_bindings": {
+          "seen": {},
+          "unseen": {}
+        },
+        "response_mapping": [
+          {
+            "seen_field": "data.first_name",
+            "unseen_field": "results.player_name",
+            "semantics": "First name as part of target full name."
+          },
+          {
+            "seen_field": "data.last_name",
+            "unseen_field": "results.player_name",
+            "semantics": "Combine source first and last names to match target full name; never equate provider IDs."
+          }
+        ],
+        "coverage_constraints": "NBA player directory only; restrict source roster to players in the target season. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Get All Players\",\"params\":{},\"tool_name\":\"Free NBA\"}",
+          "{\"api_name\":\"allPlayersBySeason\",\"params\":{},\"tool_name\":\"NBA Statistics API\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Get All Players\",\"params\":{},\"tool_name\":\"Free NBA\"}",
+            "response_sha256": "8add372badb4cc52a320e6b190fd634176ae13bc126d9de3e6378d93e370ee53",
+            "source": {
+              "source_path": "data/tool_response_cache/Sports/free_nba_for_Sports/get_all_players.json",
+              "sha256": "c05dd5f5917bc233a6c29cbf9a50ca82535be929981f4b05e970649cf874e6a3",
+              "cache_key": "{}",
+              "validation": "unique_provider_cache_exact_arguments_and_recorded_prefix",
+              "prefix_characters": 1024,
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"allPlayersBySeason\",\"params\":{},\"tool_name\":\"NBA Statistics API\"}",
+            "response_sha256": "f8e269338abd9402d54ffc0353967e39bbde1f5a0116e23832e21ffbf66ce3e9",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/19224_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "1f15cf5afea5e25f046eb68d913990f170a2be182dcbb99d285ae9ffc3e2fc4d",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": false,
+      "source_records_examined": {
+        "seen": 26,
+        "unseen": 62
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "Free NBA",
+        "unseen_tool": "NBA Statistics API"
+      },
+      "outcome": "corrected_endpoint_mapping",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  },
+  {
+    "seen_tool": "Formula 1 Standings",
+    "unseen_tool": "FIA Formula 1 Championship Statistics",
+    "capability": "Formula One constructor standings",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "Constructor standings in the season reported by each endpoint; archived example seasons differ and cannot be compared numerically.",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "Formula 1 Standings": {
+        "metadata_path": "data/tools/Sports/formula_1_standings.json",
+        "metadata_sha256": "85ef3e93d2b7e6afc834ef65dc2562b76735b581b20dbba5a3a29ad67f2e517a",
+        "available_apis": [
+          "Constructor Standings",
+          "Driver Standings",
+          "Races"
+        ],
+        "active": true
+      },
+      "FIA Formula 1 Championship Statistics": {
+        "metadata_path": "data/tools/Sports/fia_formula_1_championship_statistics.json",
+        "metadata_sha256": "d23d5662aab93172568650b77a733c990cb8254205e154bc4189ed7ba402432e",
+        "available_apis": [
+          "Constructors Standings",
+          "Drivers Standings",
+          "Fastest Laps Result",
+          "Pitstop Summary",
+          "Practice Session Results",
+          "Qualifying Results",
+          "Race Calendar",
+          "Starting Grid",
+          "Teams"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "Constructor Standings",
+        "unseen_api": "Constructors Standings",
+        "argument_mapping": [],
+        "input_bindings": {
+          "seen": {},
+          "unseen": {}
+        },
+        "response_mapping": [
+          {
+            "seen_field": "results.team_name",
+            "unseen_field": "constructorStandings.team",
+            "semantics": "Constructor name."
+          },
+          {
+            "seen_field": "results.position",
+            "unseen_field": "constructorStandings.pos",
+            "semantics": "Championship position."
+          },
+          {
+            "seen_field": "results.points",
+            "unseen_field": "constructorStandings.pts",
+            "semantics": "Championship points; parse numeric strings without rounding."
+          }
+        ],
+        "coverage_constraints": "Constructor standings in the season reported by each endpoint; archived example seasons differ and cannot be compared numerically. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Constructor Standings\",\"params\":{},\"tool_name\":\"Formula 1 Standings\"}",
+          "{\"api_name\":\"Constructors Standings\",\"params\":{},\"tool_name\":\"FIA Formula 1 Championship Statistics\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Constructor Standings\",\"params\":{},\"tool_name\":\"Formula 1 Standings\"}",
+            "response_sha256": "c3f464a8de32015a8047efc09fc092e960872d9ecfe6ee4f12cd95053d186bdb",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10871_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "596fe74bda92829b7685a64496df3af818d005ca2b2cbf16766e840d8d52afe9",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"Constructors Standings\",\"params\":{},\"tool_name\":\"FIA Formula 1 Championship Statistics\"}",
+            "response_sha256": "21c98a3a46dcd774636d691de546f95f65d4c097b35f34817dbba7a72e94f7ac",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/19112_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "0c2f9a3d52c0d9b82b77d16d76de0730f426f6eab2b4e8fc4c588abae491ad2f",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": false,
+      "source_records_examined": {
+        "seen": 57,
+        "unseen": 30
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "Formula 1 Standings",
+        "unseen_tool": "FIA Formula 1 Championship Statistics"
+      },
+      "outcome": "corrected_endpoint_mapping",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  },
+  {
+    "seen_tool": "F1 Race Schedule",
+    "unseen_tool": "Formula 1 - fixed",
+    "capability": "Formula One race schedule",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "Formula One season schedule; match season and circuit. XML evidence uses only completed elements in the recorded prefix.",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "F1 Race Schedule": {
+        "metadata_path": "data/tools/Sports/f1_race_schedule.json",
+        "metadata_sha256": "baa209996623d2d035390874783b47de4f203269b3f621bb67319a1ef73d31a8",
+        "available_apis": [
+          "Race List",
+          "Select Race based on ID",
+          "Select Race based on Race Number"
+        ],
+        "active": true
+      },
+      "Formula 1 - fixed": {
+        "metadata_path": "data/tools/Sports/formula_1_fixed.json",
+        "metadata_sha256": "3c82d3e1dc38683e79f3aa7f6593824323e7046e937fe13d6c5366ab43eba4cb",
+        "available_apis": [
+          "Constructorstandingsafterarace",
+          "Currentconstructor'sstanding",
+          "Driverstandingsbyspecifyingthedriver",
+          "Laptime",
+          "Listofallconstructorswithinaraceinayear",
+          "Pitstopdataforarace",
+          "QualifyingResults",
+          "RaceResult",
+          "Scheduleofthecurrentseason"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "Race List",
+        "unseen_api": "Scheduleofthecurrentseason",
+        "argument_mapping": [],
+        "input_bindings": {
+          "seen": {},
+          "unseen": {}
+        },
+        "response_mapping": [
+          {
+            "seen_field": "track",
+            "unseen_field": "xml:MRData.RaceTable.Race.Circuit.CircuitName",
+            "semantics": "Circuit name."
+          },
+          {
+            "seen_field": "date",
+            "unseen_field": "xml:MRData.RaceTable.Race.Date",
+            "semantics": "Race calendar date; preserve timezone distinctions for start times."
+          }
+        ],
+        "coverage_constraints": "Formula One season schedule; match season and circuit. XML evidence uses only completed elements in the recorded prefix. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Race List\",\"params\":{},\"tool_name\":\"F1 Race Schedule\"}",
+          "{\"api_name\":\"Scheduleofthecurrentseason\",\"params\":{},\"tool_name\":\"Formula 1 - fixed\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Race List\",\"params\":{},\"tool_name\":\"F1 Race Schedule\"}",
+            "response_sha256": "adee33842aaf3fa2b6a5d70bdfc6a6f9962c7a5534ca8e2097ca873a2124e6d5",
+            "source": {
+              "source_path": "data/tool_response_cache/Sports/f1_race_schedule_for_Sports/race_list.json",
+              "sha256": "35f4679481af1a6747ea9e4c1c4bf000795896c9c13c4f89cad3359573c45978",
+              "cache_key": "{}",
+              "validation": "unique_provider_cache_exact_arguments_and_recorded_prefix",
+              "prefix_characters": 1024,
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"Scheduleofthecurrentseason\",\"params\":{},\"tool_name\":\"Formula 1 - fixed\"}",
+            "response_sha256": "209b06ddd558dcb5e8cb95e940c0ae6e69220d4e01a7dc1616d9c51085fd07f9",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10630_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "205b8d65f0bea78281ac1cf93cad6ea2c02d5af832b3d8c06ce7a34d5e3b187c",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": false,
+      "source_records_examined": {
+        "seen": 39,
+        "unseen": 36
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "F1 Race Schedule",
+        "unseen_tool": "Formula 1 - fixed"
+      },
+      "outcome": "corrected_endpoint_mapping",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  },
+  {
+    "seen_tool": "Cricbuzz Cricket",
+    "unseen_tool": "Cricket Live Data",
+    "capability": "Cricket series directory",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "Cricket series discovery in overlapping competition coverage; source and target series IDs are resolved independently.",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "Cricbuzz Cricket": {
+        "metadata_path": "data/tools/Sports/cricbuzz_cricket.json",
+        "metadata_sha256": "16c7f92787ef086d08efd16e9aa2fb5259d2a1e064441f6d1d8a7ec3540c1200",
+        "available_apis": [
+          "matches/get-leanback",
+          "schedules/list",
+          "series/get-news",
+          "series/get-players",
+          "series/get-stats",
+          "series/get-venues",
+          "series/list",
+          "teams/get-news",
+          "teams/list"
+        ],
+        "active": true
+      },
+      "Cricket Live Data": {
+        "metadata_path": "data/tools/Sports/cricket_live_data.json",
+        "metadata_sha256": "c96ad450ebc7897e5f6805829980540e754eed1a59bdcf3445667aef5873405a",
+        "available_apis": [
+          "Fixtures",
+          "Fixtures By Date",
+          "Fixtures By Series",
+          "Match Scorecard",
+          "Results",
+          "Results By Date",
+          "Series"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "series/list",
+        "unseen_api": "Series",
+        "argument_mapping": [],
+        "input_bindings": {
+          "seen": {
+            "type": "international, domestic or league as declared by source."
+          },
+          "unseen": {}
+        },
+        "response_mapping": [
+          {
+            "seen_field": "seriesMapProto.series.name",
+            "unseen_field": "results.series.series_name",
+            "semantics": "Cricket series name."
+          }
+        ],
+        "coverage_constraints": "Cricket series discovery in overlapping competition coverage; source and target series IDs are resolved independently. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"series/list\",\"params\":{\"type\":\"domestic\"},\"tool_name\":\"Cricbuzz Cricket\"}",
+          "{\"api_name\":\"Series\",\"params\":{},\"tool_name\":\"Cricket Live Data\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"series/list\",\"params\":{\"type\":\"domestic\"},\"tool_name\":\"Cricbuzz Cricket\"}",
+            "response_sha256": "1058f41467e91cc0a7ef0143165a123267dcf97a133fef50daed8e6177fa171e",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/44192_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "5a4ddc8ec52586159fd457e1d83c589a1ed3733ed49b0dd735ca4e5aaf19f881",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"Series\",\"params\":{},\"tool_name\":\"Cricket Live Data\"}",
+            "response_sha256": "4fbf18e1b820bd43771388fda907637826205f948c4c4e2847c9166d628ae4ae",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/1970_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "f49ef99b45c9682b360f2adfd3e85a63a0810a1c9189aac24122b8061833d738",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": false,
+      "source_records_examined": {
+        "seen": 44,
+        "unseen": 24
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "Cricbuzz Cricket",
+        "unseen_tool": "Cricket Live Data"
+      },
+      "outcome": "corrected_endpoint_mapping",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  },
+  {
+    "seen_tool": "Ice Hockey Data",
+    "unseen_tool": "IceHockeyApi",
+    "capability": "Ice-hockey results by date",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "Completed ice-hockey match results; filter target schedules to finished matches and match teams, date and competition.",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "Ice Hockey Data": {
+        "metadata_path": "data/tools/Sports/ice_hockey_data.json",
+        "metadata_sha256": "19c228369afbf052fdc86fa2d031dfa62d2d8a1c5da06b3b8384d9fee8dc26c7",
+        "available_apis": [
+          "Daily Match List-All",
+          "Daily Match List-Live",
+          "Daily Match List-Results",
+          "Daily Match List-Scheduled",
+          "Recent Match List",
+          "Tournament Fixture",
+          "Tournament Info",
+          "Tournament List",
+          "Tournament Standings",
+          "Tournament Teams"
+        ],
+        "active": true
+      },
+      "IceHockeyApi": {
+        "metadata_path": "data/tools/Sports/icehockeyapi.json",
+        "metadata_sha256": "213e47cb544235078fc17eb55ac6601db1b6daf314ea63dc7ae09ce8af849679",
+        "available_apis": [
+          "LiveMatches",
+          "MatchBestPlayers",
+          "MatchDetails",
+          "MatchManagers",
+          "MatchSchedules",
+          "MatchStatistics",
+          "TeamTournaments"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "Daily Match List-Results",
+        "unseen_api": "MatchSchedules",
+        "argument_mapping": [],
+        "input_bindings": {
+          "seen": {
+            "date": "Calendar date in source YYYY-MM-DD format."
+          },
+          "unseen": {
+            "day": "Integer day parsed from the same date.",
+            "month": "Integer month from the same date.",
+            "year": "Integer year from the same date."
+          }
+        },
+        "response_mapping": [
+          {
+            "seen_field": "homeTeam.score.current",
+            "unseen_field": "events.homeScore.current",
+            "semantics": "Home team final score, including overtime only under matching settlement rules."
+          },
+          {
+            "seen_field": "awayTeam.name",
+            "unseen_field": "events.awayTeam.name",
+            "semantics": "Away team identity."
+          }
+        ],
+        "coverage_constraints": "Completed ice-hockey match results; filter target schedules to finished matches and match teams, date and competition. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Daily Match List-Results\",\"params\":{\"date\":\"07/10/2022\"},\"tool_name\":\"Ice Hockey Data\"}",
+          "{\"api_name\":\"MatchSchedules\",\"params\":{\"day\":10,\"month\":11,\"year\":2022},\"tool_name\":\"IceHockeyApi\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Daily Match List-Results\",\"params\":{\"date\":\"07/10/2022\"},\"tool_name\":\"Ice Hockey Data\"}",
+            "response_sha256": "a33ed62d76e6d163d367e78dc2b5ad0a02aa0e879c20ad8b720f51501c14115c",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/44270_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "10ebe4f3906eeed0d48f1e7fd42e6ab953ee7bb1c3b5f2e21a49e6a0e6d860d1",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"MatchSchedules\",\"params\":{\"day\":10,\"month\":11,\"year\":2022},\"tool_name\":\"IceHockeyApi\"}",
+            "response_sha256": "ffc601b122b505b8458cd56196fbceafeb8b3362d08e431d64b11d93f50593b4",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/52984_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "d6d6d9a6de53e635380ee719afe1d5bd465cc8e0cad0a1d5798cc49df6312b14",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": false,
+      "source_records_examined": {
+        "seen": 31,
+        "unseen": 23
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "Ice Hockey Data",
+        "unseen_tool": "IceHockeyApi"
+      },
+      "outcome": "corrected_endpoint_mapping",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  },
+  {
+    "seen_tool": "SofaSport",
+    "unseen_tool": "FootApi",
+    "capability": "team_pre_match_form",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "Replace season aggregates with pre-match team form. SofaSport evidence is cricket and FootApi is football: capability is team-sport result sequences, not football-only or cross-sport points equality. Resolve event, sport and home/away roles independently; inspect provider sequence order before chronology comparisons. Shared backend independence is not established.",
+    "limitations": [
+      "Only the listed endpoint capability is supported; equal answers, whole-provider interchangeability and executable adapters are not established.",
+      "Agent review, not independent human validation or the original paper pairing."
+    ],
+    "evidence": {
+      "SofaSport": {
+        "metadata_path": "data/tools/Sports/sofasport.json",
+        "metadata_sha256": "8f80a15193be43c57acc8f6b9c4aa03f335436c6ecc1c311f1e4afb103bac16a",
+        "available_apis": [
+          "Form"
+        ],
+        "active": true
+      },
+      "FootApi": {
+        "metadata_path": "data/tools/Sports/footapi.json",
+        "metadata_sha256": "96933bff98b9040d863d434b034ec4b6ebb3d789e03a6feec77482e9273394bd",
+        "available_apis": [
+          "LeagueMedia",
+          "LeaguePowerRankingRounds",
+          "LeagueRounds",
+          "LeagueSeasonInfo",
+          "PreMatchForm"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "Form",
+        "unseen_api": "PreMatchForm",
+        "argument_mapping": [],
+        "input_bindings": {
+          "seen": {
+            "event_id": "Resolve native event_id from the requested entity, period and scope; preserve its declared type."
+          },
+          "unseen": {
+            "is_id": "Resolve native is_id from the requested entity, period and scope; preserve its declared type."
+          }
+        },
+        "response_mapping": [
+          {
+            "seen_field": "data.homeTeam.form",
+            "unseen_field": "homeTeam.form",
+            "semantics": "Home-team recent results in the provider order."
+          },
+          {
+            "seen_field": "data.awayTeam.form",
+            "unseen_field": "awayTeam.form",
+            "semantics": "Away-team recent results in the provider order."
+          },
+          {
+            "seen_field": "data.label",
+            "unseen_field": "label",
+            "semantics": "Competition standings value label, e.g. Pts."
+          }
+        ],
+        "coverage_constraints": "Replace season aggregates with pre-match team form. SofaSport evidence is cricket and FootApi is football: capability is team-sport result sequences, not football-only or cross-sport points equality. Resolve event, sport and home/away roles independently; inspect provider sequence order before chronology comparisons. Shared backend independence is not established.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Form\",\"params\":{\"event_id\":10188874},\"tool_name\":\"SofaSport\"}",
+          "{\"api_name\":\"PreMatchForm\",\"params\":{\"is_id\":10114139},\"tool_name\":\"FootApi\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Form\",\"params\":{\"event_id\":10188874},\"tool_name\":\"SofaSport\"}",
+            "response_sha256": "1f60d5a0018bdb9eb796b8ee15eb77a12858ccf4aa05bdd8eef8a640d7813b6b",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/27414_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "eed975c8394caef7450ba403599b60423b57a5a1547185aaf7dd29d634d84f9d",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"PreMatchForm\",\"params\":{\"is_id\":10114139},\"tool_name\":\"FootApi\"}",
+            "response_sha256": "8f3ad7ad4b6134a2a8b18a192fa43d41510a22e67c550af618520d2c48109cd1",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/52746_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "9775402a299746db84ab8b314fdb99ad2eb4c9937cac787ea227d0aa101dc30f",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_status": "insufficient_evidence",
+      "previous_approved": false,
+      "original_pair": {
+        "seen_tool": "Soccer Data",
+        "unseen_tool": "FootApi"
+      },
+      "original_capability": "association football matches teams and competitions",
+      "outcome": "replacement_or_narrowed_endpoint_contract",
+      "search_scope": [
+        "WorkflowGeneration recorded successful invocations",
+        "active exact replay snapshot",
+        "public API observations captured 2026-11-10"
+      ],
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved",
+    "provider_relationship": "Different API wrappers; independent backend ownership has not been established."
+  },
+  {
+    "seen_tool": "WOSTI-Futbol TV Peru",
+    "unseen_tool": "WOSTI-Futbol TV Spain",
+    "capability": "football television broadcast schedules",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "Source-backed endpoint mappings support the listed capability only: GetCompetitions",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "WOSTI-Futbol TV Peru": {
+        "metadata_path": "data/tools/Sports/wosti_futbol_tv_peru.json",
+        "metadata_sha256": "60fba81671a71ade6745703ee25db1a031642153c34f37ed2e541a54513594b9",
+        "available_apis": [
+          "GetCompetitions",
+          "GetCompetitionsId",
+          "GetEvents",
+          "GetEventsId",
+          "GetTeams"
+        ],
+        "active": true
+      },
+      "WOSTI-Futbol TV Spain": {
+        "metadata_path": "data/tools/Sports/wosti_futbol_tv_spain.json",
+        "metadata_sha256": "e3c89eaf582b7323afbd651b8f4131a3aabd301f47c5212c9d53c8fedbe25dda",
+        "available_apis": [
+          "GetCompetitions",
+          "GetCompetitionsId",
+          "GetEvents",
+          "GetTeams"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "GetCompetitions",
+        "unseen_api": "GetCompetitions",
+        "argument_mapping": [],
+        "response_mapping": [
+          {
+            "seen_field": "Sport",
+            "unseen_field": "Sport",
+            "semantics": "Both responses provide details about the sport, including MatchesSport, Id, Name, and Image."
+          },
+          {
+            "seen_field": "Id",
+            "unseen_field": "Id",
+            "semantics": "Both responses include a unique identifier for the competition."
+          },
+          {
+            "seen_field": "Name",
+            "unseen_field": "Name",
+            "semantics": "Both responses provide the name of the competition."
+          },
+          {
+            "seen_field": "Image",
+            "unseen_field": "Image",
+            "semantics": "Both responses include an image associated with the competition."
+          }
+        ],
+        "coverage_constraints": "Different geographical coverage (Peru vs Spain) but the same functionality. Match entity, location, period and units; resolve provider-local IDs independently. This is an endpoint capability contract, not an executable conversion or a claim of equal values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"GetCompetitions\",\"params\":{},\"tool_name\":\"WOSTI-Futbol TV Peru\"}",
+          "{\"api_name\":\"GetCompetitions\",\"params\":{},\"tool_name\":\"WOSTI-Futbol TV Spain\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"GetCompetitions\",\"params\":{},\"tool_name\":\"WOSTI-Futbol TV Peru\"}",
+            "response_sha256": "67ff610fc8f8e0922f1b26b55a698440cf34e7d96f2fc929a320daa123de2557",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10754_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "33daf8a6f8be9d483aae43151d500bb69c62b55db7d60b403a0f5e141324a1cd",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"GetCompetitions\",\"params\":{},\"tool_name\":\"WOSTI-Futbol TV Spain\"}",
+            "response_sha256": "ba4704d4aa9bea7a14b21d29e10d2960fffadec69b2c5db0a845dc94b040943e",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/19334_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "8896ae478842c84e3d0ff1a83b72e53d728193f8d6fe1dfcf92cf850cf9c5835",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false,
+        "input_bindings": {
+          "seen": {},
+          "unseen": {}
+        }
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": true,
+      "source_records_examined": {
+        "seen": 62,
+        "unseen": 47
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "WOSTI-Futbol TV Peru",
+        "unseen_tool": "WOSTI-Futbol TV Spain"
+      },
+      "outcome": "revalidated_existing_contract",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  },
+  {
+    "seen_tool": "NCAA Champions",
+    "unseen_tool": "NCAA Final Four",
+    "capability": "NCAA mens basketball champions and finals",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "Men NCAA championship runner-up and final score for overlapping years; Final Four membership is not equivalent to champion status.",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "NCAA Champions": {
+        "metadata_path": "data/tools/Sports/ncaa_champions.json",
+        "metadata_sha256": "079875cbecb68ce5cd0a28127b8956b8437a1f3729ac2e78042e02837ada54c4",
+        "available_apis": [
+          "Get NCAA Men 2000-2021"
+        ],
+        "active": true
+      },
+      "NCAA Final Four": {
+        "metadata_path": "data/tools/Sports/ncaa_final_four.json",
+        "metadata_sha256": "a2e9e6aa3a6da9585626a8b5b0c6268b7489f4cad72fdcf1e82b90de97960416",
+        "available_apis": [
+          "Final Four",
+          "Fourth Place",
+          "Location",
+          "Runner-up",
+          "Schools",
+          "Summary",
+          "Third Place"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "Get NCAA Men 2000-2021",
+        "unseen_api": "Runner-up",
+        "argument_mapping": [],
+        "input_bindings": {
+          "seen": {},
+          "unseen": {
+            "identifier": "A year in the 2000–2021 intersection; select matching ncaamen<year> source record."
+          }
+        },
+        "response_mapping": [
+          {
+            "seen_field": "*.RunnerUp",
+            "unseen_field": "runner_up",
+            "semantics": "NCAA men tournament runner-up team."
+          },
+          {
+            "seen_field": "*.score",
+            "unseen_field": "championship_score",
+            "semantics": "Championship game score, preserving overtime notation."
+          }
+        ],
+        "coverage_constraints": "Men NCAA championship runner-up and final score for overlapping years; Final Four membership is not equivalent to champion status. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Get NCAA Men 2000-2021\",\"params\":{},\"tool_name\":\"NCAA Champions\"}",
+          "{\"api_name\":\"Runner-up\",\"params\":{\"identifier\":\"1959\"},\"tool_name\":\"NCAA Final Four\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Get NCAA Men 2000-2021\",\"params\":{},\"tool_name\":\"NCAA Champions\"}",
+            "response_sha256": "7063ce751ab66bde3839ede427ab7793fd0e0c3d480e7959b1863f52e707e62d",
+            "source": {
+              "source_path": "data/tool_response_cache/Sports/ncaa_champions_for_Sports/get_ncaa_men_2000_2021.json",
+              "sha256": "0721739d055a92551e9ffc095ad7491623bd6612220208dd121dbc44a6427de8",
+              "cache_key": "{}",
+              "validation": "unique_provider_cache_exact_arguments_and_recorded_prefix",
+              "prefix_characters": 1024,
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"Runner-up\",\"params\":{\"identifier\":\"1959\"},\"tool_name\":\"NCAA Final Four\"}",
+            "response_sha256": "c5e19738a37570dd06ffd81b7eecea10d76b2a295d57071fb91a1b8b3465c06d",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10851_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "265727c19978434f149f26d27af11ffc400f55907290bed256ee0ffc9a60f105",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": false,
+      "source_records_examined": {
+        "seen": 14,
+        "unseen": 29
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "NCAA Champions",
+        "unseen_tool": "NCAA Final Four"
+      },
+      "outcome": "corrected_endpoint_mapping",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  },
+  {
+    "seen_tool": "Live Golf Data",
+    "unseen_tool": "Golf Leaderboard Data",
+    "capability": "Professional golfer discovery",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "Professional-golfer discovery within the ranked population only. Tournament placing and world-ranking points are distinct and are not mapped.",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "Live Golf Data": {
+        "metadata_path": "data/tools/Sports/live_golf_data.json",
+        "metadata_sha256": "c094d8c7aaf6f819e9d0f0aad5d85e9f93ef3a1d57f9c247cb7cd6ac9818cd8d",
+        "available_apis": [
+          "earnings",
+          "leaderboards",
+          "organizations",
+          "players",
+          "points",
+          "schedules",
+          "scorecards",
+          "tournaments"
+        ],
+        "active": true
+      },
+      "Golf Leaderboard Data": {
+        "metadata_path": "data/tools/Sports/golf_leaderboard_data.json",
+        "metadata_sha256": "e4660080dcef700facedbbc871a65f7b57b8c8d92198c7b1319b47ccfa580629",
+        "available_apis": [
+          "Fixtures",
+          "Leaderboard",
+          "Projected PGA Rankings",
+          "Tours",
+          "World Rankings"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "players",
+        "unseen_api": "World Rankings",
+        "argument_mapping": [],
+        "input_bindings": {
+          "seen": {},
+          "unseen": {}
+        },
+        "response_mapping": [
+          {
+            "seen_field": "firstName",
+            "unseen_field": "results.rankings.player_name",
+            "semantics": "Combine first and last names to identify a ranked golfer."
+          },
+          {
+            "seen_field": "lastName",
+            "unseen_field": "results.rankings.player_name",
+            "semantics": "Family name as part of the target full player name."
+          }
+        ],
+        "coverage_constraints": "Professional-golfer discovery within the ranked population only. Tournament placing and world-ranking points are distinct and are not mapped. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"players\",\"params\":{},\"tool_name\":\"Live Golf Data\"}",
+          "{\"api_name\":\"World Rankings\",\"params\":{},\"tool_name\":\"Golf Leaderboard Data\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"players\",\"params\":{},\"tool_name\":\"Live Golf Data\"}",
+            "response_sha256": "31f89ff27b0603d6e661165470bf2e5b766eded2d9e1ad55ad28554ee263bb25",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/35775_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "dd5e694a0eb3395f1dd20fd52f8e3669edb4bd155ae30fe9bc5e56862cff7ebb",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"World Rankings\",\"params\":{},\"tool_name\":\"Golf Leaderboard Data\"}",
+            "response_sha256": "de3a6b239016de7260fb3b16f7779ebca06a765b767aa7931a1c15222b982015",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/52659_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "b5a0b97a9f5d5c9206f1bd9fa5c6db7fbdf9ac183b80eaa8356fd57b03ac32fa",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": false,
+      "source_records_examined": {
+        "seen": 33,
+        "unseen": 22
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "Live Golf Data",
+        "unseen_tool": "Golf Leaderboard Data"
+      },
+      "outcome": "corrected_endpoint_mapping",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  },
+  {
+    "seen_tool": "Betigolo Tips",
+    "unseen_tool": "Betigolo Predictions",
+    "capability": "Prediction fixture discovery",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "Archived/sample prediction fixture discovery only. Tips and probabilities are different outputs; no mapping of tip_successful, fair odds or model probabilities is claimed.",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "Betigolo Tips": {
+        "metadata_path": "data/tools/Sports/betigolo_tips.json",
+        "metadata_sha256": "aaab1afae7d4f95b5ef13156d13e1e14bee0d5b549b4ecec616afec215db10c5",
+        "available_apis": [
+          "Premium History"
+        ],
+        "active": true
+      },
+      "Betigolo Predictions": {
+        "metadata_path": "data/tools/Sports/betigolo_predictions.json",
+        "metadata_sha256": "f09ea0935ba27f14d01df7d4adc9dc1774ea4699b95b13a6307b82bf693d63b5",
+        "available_apis": [
+          "Sample predictions"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "Premium History",
+        "unseen_api": "Sample predictions",
+        "argument_mapping": [],
+        "input_bindings": {
+          "seen": {},
+          "unseen": {}
+        },
+        "response_mapping": [
+          {
+            "seen_field": "home_team",
+            "unseen_field": "home_team_name",
+            "semantics": "Home team in a prediction fixture."
+          },
+          {
+            "seen_field": "away_team",
+            "unseen_field": "away_team_name",
+            "semantics": "Away team in a prediction fixture."
+          },
+          {
+            "seen_field": "match_dat",
+            "unseen_field": "match_dat",
+            "semantics": "Fixture time: source local datetime text versus target Unix seconds; source timezone must be known."
+          }
+        ],
+        "coverage_constraints": "Archived/sample prediction fixture discovery only. Tips and probabilities are different outputs; no mapping of tip_successful, fair odds or model probabilities is claimed. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"Premium History\",\"params\":{},\"tool_name\":\"Betigolo Tips\"}",
+          "{\"api_name\":\"Sample predictions\",\"params\":{},\"tool_name\":\"Betigolo Predictions\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"Premium History\",\"params\":{},\"tool_name\":\"Betigolo Tips\"}",
+            "response_sha256": "e0cf2065b977f715ea80c6cdcb8a9ed960fc3774dcb87de6b23ea08b01da30bf",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10685_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "1270d6013cd1d51579ef5a48d010a7ba8dd5684185789d4f094c5e8a73fa94b1",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"Sample predictions\",\"params\":{},\"tool_name\":\"Betigolo Predictions\"}",
+            "response_sha256": "c6d0ea78c3a70559e5eb830a6d51203007c8a0d625383a75866baaf409667009",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10377_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "9a9eed18a6e6e93acf86d279acde7adaae8054d295fe883e245919b3f5d012a4",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": false,
+      "source_records_examined": {
+        "seen": 30,
+        "unseen": 18
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "Betigolo Tips",
+        "unseen_tool": "Betigolo Predictions"
+      },
+      "outcome": "corrected_endpoint_mapping",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  },
+  {
+    "seen_tool": "NHL API",
+    "unseen_tool": "NHL Stats and Live Data",
+    "capability": "NHL team profiles",
+    "approved": true,
+    "reviewer": "Codex",
+    "review_type": "agent_endpoint_evidence_review",
+    "manually_validated": false,
+    "original_paper_pair": false,
+    "rationale": "NHL team profile lookup only. Game play-by-play was removed from the contract because the usable source evidence no longer covers both game endpoints.",
+    "limitations": [
+      "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+      "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+    ],
+    "evidence": {
+      "NHL API": {
+        "metadata_path": "data/tools/Sports/nhl_api.json",
+        "metadata_sha256": "b3815d96f70fe799fe754dbef33e53e070dc41a5c00387dbef4319fc66f521f3",
+        "available_apis": [
+          "Get Play By Play",
+          "NHL Box Score",
+          "NHL Picks",
+          "NHL Schedules",
+          "NHL Score board",
+          "NHL Summary",
+          "NHL Team Info",
+          "NHL Team List",
+          "NHL Team Players"
+        ],
+        "active": true
+      },
+      "NHL Stats and Live Data": {
+        "metadata_path": "data/tools/Sports/nhl_stats_and_live_data.json",
+        "metadata_sha256": "af58ff50b86bee1e2021265e12b95c5439a877d3fc284f3adebbdb711d0a20a3",
+        "available_apis": [
+          "getDraft",
+          "getPlayer",
+          "getStandingTypes",
+          "getTeam",
+          "getTeamRoster",
+          "getTeamStats",
+          "getTeams"
+        ],
+        "active": true
+      }
+    },
+    "approval_scope": "listed_endpoint_capabilities_only",
+    "endpoint_pairs": [
+      {
+        "seen_api": "NHL Team Info",
+        "unseen_api": "getTeam",
+        "argument_mapping": [],
+        "input_bindings": {
+          "seen": {
+            "teamid": "Team ID independently resolved in ESPN-backed source namespace."
+          },
+          "unseen": {
+            "is_id": "Integer team ID independently resolved via target getTeams."
+          }
+        },
+        "response_mapping": [
+          {
+            "seen_field": "team.displayName",
+            "unseen_field": "teams.name",
+            "semantics": "Full NHL team name."
+          },
+          {
+            "seen_field": "team.abbreviation",
+            "unseen_field": "teams.abbreviation",
+            "semantics": "Team abbreviation; validate against full name."
+          }
+        ],
+        "coverage_constraints": "NHL team profile lookup only. Game play-by-play was removed from the contract because the usable source evidence no longer covers both game endpoints. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+        "evidence_invocations": [
+          "{\"api_name\":\"NHL Team Info\",\"params\":{\"teamid\":\"17\"},\"tool_name\":\"NHL API\"}",
+          "{\"api_name\":\"getTeam\",\"params\":{\"expand\":\"roster,standings\",\"is_id\":28},\"tool_name\":\"NHL Stats and Live Data\"}"
+        ],
+        "evidence": [
+          {
+            "invocation_key": "{\"api_name\":\"NHL Team Info\",\"params\":{\"teamid\":\"17\"},\"tool_name\":\"NHL API\"}",
+            "response_sha256": "96ccd9adab96ebd12adf1456411116cfc20e29b8c341308dc0766874bd308cb5",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/10849_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "e11b964768b9d7a6830b3c6d0ac72b566cde7aba1b6e12d1af19511b8cf8ab01",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          },
+          {
+            "invocation_key": "{\"api_name\":\"getTeam\",\"params\":{\"expand\":\"roster,standings\",\"is_id\":28},\"tool_name\":\"NHL Stats and Live Data\"}",
+            "response_sha256": "ec0a2b76b8f0cf3ee95c76dccd0d64a864a8615e8d1a6154c393c3d76d33ff89",
+            "source": {
+              "source_path": "data/ToolBench/data/answer/G1_answer/78026_ChatGPT_DFS_woFilter_w2.json",
+              "sha256": "c6e2bd72ac90a40aba1546856568cf865ab4ca8342eee250aa78c883a7c6946b",
+              "validation": "upstream_win",
+              "manually_validated": false
+            }
+          }
+        ],
+        "executable_adapter": false
+      }
+    ],
+    "endpoint_review": {
+      "status": "approved",
+      "review_type": "agent_endpoint_evidence_review",
+      "checks": [
+        "native endpoint schemas and input bindings",
+        "nonerror source-backed response fields",
+        "exact snapshot replay",
+        "scope and provider-partition consistency"
+      ],
+      "manually_validated": false
+    },
+    "resolution_review": {
+      "previous_approved": true,
+      "source_records_examined": {
+        "seen": 31,
+        "unseen": 21
+      },
+      "search_scope": [
+        "active reference traces and exact replay snapshot",
+        "attributable local cache and native tool definitions",
+        "WorkflowGeneration successful domain-reference pool"
+      ],
+      "original_pair": {
+        "seen_tool": "NHL API",
+        "unseen_tool": "NHL Stats and Live Data"
+      },
+      "outcome": "corrected_endpoint_mapping",
+      "active_providers": {
+        "seen": true,
+        "unseen": true
+      }
+    },
+    "review_status": "approved"
+  }
+]

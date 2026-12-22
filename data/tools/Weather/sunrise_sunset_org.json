@@ -1,0 +1,45 @@
+{
+  "tool_name": "Sunrise-Sunset.org",
+  "tool_description": "Return sunrise and sunset event timestamps for latitude, longitude, date and timezone. Preserve offsets; date/time conventions must be aligned. Attribution: sunrise-sunset.org.",
+  "title": "Sunrise-Sunset.org",
+  "home_url": "https://sunrise-sunset.org/api",
+  "api_list": [
+    {
+      "name": "Sun Events",
+      "api_description": "Return sunrise and sunset event timestamps for latitude, longitude, date and timezone. Preserve offsets; date/time conventions must be aligned. Attribution: sunrise-sunset.org.",
+      "required_parameters": [
+        {
+          "name": "lat",
+          "type": "number",
+          "description": "Native lat parameter; preserve the documented type."
+        },
+        {
+          "name": "lng",
+          "type": "number",
+          "description": "Native lng parameter; preserve the documented type."
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "description": "Native date parameter; preserve the documented type."
+        },
+        {
+          "name": "tz",
+          "type": "string",
+          "description": "Native tz parameter; preserve the documented type."
+        }
+      ],
+      "optional_parameters": [],
+      "url": "https://api.sunrise-sunset.org/v2",
+      "method": "GET",
+      "documentation_url": "https://sunrise-sunset.org/api",
+      "reconstruction_source": "public API observation; exact snapshot replay",
+      "description": "Return sunrise and sunset event timestamps for latitude, longitude, date and timezone. Preserve offsets; date/time conventions must be aligned. Attribution: sunrise-sunset.org."
+    }
+  ],
+  "provenance": {
+    "kind": "supplementary_public_api",
+    "retrieved_at": "2026-11-10T06:49:12.888193+00:00",
+    "documentation_url": "https://sunrise-sunset.org/api"
+  }
+}

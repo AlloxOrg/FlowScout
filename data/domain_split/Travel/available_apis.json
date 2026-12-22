@@ -1,0 +1,3007 @@
+[
+  {
+    "category_name": "Travel",
+    "tool_name": "Airbnb listings",
+    "api_name": "Amenities",
+    "tool_description": "Join the over 300 users/customers and access all Airbnb data updated daily.\nGet Airbnb listings details, future prices and availability, reviews, and more using listing IDs, geo coordinates or \"market\". \nData analytics endpoints are also available to get detailed info around all airbnb accomodations.\nWe guarantee a 24-hour response time for all inquiries. If a feature you need is not there please contact us and we will evaluate if it is possible to fullfill your needs.\n\nWhile our data are not...",
+    "api_description": "Retrieves amenities ids And descriptions. Returns 50 results",
+    "required_parameters": [
+      {
+        "name": "offset",
+        "type": "integer",
+        "description": "index to start from",
+        "example_value": "0"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airbnb listings",
+    "api_name": "Count listings by market",
+    "tool_description": "Join the over 300 users/customers and access all Airbnb data updated daily.\nGet Airbnb listings details, future prices and availability, reviews, and more using listing IDs, geo coordinates or \"market\". \nData analytics endpoints are also available to get detailed info around all airbnb accomodations.\nWe guarantee a 24-hour response time for all inquiries. If a feature you need is not there please contact us and we will evaluate if it is possible to fullfill your needs.\n\nWhile our data are not...",
+    "api_description": "Retrieve listings count in the specified market. Can be filtered on bedrooms and max guest capacity",
+    "required_parameters": [
+      {
+        "name": "market",
+        "type": "string",
+        "description": "",
+        "example_value": "Tenerife"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "bedrooms",
+        "type": "integer",
+        "description": "Number of bedrooms",
+        "example_value": "1"
+      },
+      {
+        "name": "maxguestcapacity",
+        "type": "integer",
+        "description": "Max guest the listing can accomodate",
+        "example_value": "2"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airbnb listings",
+    "api_name": "Listing Details",
+    "tool_description": "Join the over 300 users/customers and access all Airbnb data updated daily.\nGet Airbnb listings details, future prices and availability, reviews, and more using listing IDs, geo coordinates or \"market\". \nData analytics endpoints are also available to get detailed info around all airbnb accomodations.\nWe guarantee a 24-hour response time for all inquiries. If a feature you need is not there please contact us and we will evaluate if it is possible to fullfill your needs.\n\nWhile our data are not...",
+    "api_description": "Retrieve listing details.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "string",
+        "description": "the listing Id",
+        "example_value": "619966061834034729"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airbnb listings",
+    "api_name": "Listing status",
+    "tool_description": "Join the over 300 users/customers and access all Airbnb data updated daily.\nGet Airbnb listings details, future prices and availability, reviews, and more using listing IDs, geo coordinates or \"market\". \nData analytics endpoints are also available to get detailed info around all airbnb accomodations.\nWe guarantee a 24-hour response time for all inquiries. If a feature you need is not there please contact us and we will evaluate if it is possible to fullfill your needs.\n\nWhile our data are not...",
+    "api_description": "Retrieve the calculated status (available/not available for stay) of a listing based on previous and following days stay rules.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "string",
+        "description": "the listing id",
+        "example_value": "619966061834034729"
+      },
+      {
+        "name": "year",
+        "type": "integer",
+        "description": "the year",
+        "example_value": "2024"
+      },
+      {
+        "name": "month",
+        "type": "integer",
+        "description": "the month",
+        "example_value": "1"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airbnb listings",
+    "api_name": "Listings by lat lng",
+    "tool_description": "Join the over 300 users/customers and access all Airbnb data updated daily.\nGet Airbnb listings details, future prices and availability, reviews, and more using listing IDs, geo coordinates or \"market\". \nData analytics endpoints are also available to get detailed info around all airbnb accomodations.\nWe guarantee a 24-hour response time for all inquiries. If a feature you need is not there please contact us and we will evaluate if it is possible to fullfill your needs.\n\nWhile our data are not...",
+    "api_description": "Retrieve listings ids, distance from starting point and last updated dates for prices, availability and ratings in a range from a given geographical point. Returns 50 results. Can be filtered on bedrooms and max guest capacity",
+    "required_parameters": [
+      {
+        "name": "lat",
+        "type": "number",
+        "description": "latitude",
+        "example_value": "28.0852473",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "lng",
+        "type": "number",
+        "description": "longitude",
+        "example_value": "-16.7349705",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "offset",
+        "type": "integer",
+        "description": "index to start from",
+        "example_value": "0"
+      },
+      {
+        "name": "range",
+        "type": "integer",
+        "description": "range in meters from latitude and longitude point",
+        "example_value": "500"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "bedrooms",
+        "type": "integer",
+        "description": "number of bedrooms",
+        "example_value": "1"
+      },
+      {
+        "name": "maxguestcapacity",
+        "type": "integer",
+        "description": "Max guest the listing can accomodate",
+        "example_value": "2"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airbnb_v2",
+    "api_name": "Get Amenities Filters",
+    "tool_description": " Airbnb API allows users to search accommodations by location, place name, and GEO coordinates to find a place to rent. This API has all needed by any developer to create a new application with some extended features.",
+    "api_description": "-",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airbnb_v2",
+    "api_name": "Get Currency",
+    "tool_description": " Airbnb API allows users to search accommodations by location, place name, and GEO coordinates to find a place to rent. This API has all needed by any developer to create a new application with some extended features.",
+    "api_description": "-",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airbnb_v2",
+    "api_name": "Get Host Language Filters",
+    "tool_description": " Airbnb API allows users to search accommodations by location, place name, and GEO coordinates to find a place to rent. This API has all needed by any developer to create a new application with some extended features.",
+    "api_description": "-",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airbnb_v2",
+    "api_name": "Get Property Type Filters",
+    "tool_description": " Airbnb API allows users to search accommodations by location, place name, and GEO coordinates to find a place to rent. This API has all needed by any developer to create a new application with some extended features.",
+    "api_description": "-",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airbnb_v2",
+    "api_name": "Get Top Tier Stays Filter",
+    "tool_description": " Airbnb API allows users to search accommodations by location, place name, and GEO coordinates to find a place to rent. This API has all needed by any developer to create a new application with some extended features.",
+    "api_description": "-",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airbnb_v2",
+    "api_name": "Get Type of Place Filters",
+    "tool_description": " Airbnb API allows users to search accommodations by location, place name, and GEO coordinates to find a place to rent. This API has all needed by any developer to create a new application with some extended features.",
+    "api_description": "-",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airbnb_v2",
+    "api_name": "Search Property By GEO Co-Ordinates (Deprecated)",
+    "tool_description": " Airbnb API allows users to search accommodations by location, place name, and GEO coordinates to find a place to rent. This API has all needed by any developer to create a new application with some extended features.",
+    "api_description": "-",
+    "required_parameters": [
+      {
+        "name": "nelng",
+        "type": "number",
+        "description": "Longitude of the northeastern corner of the search area",
+        "example_value": "-82.7456683",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "nelat",
+        "type": "number",
+        "description": "Latitude of the northeastern corner of the search area",
+        "example_value": "46.2301696",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "swlng",
+        "type": "number",
+        "description": "Longitude of the southwestern corner of the search area",
+        "example_value": "-90.5777958",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "swlat",
+        "type": "number",
+        "description": "Latitude of the southwestern corner of the search area",
+        "example_value": "39.6115919",
+        "recorded_declaration_type": "integer"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "pricemin",
+        "type": "integer",
+        "description": "Minimum Price"
+      },
+      {
+        "name": "checkout",
+        "type": "string",
+        "description": "Check-out date"
+      },
+      {
+        "name": "minbeds",
+        "type": "integer",
+        "description": "Minimum Beds"
+      },
+      {
+        "name": "pets",
+        "type": "integer",
+        "description": "Number of pets"
+      },
+      {
+        "name": "minbathrooms",
+        "type": "integer",
+        "description": "Minimum Bathrooms"
+      },
+      {
+        "name": "checkin",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "amenities",
+        "type": "string",
+        "description": "Amenities is optional and if not passed then default is all.\nYou are retrieve available amenities from **Get Amenities Filters**"
+      },
+      {
+        "name": "instant_book",
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "languageid",
+        "type": "string",
+        "description": "Enter **LanguageId** if you want a response in the requested language. To get **LanguageId** call **getLanguages** API and pass in the Id."
+      },
+      {
+        "name": "top_tier_stays",
+        "type": "string",
+        "description": "Top Tier Stays is optional and if not passed then default is all.\nYou are retrieve available top_tier_stays from **Get Top Tier Stays Filter**"
+      },
+      {
+        "name": "property_type",
+        "type": "string",
+        "description": "Property Type is optional and if not passed then default is all.\nYou are retrieve available property_type from **Get Property Type Filter**"
+      },
+      {
+        "name": "offset",
+        "type": "string",
+        "description": "Please pass offset value if you want to exclude number of record from top/starting."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "description": "Default currency is **USD**. To get other available currency please call **Get Currency API**",
+        "example_value": "USD"
+      },
+      {
+        "name": "children",
+        "type": "integer",
+        "description": "Number of children (2-12 years)"
+      },
+      {
+        "name": "totalrecords",
+        "type": "string",
+        "description": "Total number of record per api call.**Max limit is 40**",
+        "example_value": "10"
+      },
+      {
+        "name": "adults",
+        "type": "integer",
+        "description": "Number of adult guests (13 years and over). Default is set to 1.",
+        "example_value": "1"
+      },
+      {
+        "name": "infants",
+        "type": "integer",
+        "description": "Number of infants (under 2 years)"
+      },
+      {
+        "name": "minbedrooms",
+        "type": "integer",
+        "description": "Minimum Bedrooms"
+      },
+      {
+        "name": "pricemax",
+        "type": "integer",
+        "description": "Maximum Price"
+      },
+      {
+        "name": "host_languages",
+        "type": "string",
+        "description": "Host Languages is optional and if not passed then default is all.\nYou are retrieve available host_languages from **Get Host Language Filters**"
+      },
+      {
+        "name": "type_of_place",
+        "type": "string",
+        "description": "Type of Place is optional and if not passed then default is all.\nYou are retrieve available type_of_place from **Get Type of Place Filter**"
+      },
+      {
+        "name": "super_host",
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "self_check_in",
+        "type": "boolean",
+        "description": ""
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airbnb_v2",
+    "api_name": "Test API",
+    "tool_description": " Airbnb API allows users to search accommodations by location, place name, and GEO coordinates to find a place to rent. This API has all needed by any developer to create a new application with some extended features.",
+    "api_description": "This API is to test if server is up and running",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airports Finder",
+    "api_name": "Get Airport Details By Code",
+    "tool_description": "Airport Finder is a robust API designed to locate airports worldwide. It provides accurate and up-to-date information about airports, including names, IATA codes, locations, time zones, and more. With its easy integration and comprehensive data, Airport Finder simplifies the process of incorporating airport information into your application. Deploy it to enhance travel-related services, flight booking platforms, or any application that requires efficient airport search capabilities.",
+    "api_description": "The \"Get Airport Details By Code\" API allows you to quickly retrieve comprehensive information about airports based on their IATA codes. Obtain precise details such as airport names, locations, time zones, and more with this efficient and reliable API.",
+    "required_parameters": [
+      {
+        "name": "code",
+        "type": "string",
+        "description": "",
+        "example_value": "DFW"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airports Finder",
+    "api_name": "Get Airports By City",
+    "tool_description": "Airport Finder is a robust API designed to locate airports worldwide. It provides accurate and up-to-date information about airports, including names, IATA codes, locations, time zones, and more. With its easy integration and comprehensive data, Airport Finder simplifies the process of incorporating airport information into your application. Deploy it to enhance travel-related services, flight booking platforms, or any application that requires efficient airport search capabilities.",
+    "api_description": "The \"Get Airports By City\" API enables you to effortlessly retrieve a list of airports based on a specific city. This API provides comprehensive details about airports, including their names, IATA codes, locations, and additional information.",
+    "required_parameters": [
+      {
+        "name": "city",
+        "type": "string",
+        "description": "",
+        "example_value": "dallas"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Airports Info (α)",
+    "api_name": "Airport Info",
+    "tool_description": "All airports around the globe are here.\nTHIS IS A TEST\n\n",
+    "api_description": "Get airport details\nIf you want a specific airport, say it in a comment",
+    "required_parameters": [
+      {
+        "name": "iata",
+        "type": "string",
+        "description": "IATA Airport",
+        "example_value": "JFK"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "BART",
+    "api_name": "Advisory information",
+    "tool_description": "The BART API gives you access to pretty much all of the BART service and station data available on the BART website.",
+    "api_description": "",
+    "required_parameters": [
+      {
+        "name": "cmd",
+        "type": "string",
+        "description": "See more examples http://api.bart.gov/docs/overview/examples.aspx",
+        "example_value": "bsa"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "orig",
+        "type": "string",
+        "description": "Optional station filter. Uses 4 character BART station abbreviations (http://api.bart.gov/docs/overview/abbrev.aspx)"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "BART",
+    "api_name": "Real-time information",
+    "tool_description": "The BART API gives you access to pretty much all of the BART service and station data available on the BART website.",
+    "api_description": "",
+    "required_parameters": [
+      {
+        "name": "cmd",
+        "type": "string",
+        "description": "See more examples http://api.bart.gov/docs/overview/examples.aspx",
+        "example_value": "etd"
+      },
+      {
+        "name": "orig",
+        "type": "string",
+        "description": "Specifies the station. Stations are referenced by their abbreviations (http://api.bart.gov/docs/overview/abbrev.aspx). You can also use 'ALL' to get all of the current ETD's."
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "BART",
+    "api_name": "Route information",
+    "tool_description": "The BART API gives you access to pretty much all of the BART service and station data available on the BART website.",
+    "api_description": "",
+    "required_parameters": [
+      {
+        "name": "cmd",
+        "type": "string",
+        "description": "See more examples http://api.bart.gov/docs/overview/examples.aspx",
+        "example_value": "routes"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "BART",
+    "api_name": "Schedule information",
+    "tool_description": "The BART API gives you access to pretty much all of the BART service and station data available on the BART website.",
+    "api_description": "",
+    "required_parameters": [
+      {
+        "name": "cmd",
+        "type": "string",
+        "description": "See more examples at http://api.bart.gov/docs/overview/examples.aspx",
+        "example_value": "arrive"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "orig",
+        "type": "string",
+        "description": "",
+        "example_value": "24th"
+      },
+      {
+        "name": "dest",
+        "type": "string",
+        "description": "",
+        "example_value": "rock"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "BART",
+    "api_name": "Station information",
+    "tool_description": "The BART API gives you access to pretty much all of the BART service and station data available on the BART website.",
+    "api_description": "",
+    "required_parameters": [
+      {
+        "name": "cmd",
+        "type": "string",
+        "description": "See more examples at http://api.bart.gov/docs/overview/examples.aspx",
+        "example_value": "stns"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Biggest Cities",
+    "api_name": "Biggest cities",
+    "tool_description": "List of top biggest cities",
+    "api_description": "Biggest cities",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "",
+        "example_value": "1"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Biggest Cities",
+    "api_name": "Get all cities",
+    "tool_description": "List of top biggest cities",
+    "api_description": "Get all cites",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking",
+    "api_name": "properties/get-description",
+    "tool_description": "This API helps to query rooms, price, facilities, policities, etc information from many hotels around the world to create a travel site such as : booking.com",
+    "api_description": "Get description of property by id",
+    "required_parameters": [
+      {
+        "name": "hotel_ids",
+        "type": "integer",
+        "description": "The value of hotel_id from properties/list API",
+        "example_value": "1528418"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "check_out",
+        "type": "string",
+        "description": "The check-out date",
+        "example_value": "2019-03-15"
+      },
+      {
+        "name": "languagecode",
+        "type": "string",
+        "description": "One of the followings : en|en-us|ar|bg|ca|cs|da|de|el|es|es-ar|et|fi|fr|he|hr|hu|id|is|it|ja|ko|lt|lv|ms|nl|no|pl|pt|pt-br|ro|ru|sk|sl|sr|sv|th|tl|tr|uk|vi|zh|zh-tw",
+        "example_value": "en-us"
+      },
+      {
+        "name": "check_in",
+        "type": "string",
+        "description": "The check-in date at hotel",
+        "example_value": "2019-03-13"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking",
+    "api_name": "properties/get-facilities",
+    "tool_description": "This API helps to query rooms, price, facilities, policities, etc information from many hotels around the world to create a travel site such as : booking.com",
+    "api_description": "Get facilities of property by id",
+    "required_parameters": [
+      {
+        "name": "hotel_ids",
+        "type": "integer",
+        "description": "The value of hotel_id field from properties/list API",
+        "example_value": "1528418"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "languagecode",
+        "type": "string",
+        "description": "One of the followings : en|en-us|ar|bg|ca|cs|da|de|el|es|es-ar|et|fi|fr|he|hr|hu|id|is|it|ja|ko|lt|lv|ms|nl|no|pl|pt|pt-br|ro|ru|sk|sl|sr|sv|th|tl|tr|uk|vi|zh|zh-tw",
+        "example_value": "en-us"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking",
+    "api_name": "properties/get-featured-reviews",
+    "tool_description": "This API helps to query rooms, price, facilities, policities, etc information from many hotels around the world to create a travel site such as : booking.com",
+    "api_description": "Get featured reviews of stayed guests",
+    "required_parameters": [
+      {
+        "name": "hotel_id",
+        "type": "string",
+        "description": "The value of hotel_id from properties/list API",
+        "example_value": "1528418"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "languagecode",
+        "type": "string",
+        "description": "One of the followings : en|en-us|ar|bg|ca|cs|da|de|el|es|es-ar|et|fi|fr|he|hr|hu|id|is|it|ja|ko|lt|lv|ms|nl|no|pl|pt|pt-br|ro|ru|sk|sl|sr|sv|th|tl|tr|uk|vi|zh|zh-tw",
+        "example_value": "en-us"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking",
+    "api_name": "properties/get-policies",
+    "tool_description": "This API helps to query rooms, price, facilities, policities, etc information from many hotels around the world to create a travel site such as : booking.com",
+    "api_description": "Get policies of property by id",
+    "required_parameters": [
+      {
+        "name": "hotel_ids",
+        "type": "integer",
+        "description": "The value of hotel_id field from properties/list API",
+        "example_value": "1528418"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "languagecode",
+        "type": "string",
+        "description": "One of the followings : en|en-us|ar|bg|ca|cs|da|de|el|es|es-ar|et|fi|fr|he|hr|hu|id|is|it|ja|ko|lt|lv|ms|nl|no|pl|pt|pt-br|ro|ru|sk|sl|sr|sv|th|tl|tr|uk|vi|zh|zh-tw",
+        "example_value": "en-us"
+      },
+      {
+        "name": "currency_code",
+        "type": "string",
+        "description": "The currency code",
+        "example_value": "USD"
+      },
+      {
+        "name": "departure_date",
+        "type": "string",
+        "description": "The check-out date at hotel",
+        "example_value": "2019-03-15"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking",
+    "api_name": "properties/list",
+    "tool_description": "This API helps to query rooms, price, facilities, policities, etc information from many hotels around the world to create a travel site such as : booking.com",
+    "api_description": "List properties having type of resorts, hotels, motels, hostels, etc as on official site",
+    "required_parameters": [
+      {
+        "name": "offset",
+        "type": "integer",
+        "description": "The number of items to ignore as offset for paging (fixed 30 items returned per page). You are interested in the optional parameter 'search_id'",
+        "example_value": "0"
+      },
+      {
+        "name": "departure_date",
+        "type": "string",
+        "description": "The check-out date, the format is yyyy-MM-dd. Ex : 2022-08-15"
+      },
+      {
+        "name": "room_qty",
+        "type": "integer",
+        "description": "The number of rooms",
+        "example_value": "1"
+      },
+      {
+        "name": "guest_qty",
+        "type": "integer",
+        "description": "The number of adults",
+        "example_value": "1"
+      },
+      {
+        "name": "arrival_date",
+        "type": "string",
+        "description": "The check-in date at hotel, the format is yyyy-MM-dd. Ex : 2022-08-14"
+      },
+      {
+        "name": "search_type",
+        "type": "string",
+        "description": "Value of dest_type returned by locations/auto-complete API",
+        "example_value": "city"
+      },
+      {
+        "name": "dest_ids",
+        "type": "integer",
+        "description": "Value of dest&#95;id or city&#95;ufi field from locations/auto-complete API (Don't pass this if you use latlong as search&#95;type)",
+        "example_value": "-3712125"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "price_filter_currencycode",
+        "type": "string",
+        "description": "The base currency to calculate exchange rate",
+        "example_value": "USD"
+      },
+      {
+        "name": "travel_purpose",
+        "type": "string",
+        "description": "One of the followings : leisure|business",
+        "example_value": "leisure"
+      },
+      {
+        "name": "latitude",
+        "type": "string",
+        "description": "10.838039 - Don't pass this param if you DON'T use latlong as search_type"
+      },
+      {
+        "name": "longitude",
+        "type": "string",
+        "description": "106.686102 - Don't pass this param if you DON'T use latlong as search_type"
+      },
+      {
+        "name": "categories_filter",
+        "type": "string",
+        "description": "The id returned by .../filters/list API, separated by comma for multiple options. Ex : price::9-40,free_cancellation::1,class::1,class::0,class::2"
+      },
+      {
+        "name": "order_by",
+        "type": "string",
+        "description": "One of the followings : popularity|distance|class&#95;descending|class&#95;ascending|deals|review&#95;score|price",
+        "example_value": "popularity"
+      },
+      {
+        "name": "children_age",
+        "type": "string",
+        "description": "The year old of each child that separated by comma",
+        "example_value": "5,7"
+      },
+      {
+        "name": "children_qty",
+        "type": "integer",
+        "description": "The number of children",
+        "example_value": "2"
+      },
+      {
+        "name": "search_id",
+        "type": "string",
+        "description": "Pass 'none' or value returned right in this API. You need to pass this parameter to get 'offset' working",
+        "example_value": "none"
+      },
+      {
+        "name": "languagecode",
+        "type": "string",
+        "description": "One of the followings : en|en-us|ar|bg|ca|cs|da|de|el|es|es-ar|et|fi|fr|he|hr|hu|id|is|it|ja|ko|lt|lv|ms|nl|no|pl|pt|pt-br|ro|ru|sk|sl|sr|sv|th|tl|tr|uk|vi|zh|zh-tw",
+        "example_value": "en-us"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking",
+    "api_name": "properties/v2/get-rooms",
+    "tool_description": "This API helps to query rooms, price, facilities, policities, etc information from many hotels around the world to create a travel site such as : booking.com",
+    "api_description": "Get full details of rooms in the hotel",
+    "required_parameters": [
+      {
+        "name": "rec_room_qty",
+        "type": "string",
+        "description": "",
+        "example_value": "1"
+      },
+      {
+        "name": "arrival_date",
+        "type": "string",
+        "description": "The check-in date at hotel",
+        "example_value": "2022-10-5"
+      },
+      {
+        "name": "rec_guest_qty",
+        "type": "string",
+        "description": "The number of adults separated by comma, and how you arrange them in rooms",
+        "example_value": "2"
+      },
+      {
+        "name": "hotel_id",
+        "type": "string",
+        "description": "The value of hotel_id field from properties/list API",
+        "example_value": "1720410"
+      },
+      {
+        "name": "departure_date",
+        "type": "string",
+        "description": "The check-out date ",
+        "example_value": "2022-10-10"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "units",
+        "type": "string",
+        "description": "One of the following : metric|imperial",
+        "example_value": "imperial"
+      },
+      {
+        "name": "currency_code",
+        "type": "string",
+        "description": "The currency code",
+        "example_value": "USD"
+      },
+      {
+        "name": "block_ids",
+        "type": "string",
+        "description": "The value of 'block_ids' field returned in .../properties/list endpoint"
+      },
+      {
+        "name": "languagecode",
+        "type": "string",
+        "description": "One of the followings : en|en-us|ar|bg|ca|cs|da|de|el|es|es-ar|et|fi|fr|he|hr|hu|id|is|it|ja|ko|lt|lv|ms|nl|no|pl|pt|pt-br|ro|ru|sk|sl|sr|sv|th|tl|tr|uk|vi|zh|zh-tw",
+        "example_value": "en-us"
+      },
+      {
+        "name": "rec_children_qty",
+        "type": "string",
+        "description": "The number of children separated by comma, and how you arrange them in rooms"
+      },
+      {
+        "name": "rec_children_age",
+        "type": "string",
+        "description": "The year old of each child that separated by comma. Ex : 5,12"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking com",
+    "api_name": "Hotels Search",
+    "tool_description": "Find all hotels, view prices, photos of the hotels, reviews. Find car rental deals. **Site:** booking.com **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters",
+    "api_description": "Get available hotels by the filter. Indicate the `destination_id` and `dest_type` -> use **@Search locations** endpoint, check-in and check-out date, number of adults and children. For possible filters use **@Filters for search** endpoint. Use `page_number` to paginate and navigate through the result pages! <br/> Comparable to: ![Search locations](https://i.imgur.com/PCuK81r.png)",
+    "required_parameters": [
+      {
+        "name": "order_by",
+        "type": "string",
+        "description": "",
+        "example_value": "popularity"
+      },
+      {
+        "name": "adults_number",
+        "type": "integer",
+        "description": "Number of adults",
+        "example_value": "2"
+      },
+      {
+        "name": "checkin_date",
+        "type": "string",
+        "description": "Checkin date",
+        "example_value": "2023-09-27"
+      },
+      {
+        "name": "filter_by_currency",
+        "type": "string",
+        "description": "",
+        "example_value": "AED"
+      },
+      {
+        "name": "dest_id",
+        "type": "integer",
+        "description": "Destination id, use `Search locations` to find a place, field `dest_id` and `dest_type`",
+        "example_value": -553173
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "description": "",
+        "example_value": "en-gb"
+      },
+      {
+        "name": "checkout_date",
+        "type": "string",
+        "description": "Checkout date",
+        "example_value": "2023-09-28"
+      },
+      {
+        "name": "units",
+        "type": "string",
+        "description": "",
+        "example_value": "metric"
+      },
+      {
+        "name": "room_number",
+        "type": "integer",
+        "description": "Number of rooms",
+        "example_value": "1"
+      },
+      {
+        "name": "dest_type",
+        "type": "string",
+        "description": "",
+        "example_value": "city"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "include_adjacency",
+        "type": "boolean",
+        "description": "Include nearby places. If there are few hotels in the selected location, nearby locations will be added. You should pay attention to the `primary_count` parameter - it is the number of hotels from the beginning of the array that matches the strict filter.",
+        "example_value": true
+      },
+      {
+        "name": "children_number",
+        "type": "integer",
+        "description": "Number of children",
+        "example_value": "2"
+      },
+      {
+        "name": "page_number",
+        "type": "integer",
+        "description": "Page number",
+        "example_value": "0"
+      },
+      {
+        "name": "children_ages",
+        "type": "string",
+        "description": "The age of every child. If children will be staying in the room, please indicate their ages separated by commas. 0-less than a year",
+        "example_value": "5,0"
+      },
+      {
+        "name": "categories_filter_ids",
+        "type": "string",
+        "description": "Search filter IDs. For possible filters use `@Filters for search` ex: `price::USD-140-190`, or `price::USD-150-min` or `price::USD-150-max`",
+        "example_value": "class::2,class::4,free_cancellation::1"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking com",
+    "api_name": "List of Countries",
+    "tool_description": "Find all hotels, view prices, photos of the hotels, reviews. Find car rental deals. **Site:** booking.com **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters",
+    "api_description": "Returns all the country where booking offers hotels.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking com",
+    "api_name": "List of Hotel chains",
+    "tool_description": "Find all hotels, view prices, photos of the hotels, reviews. Find car rental deals. **Site:** booking.com **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters",
+    "api_description": "Returns a list of hotel chains.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking com",
+    "api_name": "List of Hotel facility types",
+    "tool_description": "Find all hotels, view prices, photos of the hotels, reviews. Find car rental deals. **Site:** booking.com **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters",
+    "api_description": "Returns hotel facility types names and their translations",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking com",
+    "api_name": "List of Hotel types",
+    "tool_description": "Find all hotels, view prices, photos of the hotels, reviews. Find car rental deals. **Site:** booking.com **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters",
+    "api_description": "Returns hotel types names and their translations.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking com",
+    "api_name": "List of Room facility types",
+    "tool_description": "Find all hotels, view prices, photos of the hotels, reviews. Find car rental deals. **Site:** booking.com **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters",
+    "api_description": "Returns room facility types names",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking com",
+    "api_name": "List of Room types",
+    "tool_description": "Find all hotels, view prices, photos of the hotels, reviews. Find car rental deals. **Site:** booking.com **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters",
+    "api_description": "Returns room types names",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking com",
+    "api_name": "Meta Properties description",
+    "tool_description": "Find all hotels, view prices, photos of the hotels, reviews. Find car rental deals. **Site:** booking.com **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters",
+    "api_description": "Get meta properties description",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking.com_v2",
+    "api_name": "currencies",
+    "tool_description": "Real-time data, unofficial API Booking.com\nThis API helps to query rooms, price, facilities, policities.. from many hotels around the world to create a travel",
+    "api_description": "Get currencies",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking.com_v2",
+    "api_name": "stays/auto-complete",
+    "tool_description": "Real-time data, unofficial API Booking.com\nThis API helps to query rooms, price, facilities, policities.. from many hotels around the world to create a travel",
+    "api_description": "Auto complete",
+    "required_parameters": [
+      {
+        "name": "location",
+        "type": "string",
+        "description": "",
+        "example_value": "ch"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "language_code",
+        "type": "string",
+        "description": "`code `item from `languages ` endpoint\n\nDefault: en-us",
+        "example_value": "en-us"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking.com_v2",
+    "api_name": "stays/properties/detail",
+    "tool_description": "Real-time data, unofficial API Booking.com\nThis API helps to query rooms, price, facilities, policities.. from many hotels around the world to create a travel",
+    "api_description": "Get detail",
+    "required_parameters": [
+      {
+        "name": "id_detail",
+        "type": "string",
+        "description": "`idDetail ` from `stays/properties/list` endpoint",
+        "example_value": "cr/playa-grande-inn"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "language_code",
+        "type": "string",
+        "description": "`code` item from` languages` endpoint\n\nDefault: en-us",
+        "example_value": "en-us"
+      },
+      {
+        "name": "currency_code",
+        "type": "string",
+        "description": "`code `item from `currencies `endpoint\n\nDefault: USD",
+        "example_value": "USD"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking.com_v2",
+    "api_name": "stays/properties/detail/facilities",
+    "tool_description": "Real-time data, unofficial API Booking.com\nThis API helps to query rooms, price, facilities, policities.. from many hotels around the world to create a travel",
+    "api_description": "Get detail facilities",
+    "required_parameters": [
+      {
+        "name": "id_detail",
+        "type": "string",
+        "description": "`idDetail`  from `stays/properties/list` endpoint",
+        "example_value": "cr/la-buena-vida-cabinas"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "language_code",
+        "type": "string",
+        "description": "`code` item from `languages` endpoint\n\nDefault: en-us",
+        "example_value": "en-us"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Booking.com_v2",
+    "api_name": "stays/properties/list",
+    "tool_description": "Real-time data, unofficial API Booking.com\nThis API helps to query rooms, price, facilities, policities.. from many hotels around the world to create a travel",
+    "api_description": "Get list",
+    "required_parameters": [
+      {
+        "name": "location",
+        "type": "string",
+        "description": "",
+        "example_value": "Benidorm, Valencia Community, Spain"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "rooms",
+        "type": "integer",
+        "description": ""
+      },
+      {
+        "name": "filter_by",
+        "type": "string",
+        "description": "After calling this api, the response will include item filters. \nGet the urlId from filters[filter index] -> options[option index] -> urlId to set the value for this field.\n\n**If there are multiple filters, they are separated by semicolons (;)**\n\nEx: class"
+      },
+      {
+        "name": "min_bathroom",
+        "type": "integer",
+        "description": ""
+      },
+      {
+        "name": "min_bedroom",
+        "type": "integer",
+        "description": ""
+      },
+      {
+        "name": "children_age",
+        "type": "integer",
+        "description": "children_age must be numbers separated by commas\nEx: 1,2,4"
+      },
+      {
+        "name": "adults",
+        "type": "integer",
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "integer",
+        "description": ""
+      },
+      {
+        "name": "currency_code",
+        "type": "string",
+        "description": "`code `item from `currencies `endpoint\n\nDefault: USD",
+        "example_value": "USD"
+      },
+      {
+        "name": "sort_by",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "description": ""
+      },
+      {
+        "name": "language_code",
+        "type": "string",
+        "description": "`code `item from `languages `endpoint\n\nDefault: en-us",
+        "example_value": "en-us"
+      },
+      {
+        "name": "checkin_date",
+        "type": "string",
+        "description": "Format: YYYY-MM-DD\nEx: 2023-07-01"
+      },
+      {
+        "name": "checkout_date",
+        "type": "string",
+        "description": "Format: YYYY-MM-DD\nEx: 2023-07-31"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Cities Cost of Living",
+    "api_name": "Get Cities List",
+    "tool_description": "Get detailed information about the living expenses of 650+ cities around the world.",
+    "api_description": "Get a list of all the Cities available",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Cities Cost of Living",
+    "api_name": "Get Currencies List",
+    "tool_description": "Get detailed information about the living expenses of 650+ cities around the world.",
+    "api_description": "Get a list of all the Currencies available",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Deutsche Bahn",
+    "api_name": "Autocomplete",
+    "tool_description": "Search stations and trips within Deutsche Bahn network. Find a train or public transport stop, search trains, trams, subway, and buses between two stations in the german railway network.. Get journey and fare data, departure and arrival times for any stop in Germany",
+    "api_description": "Search for train and public transport stations in Germany and across Europe",
+    "required_parameters": [
+      {
+        "name": "query",
+        "type": "string",
+        "description": "Query parameter",
+        "example_value": "berlin"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Flight Data_v2",
+    "api_name": "Airplane data in json format",
+    "tool_description": "Travelpayouts Data API – the way to get travel insights for your site or blog. Get flight price trends and find popular destinations for your customers.",
+    "api_description": "API returns a file with a list of airplanes from the database",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Flight Data_v2",
+    "api_name": "Airport data in json format",
+    "tool_description": "Travelpayouts Data API – the way to get travel insights for your site or blog. Get flight price trends and find popular destinations for your customers.",
+    "api_description": "API returns a file with a list of airports from the database",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Flight Data_v2",
+    "api_name": "Alliance data in json format",
+    "tool_description": "Travelpayouts Data API – the way to get travel insights for your site or blog. Get flight price trends and find popular destinations for your customers.",
+    "api_description": "API returns a file with a list of alliances from the database",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Flight Data_v2",
+    "api_name": "City data in json format",
+    "tool_description": "Travelpayouts Data API – the way to get travel insights for your site or blog. Get flight price trends and find popular destinations for your customers.",
+    "api_description": "API returns a file with a list of cities from the database",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Flight Data_v2",
+    "api_name": "Data of countries in json format",
+    "tool_description": "Travelpayouts Data API – the way to get travel insights for your site or blog. Get flight price trends and find popular destinations for your customers.",
+    "api_description": "API returns a file with a list of countrys from the database",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Flight Data_v2",
+    "api_name": "Special offers",
+    "tool_description": "Travelpayouts Data API – the way to get travel insights for your site or blog. Get flight price trends and find popular destinations for your customers.",
+    "api_description": "Brings the recent special offers from the airline companies back in the .XML format.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Flight Fare Search",
+    "api_name": "Airport Arrivals",
+    "tool_description": "Elevate your travel game with Flight Fare Search API! Get real-time flight data, fares, and airport info for seamless travel planning. Transform your app into a powerful travel companion with Flight Fare Search.",
+    "api_description": "An Endpoint to fetch Arrivals on a given date",
+    "required_parameters": [
+      {
+        "name": "airportcode",
+        "type": "string",
+        "description": "",
+        "example_value": "LHR"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "carriercode",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Flight Fare Search",
+    "api_name": "Airport Departues",
+    "tool_description": "Elevate your travel game with Flight Fare Search API! Get real-time flight data, fares, and airport info for seamless travel planning. Transform your app into a powerful travel companion with Flight Fare Search.",
+    "api_description": "An endpoint to get Departues in an airport",
+    "required_parameters": [
+      {
+        "name": "airportcode",
+        "type": "string",
+        "description": "",
+        "example_value": "LHR"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "carriercode",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Flight Fare Search",
+    "api_name": "Airport Search",
+    "tool_description": "Elevate your travel game with Flight Fare Search API! Get real-time flight data, fares, and airport info for seamless travel planning. Transform your app into a powerful travel companion with Flight Fare Search.",
+    "api_description": "An endpoint to search airports",
+    "required_parameters": [
+      {
+        "name": "query",
+        "type": "string",
+        "description": "",
+        "example_value": "LHR"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Flixbus",
+    "api_name": "cities",
+    "tool_description": "A service that provides flixbus travel search, available cities, stations, timetables and routes. Site: www.flixbus.com **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters",
+    "api_description": "Get a list of cities",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Flixbus",
+    "api_name": "search-trips",
+    "tool_description": "A service that provides flixbus travel search, available cities, stations, timetables and routes. Site: www.flixbus.com **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters",
+    "api_description": "Search trips from-to. Specify for which parameters (from_id, to_id) you are looking for, city or station",
+    "required_parameters": [
+      {
+        "name": "to_id",
+        "type": "integer",
+        "description": "To id",
+        "example_value": 1374
+      },
+      {
+        "name": "from_id",
+        "type": "integer",
+        "description": "From id",
+        "example_value": 88
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "description": "",
+        "example_value": "EUR"
+      },
+      {
+        "name": "departure_date",
+        "type": "string",
+        "description": "Departure date",
+        "example_value": "2021-12-26"
+      },
+      {
+        "name": "number_adult",
+        "type": "integer",
+        "description": "Number of adults",
+        "example_value": 1
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "number_bike_slot",
+        "type": "integer",
+        "description": "Number of bike slot",
+        "example_value": 0
+      },
+      {
+        "name": "search_by",
+        "type": "string",
+        "description": "Search by",
+        "example_value": "cities"
+      },
+      {
+        "name": "number_children",
+        "type": "integer",
+        "description": "Number of children",
+        "example_value": 0
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Flixbus_v2",
+    "api_name": "Autocomplete",
+    "tool_description": "New Flixbus API that provides Flixbus travel search, timetables, stops, cities, routes and autocomplete. ",
+    "api_description": "Search for Flixbus stations",
+    "required_parameters": [
+      {
+        "name": "query",
+        "type": "string",
+        "description": "query string",
+        "example_value": "ljubljana"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "locale",
+        "type": "string",
+        "description": "language of query and results"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Flixbus_v2",
+    "api_name": "Get timetable",
+    "tool_description": "New Flixbus API that provides Flixbus travel search, timetables, stops, cities, routes and autocomplete. ",
+    "api_description": "Returns timetable for a given station id and date",
+    "required_parameters": [
+      {
+        "name": "station_id",
+        "type": "string",
+        "description": "Id of flixbus station",
+        "example_value": "dcbd21fc-9603-11e6-9066-549f350fcb0c"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "description": "Date in format DD.MM.YYYY",
+        "example_value": "15.05.2022"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Gas Price",
+    "api_name": "allUsaPrice",
+    "tool_description": "Reach gasoline and diesel prices in different fuel stations in different cities.",
+    "api_description": "Service that brings the average current gasoline prices of states in America.",
+    "required_parameters": [],
+    "optional_parameters": []
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Gas Price",
+    "api_name": "canada",
+    "tool_description": "Reach gasoline and diesel prices in different fuel stations in different cities.",
+    "api_description": "The service that brings gas prices in the Canada.",
+    "required_parameters": [],
+    "optional_parameters": []
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Gas Price",
+    "api_name": "europeanCountries",
+    "tool_description": "Reach gasoline and diesel prices in different fuel stations in different cities.",
+    "api_description": "Service that brings up the current gasoline prices at european countries.",
+    "required_parameters": [],
+    "optional_parameters": []
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Gas Price",
+    "api_name": "stateUsaPrice",
+    "tool_description": "Reach gasoline and diesel prices in different fuel stations in different cities.",
+    "api_description": "The service that brings gas prices in the United States by state.",
+    "required_parameters": [
+      {
+        "name": "state",
+        "type": "string",
+        "description": "",
+        "example_value": "WA"
+      }
+    ],
+    "optional_parameters": []
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Gas Price",
+    "api_name": "usaCitiesList",
+    "tool_description": "Reach gasoline and diesel prices in different fuel stations in different cities.",
+    "api_description": "The service that get list of cities with price information in the USA.",
+    "required_parameters": [],
+    "optional_parameters": []
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Great Circle Math Api",
+    "api_name": "Get Distance By City, State, Country",
+    "tool_description": "An api to perform mileage calculations by receiving location information.",
+    "api_description": "Takes city, state, and country of both locations and returns latitude, longitude, and calculated miles.",
+    "required_parameters": [
+      {
+        "name": "country1",
+        "type": "string",
+        "description": "",
+        "example_value": "us"
+      },
+      {
+        "name": "country2",
+        "type": "string",
+        "description": "",
+        "example_value": "us"
+      },
+      {
+        "name": "state2",
+        "type": "string",
+        "description": "",
+        "example_value": "ca"
+      },
+      {
+        "name": "city2",
+        "type": "string",
+        "description": "",
+        "example_value": "sacramento"
+      },
+      {
+        "name": "city1",
+        "type": "string",
+        "description": "",
+        "example_value": "birmingham"
+      },
+      {
+        "name": "state1",
+        "type": "string",
+        "description": "",
+        "example_value": "al"
+      }
+    ],
+    "optional_parameters": []
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Great Circle Math Api",
+    "api_name": "Get Distance By City, State, Country In Km",
+    "tool_description": "An api to perform mileage calculations by receiving location information.",
+    "api_description": "Takes city, state, and country of both locations and returns latitude, longitude, and calculated miles in kilometers.",
+    "required_parameters": [
+      {
+        "name": "state2",
+        "type": "string",
+        "description": "",
+        "example_value": "ca"
+      },
+      {
+        "name": "country2",
+        "type": "string",
+        "description": "",
+        "example_value": "us"
+      },
+      {
+        "name": "country1",
+        "type": "string",
+        "description": "",
+        "example_value": "us"
+      },
+      {
+        "name": "state1",
+        "type": "string",
+        "description": "",
+        "example_value": "al"
+      },
+      {
+        "name": "city1",
+        "type": "string",
+        "description": "",
+        "example_value": "birmingham"
+      },
+      {
+        "name": "city2",
+        "type": "string",
+        "description": "",
+        "example_value": "sacramento"
+      }
+    ],
+    "optional_parameters": []
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Hotels",
+    "api_name": "locations/search (Deprecated)",
+    "tool_description": "This API helps to query rooms, price, facilities, policities, etc information from many hotels around the world to create a travelling site/application, such as : hotels.com",
+    "api_description": "Search for related locations and suggestions",
+    "required_parameters": [
+      {
+        "name": "query",
+        "type": "string",
+        "description": "Name of countries, cities, districts, places, etc...",
+        "example_value": "new york"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "locale",
+        "type": "string",
+        "description": "The language code",
+        "example_value": "en_US"
+      }
+    ]
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "IRCTC",
+    "api_name": "Get Fare",
+    "tool_description": "An API with various functionalities for Indian railways IRCTC API. We are not affiliated with Indian railways IRCTC in any form, and this is not an official API, but all the results are real-time and accurate. You can get in touch with us at https://t.me/rapidapisupport. For payment related inquiries, APIs and customised plans.",
+    "api_description": "-",
+    "required_parameters": [
+      {
+        "name": "trainno",
+        "type": "integer",
+        "description": "",
+        "example_value": "19038"
+      },
+      {
+        "name": "tostationcode",
+        "type": "string",
+        "description": "",
+        "example_value": "BVI"
+      },
+      {
+        "name": "fromstationcode",
+        "type": "string",
+        "description": "",
+        "example_value": "ST"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "IRCTC",
+    "api_name": "Get Train Live Status",
+    "tool_description": "An API with various functionalities for Indian railways IRCTC API. We are not affiliated with Indian railways IRCTC in any form, and this is not an official API, but all the results are real-time and accurate. You can get in touch with us at https://t.me/rapidapisupport. For payment related inquiries, APIs and customised plans.",
+    "api_description": "This API will take train no and day of journey, and will return current status of train with other informations.",
+    "required_parameters": [
+      {
+        "name": "trainno",
+        "type": "string",
+        "description": "",
+        "example_value": "19038"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "startday",
+        "type": "string",
+        "description": "Optional File\nstart day range from 0-4\n0 = Day 1\n1 = 1 Day Ago\n2 = 2 Day Ago\n3 = 3 Day Ago\n4 = 4 Day Ago",
+        "example_value": "1"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "IRCTC",
+    "api_name": "Get Train Schedule",
+    "tool_description": "An API with various functionalities for Indian railways IRCTC API. We are not affiliated with Indian railways IRCTC in any form, and this is not an official API, but all the results are real-time and accurate. You can get in touch with us at https://t.me/rapidapisupport. For payment related inquiries, APIs and customised plans.",
+    "api_description": "-",
+    "required_parameters": [
+      {
+        "name": "trainno",
+        "type": "string",
+        "description": "",
+        "example_value": "12936"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "IRCTC",
+    "api_name": "GetTrainClasses",
+    "tool_description": "An API with various functionalities for Indian railways IRCTC API. We are not affiliated with Indian railways IRCTC in any form, and this is not an official API, but all the results are real-time and accurate. You can get in touch with us at https://t.me/rapidapisupport. For payment related inquiries, APIs and customised plans.",
+    "api_description": " ",
+    "required_parameters": [
+      {
+        "name": "trainno",
+        "type": "integer",
+        "description": "",
+        "example_value": 19038
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "IRCTC",
+    "api_name": "TrainsBetweenStations",
+    "tool_description": "An API with various functionalities for Indian railways IRCTC API. We are not affiliated with Indian railways IRCTC in any form, and this is not an official API, but all the results are real-time and accurate. You can get in touch with us at https://t.me/rapidapisupport. For payment related inquiries, APIs and customised plans.",
+    "api_description": "-",
+    "required_parameters": [
+      {
+        "name": "tostationcode",
+        "type": "string",
+        "description": "",
+        "example_value": "bdts"
+      },
+      {
+        "name": "fromstationcode",
+        "type": "string",
+        "description": "",
+        "example_value": "bju"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "IRCTC",
+    "api_name": "TrainsBetweenStations V3",
+    "tool_description": "An API with various functionalities for Indian railways IRCTC API. We are not affiliated with Indian railways IRCTC in any form, and this is not an official API, but all the results are real-time and accurate. You can get in touch with us at https://t.me/rapidapisupport. For payment related inquiries, APIs and customised plans.",
+    "api_description": "-",
+    "required_parameters": [
+      {
+        "name": "dateofjourney",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "tostationcode",
+        "type": "string",
+        "description": "",
+        "example_value": "NDLS"
+      },
+      {
+        "name": "fromstationcode",
+        "type": "string",
+        "description": "",
+        "example_value": "BVI"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Nomad List Cities",
+    "api_name": "All citites",
+    "tool_description": "Explore best cities to live for digital nomads! Sort by internet speed, cost of living and more! Filter by continents",
+    "api_description": "Get all cities sorted by overall score.\n\nPagination: size & page \nsort_by: you can sort by any numeric value like fore example internet_speed, temperatureC, cost_for_family_in_usd and so on.\nsort: asc | desc",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Nomad List Cities",
+    "api_name": "Asia",
+    "tool_description": "Explore best cities to live for digital nomads! Sort by internet speed, cost of living and more! Filter by continents",
+    "api_description": "Get Asian cities sorted by overall score by default.\n\nPagination: size & page \nsort_by: you can sort by any numeric value like fore example internet_speed, temperatureC, cost_for_family_in_usd and so on.\nsort: asc | desc",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Nomad List Cities",
+    "api_name": "Europe",
+    "tool_description": "Explore best cities to live for digital nomads! Sort by internet speed, cost of living and more! Filter by continents",
+    "api_description": "Get European cities sorted by overall score by default.\n\nPagination: size & page \nsort_by: you can sort by any numeric value like fore example internet_speed, temperatureC, cost_for_family_in_usd and so on.\nsort: asc | desc",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Nomad List Cities",
+    "api_name": "Latin America",
+    "tool_description": "Explore best cities to live for digital nomads! Sort by internet speed, cost of living and more! Filter by continents",
+    "api_description": "Get Latin America cities sorted by overall score by default.\n\nPagination: size & page \nsort_by: you can sort by any numeric value like fore example internet_speed, temperatureC, cost_for_family_in_usd and so on.\nsort: asc | desc",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Nomad List Cities",
+    "api_name": "Middle East",
+    "tool_description": "Explore best cities to live for digital nomads! Sort by internet speed, cost of living and more! Filter by continents",
+    "api_description": "Get Middle East cities sorted by overall score by default.\n\nPagination: size & page \nsort_by: you can sort by any numeric value like fore example internet_speed, temperatureC, cost_for_family_in_usd and so on.\nsort: asc | desc",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Nomad List Cities",
+    "api_name": "North America",
+    "tool_description": "Explore best cities to live for digital nomads! Sort by internet speed, cost of living and more! Filter by continents",
+    "api_description": "Get North America cities sorted by overall score by default.\n\nPagination: size & page \nsort_by: you can sort by any numeric value like fore example internet_speed, temperatureC, cost_for_family_in_usd and so on.\nsort: asc | desc",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Nomad List Cities",
+    "api_name": "Oceania",
+    "tool_description": "Explore best cities to live for digital nomads! Sort by internet speed, cost of living and more! Filter by continents",
+    "api_description": "Get Oceania cities sorted by overall score by default.\n\nPagination: size & page \nsort_by: you can sort by any numeric value like fore example internet_speed, temperatureC, cost_for_family_in_usd and so on.\nsort: asc | desc",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Open-Meteo Geocoding",
+    "api_name": "Search",
+    "tool_description": "Search named places with country filter; return coordinates, administrative context and reported population. Population vintage is not returned; no ranking or synchronized population comparison. GeoNames via Open-Meteo, CC BY 4.0.",
+    "api_description": "Search named places with country filter; return coordinates, administrative context and reported population. Population vintage is not returned; no ranking or synchronized population comparison. GeoNames via Open-Meteo, CC BY 4.0.",
+    "required_parameters": [
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Native name parameter; preserve the documented type."
+      },
+      {
+        "name": "count",
+        "type": "integer",
+        "description": "Native count parameter; preserve the documented type."
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "description": "Native language parameter; preserve the documented type."
+      },
+      {
+        "name": "format",
+        "type": "string",
+        "description": "Native format parameter; preserve the documented type."
+      },
+      {
+        "name": "countryCode",
+        "type": "string",
+        "description": "Native countryCode parameter; preserve the documented type."
+      }
+    ],
+    "optional_parameters": [],
+    "url": "https://geocoding-api.open-meteo.com/v1/search",
+    "method": "GET",
+    "documentation_url": "https://open-meteo.com/en/docs/geocoding-api",
+    "reconstruction_source": "public API observation; exact snapshot replay"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "OpenStreetMap Dive Sites",
+    "api_name": "Overpass Query",
+    "tool_description": "Query physical diving spots/wrecks via Overpass QL. Require scuba_diving:divespot=yes or sport=scuba_diving with historic=wreck; exclude dive centres, clubs and shops. OSM contributors, ODbL.",
+    "api_description": "Query physical diving spots/wrecks via Overpass QL. Require scuba_diving:divespot=yes or sport=scuba_diving with historic=wreck; exclude dive centres, clubs and shops. OSM contributors, ODbL.",
+    "required_parameters": [
+      {
+        "name": "data",
+        "type": "string",
+        "description": "Native data parameter; preserve the documented type."
+      }
+    ],
+    "optional_parameters": [],
+    "url": "https://overpass-api.de/api/interpreter",
+    "method": "GET",
+    "documentation_url": "https://wiki.openstreetmap.org/wiki/Tag:sport%3Dscuba_diving",
+    "reconstruction_source": "public API observation; exact snapshot replay"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Priceline com Provider",
+    "api_name": "Auto complete",
+    "tool_description": "priceline.com | Lets you search hotels, cars for rent, flights. **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters **Other travel  api:** https://rapi.one",
+    "api_description": "Gets airport and city ids for the air product related to words in passed string.",
+    "required_parameters": [
+      {
+        "name": "string",
+        "type": "string",
+        "description": "Search keyword. Airport or City being searched.",
+        "example_value": "winn"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "get_airports_in_cities",
+        "type": "boolean",
+        "description": "If City is used as string include airports in that city. ",
+        "example_value": true
+      },
+      {
+        "name": "get_cities",
+        "type": "boolean",
+        "description": "Include cities in search results. Valid Options: True or False.",
+        "example_value": true
+      },
+      {
+        "name": "max_results",
+        "type": "integer",
+        "description": "Number passed is the maximum number of results returned."
+      },
+      {
+        "name": "get_airports",
+        "type": "boolean",
+        "description": "Include airports in search results. Valid Options: True or False.",
+        "example_value": true
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Priceline com Provider",
+    "api_name": "Download airports",
+    "tool_description": "priceline.com | Lets you search hotels, cars for rent, flights. **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters **Other travel  api:** https://rapi.one",
+    "api_description": "Downloads a list of airports with IATA codes for Flight search",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Priceline com Provider",
+    "api_name": "Download areas",
+    "tool_description": "priceline.com | Lets you search hotels, cars for rent, flights. **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters **Other travel  api:** https://rapi.one",
+    "api_description": "Downloads an Area list",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Priceline com Provider",
+    "api_name": "Download chains",
+    "tool_description": "priceline.com | Lets you search hotels, cars for rent, flights. **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters **Other travel  api:** https://rapi.one",
+    "api_description": "Downloads a list of Hotel chains",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Priceline com Provider",
+    "api_name": "Download property types",
+    "tool_description": "priceline.com | Lets you search hotels, cars for rent, flights. **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters **Other travel  api:** https://rapi.one",
+    "api_description": "Downloads Property Types list ",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Priceline com Provider",
+    "api_name": "Download states",
+    "tool_description": "priceline.com | Lets you search hotels, cars for rent, flights. **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters **Other travel  api:** https://rapi.one",
+    "api_description": "Downloads a list of Satets ",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Priceline com Provider",
+    "api_name": "Hotel reviews",
+    "tool_description": "priceline.com | Lets you search hotels, cars for rent, flights. **Support**:  [tipsters@rapi.one](mailto:tipsters@rapi.one) / t.me/api_tipsters **Other travel  api:** https://rapi.one",
+    "api_description": "This API returns a list of reviews",
+    "required_parameters": [
+      {
+        "name": "hotel_id",
+        "type": "string",
+        "description": "The PPN Hotel ID identifying the desired property.",
+        "example_value": "700022612"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "languages",
+        "type": "string",
+        "description": "Limits the number of results from the response.",
+        "example_value": "en,fr"
+      },
+      {
+        "name": "order_by",
+        "type": "string",
+        "description": "CSV of sorting order metrics. Valid Options: creation_date, average_rating, or verified_guest followed by .asc or .desc."
+      },
+      {
+        "name": "offset",
+        "type": "integer",
+        "description": "Used with limit to only retrieve a subset of all results at a time. Determines the nuber of properties to skip (starting at 0) before returning results."
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "description": "Limits the number of results from the response.",
+        "example_value": 100
+      },
+      {
+        "name": "only_verified_guests",
+        "type": "boolean",
+        "description": "Set on to only include only reviews with verified_guests. A verified guest is a guest that has had a review verified by aaa. Valid Options: 0 = Off, 1 = On.",
+        "example_value": false
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Ranked Crime Cities",
+    "api_name": "Get city by filter",
+    "tool_description": "Worlds Ranked Crime Cities",
+    "api_description": "Get city by filter",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "",
+        "example_value": "1"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Ranked Crime Cities",
+    "api_name": "Ranked World Crime cities",
+    "tool_description": "Worlds Ranked Crime Cities",
+    "api_description": "Ranked World Crime cities",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Real-Time PNR Status API for Indian Railways",
+    "api_name": "Live Train Running Status",
+    "tool_description": "It is an unofficial PNR Status API that provides real-time information on the status of Indian Railways train reservations. This API is designed for educational purposes only and is not affiliated with Indian Railways in any way.",
+    "api_description": "Live Train Running Status is a crucial keyword in the world of railway transportation, and Qrail is one of the leading providers of this service. With Live Train Running Status, passengers can get real-time updates on the current location and running status of their train, including expected arrival and departure times. Qrail's Live Train Running Status service is highly reliable and accurate, providing passengers with peace of mind and ensuring that they arrive at their destinations on time. With this service, passengers can plan their journey better and avoid any inconvenience caused by unexpected delays or cancellations.",
+    "required_parameters": [
+      {
+        "name": "number",
+        "type": "string",
+        "description": "",
+        "example_value": "12345"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Real-Time PNR Status API for Indian Railways",
+    "api_name": "PNR Status",
+    "tool_description": "It is an unofficial PNR Status API that provides real-time information on the status of Indian Railways train reservations. This API is designed for educational purposes only and is not affiliated with Indian Railways in any way.",
+    "api_description": "This is an unofficial PNR Status API that provides real-time information on the status of Indian Railways train reservations. This API is designed for educational purposes only and is not affiliated with Indian Railways in any way.",
+    "required_parameters": [
+      {
+        "name": "pnr_status",
+        "type": "integer",
+        "description": "",
+        "example_value": "6217743114"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "SBB Suisse railway",
+    "api_name": "Autocomplete",
+    "tool_description": "Search stations and trips within Suisse railway network SBB. Find train or a public transport stop, search trains, trams, subway, and buses between two stations. Get journey and fare data, departure and arrival times for any stop in Switzerland.",
+    "api_description": "Search for train and public transport stations in Switzerland and across Europe",
+    "required_parameters": [
+      {
+        "name": "query",
+        "type": "string",
+        "description": "Query parameter",
+        "example_value": "bern"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "SEPTA",
+    "api_name": "Bus Detours",
+    "tool_description": "Provides hackathon-style access to the SEPTA API.\r\n\r\nAllows introspection of the SEPTA locations and routes, and provides basically-realtime data on delays, alerts, vehicles, and routes.",
+    "api_description": "",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "SEPTA",
+    "api_name": "Bus/Trolley  Locations",
+    "tool_description": "Provides hackathon-style access to the SEPTA API.\r\n\r\nAllows introspection of the SEPTA locations and routes, and provides basically-realtime data on delays, alerts, vehicles, and routes.",
+    "api_description": "",
+    "required_parameters": [
+      {
+        "name": "route",
+        "type": "string",
+        "description": "",
+        "example_value": "17"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "SEPTA",
+    "api_name": "Bus/Trolley Routes",
+    "tool_description": "Provides hackathon-style access to the SEPTA API.\r\n\r\nAllows introspection of the SEPTA locations and routes, and provides basically-realtime data on delays, alerts, vehicles, and routes.",
+    "api_description": "",
+    "required_parameters": [
+      {
+        "name": "req1",
+        "type": "string",
+        "description": "Route number",
+        "example_value": "23"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "SEPTA",
+    "api_name": "Bus/Trolley Schedules",
+    "tool_description": "Provides hackathon-style access to the SEPTA API.\r\n\r\nAllows introspection of the SEPTA locations and routes, and provides basically-realtime data on delays, alerts, vehicles, and routes.",
+    "api_description": "",
+    "required_parameters": [
+      {
+        "name": "req1",
+        "type": "integer",
+        "description": "Stop ID",
+        "example_value": "17842"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "req2",
+        "type": "integer",
+        "description": "Route number",
+        "example_value": "17"
+      },
+      {
+        "name": "req3",
+        "type": "string",
+        "description": "i for inbound, o for outbound",
+        "example_value": "i"
+      },
+      {
+        "name": "req6",
+        "type": "integer",
+        "description": "Number of results",
+        "example_value": "7"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "SEPTA",
+    "api_name": "Get Alerts",
+    "tool_description": "Provides hackathon-style access to the SEPTA API.\r\n\r\nAllows introspection of the SEPTA locations and routes, and provides basically-realtime data on delays, alerts, vehicles, and routes.",
+    "api_description": "",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "SEPTA",
+    "api_name": "Get Locations",
+    "tool_description": "Provides hackathon-style access to the SEPTA API.\r\n\r\nAllows introspection of the SEPTA locations and routes, and provides basically-realtime data on delays, alerts, vehicles, and routes.",
+    "api_description": "",
+    "required_parameters": [
+      {
+        "name": "lon",
+        "type": "number",
+        "description": "Longitude",
+        "example_value": "-75.33299748",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "lat",
+        "type": "number",
+        "description": "Latitude",
+        "example_value": "40.11043326",
+        "recorded_declaration_type": "integer"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "radius",
+        "type": "integer",
+        "description": "Number of miles (accepts a decimal)",
+        "example_value": "3"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "description": "One of [bus_stops , rail_stations , perk_locations , trolley_stops , sales_locations]"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "SEPTA",
+    "api_name": "Next to Arrive",
+    "tool_description": "Provides hackathon-style access to the SEPTA API.\r\n\r\nAllows introspection of the SEPTA locations and routes, and provides basically-realtime data on delays, alerts, vehicles, and routes.",
+    "api_description": "Fetch a list of regional rail trains that will soon be traveling from point A to point B.",
+    "required_parameters": [
+      {
+        "name": "req1",
+        "type": "string",
+        "description": "Origin station",
+        "example_value": "Airport Terminal B"
+      },
+      {
+        "name": "req2",
+        "type": "string",
+        "description": "Destination station",
+        "example_value": "Ardmore"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "req3",
+        "type": "string",
+        "description": "Number of results",
+        "example_value": "10"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "SEPTA",
+    "api_name": "Plain-text Bus Schedules",
+    "tool_description": "Provides hackathon-style access to the SEPTA API.\r\n\r\nAllows introspection of the SEPTA locations and routes, and provides basically-realtime data on delays, alerts, vehicles, and routes.",
+    "api_description": "Intended for SMS.",
+    "required_parameters": [
+      {
+        "name": "req1",
+        "type": "integer",
+        "description": "Stop ID",
+        "example_value": "17842"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "req2",
+        "type": "string",
+        "description": "Route number",
+        "example_value": "17"
+      },
+      {
+        "name": "req3",
+        "type": "string",
+        "description": "Inbound/outbound",
+        "example_value": "i"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "SEPTA",
+    "api_name": "TrainView",
+    "tool_description": "Provides hackathon-style access to the SEPTA API.\r\n\r\nAllows introspection of the SEPTA locations and routes, and provides basically-realtime data on delays, alerts, vehicles, and routes.",
+    "api_description": "Regional Rail real-time train locations",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Skyscanner API",
+    "api_name": "Carriers",
+    "tool_description": "The Skyscanner API offers developers a way to integrate Skyscanner's data into their own applications, allowing users to access and interact with the vast travel data offered by Skyscanner. \n\n![](https://tip.ep-proxy.net/t/ra-ss-main)",
+    "api_description": "The Carriers API returns a full list of active carriers with name and IATA code indexed by their carrierId.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Skyscanner API",
+    "api_name": "Currencies",
+    "tool_description": "The Skyscanner API offers developers a way to integrate Skyscanner's data into their own applications, allowing users to access and interact with the vast travel data offered by Skyscanner. \n\n![](https://tip.ep-proxy.net/t/ra-ss-main)",
+    "api_description": "You can use the `/currencies` endpoint to retrieve the currencies that we support and information about how we format them in Skyscanner.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Skyscanner API",
+    "api_name": "Locales",
+    "tool_description": "The Skyscanner API offers developers a way to integrate Skyscanner's data into their own applications, allowing users to access and interact with the vast travel data offered by Skyscanner. \n\n![](https://tip.ep-proxy.net/t/ra-ss-main)",
+    "api_description": "You can use the `/locales` endpoint to retrieve the locales that we support to translate your content. The names of the locales returned are in the native language associated with the locale.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Skyscanner API",
+    "api_name": "Locations",
+    "tool_description": "The Skyscanner API offers developers a way to integrate Skyscanner's data into their own applications, allowing users to access and interact with the vast travel data offered by Skyscanner. \n\n![](https://tip.ep-proxy.net/t/ra-ss-main)",
+    "api_description": "Geographical locations have the concept of hierarchy. Each location has a parent of a larger hierarchy.  I.e.: a place `type` of `airport` can have a parent of `city` and `city` can have a parent of `country`.",
+    "required_parameters": [
+      {
+        "name": "locale",
+        "type": "string",
+        "description": "Locale of the request. \nList of locales can be retrieved from the `Locales` endpoint.\n",
+        "example_value": "en-US"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Skyscanner API",
+    "api_name": "Markets",
+    "tool_description": "The Skyscanner API offers developers a way to integrate Skyscanner's data into their own applications, allowing users to access and interact with the vast travel data offered by Skyscanner. \n\n![](https://tip.ep-proxy.net/t/ra-ss-main)",
+    "api_description": "You can use the `/markets` endpoint to retrieve the market countries that we support. Most suppliers (airlines, travel agents, and car hire dealers) set their fares based on the market (or country of purchase). It is therefore necessary to specify the market country in every query. The names of the markets returned are localised based on a locale passed as a parameter.",
+    "required_parameters": [
+      {
+        "name": "locale",
+        "type": "string",
+        "description": "Locale of the request.\nList of locales can be retrieved from the `Locales` endpoint.\n",
+        "example_value": "en-US"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Skyscanner_v2",
+    "api_name": "Get Hotel Details",
+    "tool_description": "Skyscanner API allows users to search best flights and hotels with details and best price. This API has all needed by any developer to create a new application with some extended features.",
+    "api_description": "Get all the details of the hotel, room, amenities, reviews etc. based on a unique Id selected.",
+    "required_parameters": [
+      {
+        "name": "hotelid",
+        "type": "string",
+        "description": "**Hotel ID** can be retrieved from **Search Hotel** API in **Hotels** collection."
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "countrycode",
+        "type": "string",
+        "description": "The list of available **countryCode** can be retrieved through the **Get Config** API in the **Config** collection.",
+        "example_value": "US"
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "description": "The list of available **currencies** can be retrieved through the **Get Config** API in the **Config** collection.",
+        "example_value": "USD"
+      },
+      {
+        "name": "market",
+        "type": "string",
+        "description": "The list of available **market** can be retrieved through the **Get Config** API in the **Config** collection.",
+        "example_value": "en-US"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Skyscanner_v2",
+    "api_name": "Get Hotel Filters",
+    "tool_description": "Skyscanner API allows users to search best flights and hotels with details and best price. This API has all needed by any developer to create a new application with some extended features.",
+    "api_description": "This API is used to get all the available filters for the place to visit.",
+    "required_parameters": [
+      {
+        "name": "adults",
+        "type": "integer",
+        "description": "Number of adult guests (with age 18 and over)",
+        "example_value": "1"
+      },
+      {
+        "name": "checkout",
+        "type": "string",
+        "description": "Checkout Date\nFormat: YYYY-MM-DD"
+      },
+      {
+        "name": "entityid",
+        "type": "string",
+        "description": "**entityId** can be retrieved from **Search Hotel** API in **Hotels** collection."
+      },
+      {
+        "name": "checkin",
+        "type": "string",
+        "description": "Checkin Date\nFormat: YYYY-MM-DD"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "childrenages",
+        "type": "string",
+        "description": "Number of children (with age between 0 and 17)\nExample:\nIf 1st child's age is 11 months and 2nd child's age is 10 years, then the parameter should be passed as [0,10]"
+      },
+      {
+        "name": "waittime",
+        "type": "integer",
+        "description": "Wait time in milliseconds. Sometimes the API needs **wait times** or more than **one** API call to get **complete data**. ",
+        "example_value": "2000"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Skyscanner_v2",
+    "api_name": "Search Hotel",
+    "tool_description": "Skyscanner API allows users to search best flights and hotels with details and best price. This API has all needed by any developer to create a new application with some extended features.",
+    "api_description": "Get and poll hotel room search with prices, filter etc.",
+    "required_parameters": [
+      {
+        "name": "entityid",
+        "type": "string",
+        "description": "**entityId** can be retrieved from **Search Hotel** API in **Hotels** collection."
+      },
+      {
+        "name": "checkin",
+        "type": "string",
+        "description": "Checkin Date\nFormat: YYYY-MM-DD"
+      },
+      {
+        "name": "checkout",
+        "type": "string",
+        "description": "Checkout Date\nFormat: YYYY-MM-DD"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "currency",
+        "type": "string",
+        "description": "The list of available **currencies** can be retrieved through the **Get Config** API in the **Config** collection.",
+        "example_value": "USD"
+      },
+      {
+        "name": "countrycode",
+        "type": "string",
+        "description": "The list of available **countryCode** can be retrieved through the **Get Config** API in the **Config** collection.",
+        "example_value": "US"
+      },
+      {
+        "name": "market",
+        "type": "string",
+        "description": "The list of available **market** can be retrieved through the **Get Config** API in the **Config** collection.",
+        "example_value": "en-US"
+      },
+      {
+        "name": "waittime",
+        "type": "integer",
+        "description": "Wait time in milliseconds. Sometimes the API needs **wait times** or more than **one** API call to get **complete data**. ",
+        "example_value": "2000"
+      },
+      {
+        "name": "stars",
+        "type": "string",
+        "description": "The Hotel **star** filter range is retrievable from the **Get Hotel Filters** API in **Hotels** collection."
+      },
+      {
+        "name": "adults",
+        "type": "integer",
+        "description": "Number of adult guests (with age 18 and over)"
+      },
+      {
+        "name": "price",
+        "type": "string",
+        "description": "**total** - Total price for the stay.\n**per**   - Price per night"
+      },
+      {
+        "name": "maxprice",
+        "type": "integer",
+        "description": "Maximum cost filter to stay in the hotel."
+      },
+      {
+        "name": "minprice",
+        "type": "integer",
+        "description": "Minimum cost filter to stay in the hotel."
+      },
+      {
+        "name": "cancellation",
+        "type": "string",
+        "description": "The Hotel **cancellation** filter range is retrievable from the **Get Hotel Filters** API in **Hotels** collection."
+      },
+      {
+        "name": "amenities",
+        "type": "string",
+        "description": "The Hotel **amenities** filter range is retrievable from the **Get Hotel Filters** API in **Hotels** collection."
+      },
+      {
+        "name": "guesttype",
+        "type": "string",
+        "description": "The Hotel **guestType** filter range is retrievable from the **Get Hotel Filters** API in **Hotels** collection."
+      },
+      {
+        "name": "propertytype",
+        "type": "string",
+        "description": "The Hotel **propertyType** filter range is retrievable from the **Get Hotel Filters** API in **Hotels** collection."
+      },
+      {
+        "name": "chain",
+        "type": "string",
+        "description": "The Hotel **chain** filter range is retrievable from the **Get Hotel Filters** API in **Hotels** collection."
+      },
+      {
+        "name": "discounts",
+        "type": "string",
+        "description": "The Hotel **discounts** filter range is retrievable from the **Get Hotel Filters** API in **Hotels** collection."
+      },
+      {
+        "name": "sorting",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "mealplan",
+        "type": "string",
+        "description": "The Hotel **mealPlan** filter range is retrievable from the **Get Hotel Filters** API in **Hotels** collection."
+      },
+      {
+        "name": "rating",
+        "type": "string",
+        "description": "The Hotel **rating** filter range is retrievable from the **Get Hotel Filters** API in **Hotels** collection."
+      },
+      {
+        "name": "childrenages",
+        "type": "string",
+        "description": "Number of children (with age between 0 and 17)\nExample:\nIf 1st child's age is 11 months and 2nd child's age is 10 years, then the parameter should be passed as [0,10]"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Skyscanner_v2",
+    "api_name": "Search Place",
+    "tool_description": "Skyscanner API allows users to search best flights and hotels with details and best price. This API has all needed by any developer to create a new application with some extended features.",
+    "api_description": "Search for a place to get the **entityId** needed in searching the hotel API.",
+    "required_parameters": [
+      {
+        "name": "query",
+        "type": "string",
+        "description": "Location Name in which you want to visit.",
+        "example_value": "london"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Tripadvisor",
+    "api_name": "Get Cruises Details",
+    "tool_description": "Tripadvisor API helps to query realtime  Hotels search, Flights prices, Restaurants, Attracting locations, etc to create a travelling site.",
+    "api_description": "-",
+    "required_parameters": [
+      {
+        "name": "seoname",
+        "type": "string",
+        "description": "**seoName** can be retrieved from **Search Cruises** API and **Get Cruises Quick Links** API from the **Cruises collection**.",
+        "example_value": "MSC Magnifica"
+      },
+      {
+        "name": "shipid",
+        "type": "string",
+        "description": "**shipId** can be retrieved from **Search Cruises** API and **Get Cruises Quick Links** API from the **Cruises collection**.",
+        "example_value": "15691635"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "currencycode",
+        "type": "string",
+        "description": "**currencyCode** can be retrieved from **Get Currency** API from **Configs** collection.",
+        "example_value": "USD"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Tripadvisor",
+    "api_name": "Get Cruises Location",
+    "tool_description": "Tripadvisor API helps to query realtime  Hotels search, Flights prices, Restaurants, Attracting locations, etc to create a travelling site.",
+    "api_description": "-",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Tripadvisor",
+    "api_name": "Get Currency",
+    "tool_description": "Tripadvisor API helps to query realtime  Hotels search, Flights prices, Restaurants, Attracting locations, etc to create a travelling site.",
+    "api_description": "-",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Tripadvisor",
+    "api_name": "Search Airport",
+    "tool_description": "Tripadvisor API helps to query realtime  Hotels search, Flights prices, Restaurants, Attracting locations, etc to create a travelling site.",
+    "api_description": "-",
+    "required_parameters": [
+      {
+        "name": "query",
+        "type": "string",
+        "description": "Name of the location where the **Airport** is situated.",
+        "example_value": "london"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Tripadvisor",
+    "api_name": "Search Cruises",
+    "tool_description": "Tripadvisor API helps to query realtime  Hotels search, Flights prices, Restaurants, Attracting locations, etc to create a travelling site.",
+    "api_description": "-",
+    "required_parameters": [
+      {
+        "name": "order",
+        "type": "string",
+        "description": "Order by parameter"
+      },
+      {
+        "name": "destinationid",
+        "type": "string",
+        "description": "**destinationId** can be retrieved from **Get Cruises Location** API from the **Cruises collection**.",
+        "example_value": "153339"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "currencycode",
+        "type": "string",
+        "description": "**currencyCode** can be retrieved from **Get Currency** API from **Configs** collection.",
+        "example_value": "USD"
+      },
+      {
+        "name": "departuredate",
+        "type": "string",
+        "description": "Departure Date\nFormat: **YYYY-MM**"
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "description": "Page number. The default page number is 1.",
+        "example_value": "1"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Tripadvisor",
+    "api_name": "Search Hotels",
+    "tool_description": "Tripadvisor API helps to query realtime  Hotels search, Flights prices, Restaurants, Attracting locations, etc to create a travelling site.",
+    "api_description": "-",
+    "required_parameters": [
+      {
+        "name": "checkin",
+        "type": "string",
+        "description": "Checkin Date\nFormat: **YYYY-MM-DD**"
+      },
+      {
+        "name": "geoid",
+        "type": "string",
+        "description": "Pass in the **geoId** of the location retrieved from the **Search Location** API from the **Hotels** collection."
+      },
+      {
+        "name": "checkout",
+        "type": "string",
+        "description": "Checkout Date\nFormat: **YYYY-MM-DD**"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "adults",
+        "type": "integer",
+        "description": ""
+      },
+      {
+        "name": "sort",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "rooms",
+        "type": "integer",
+        "description": ""
+      },
+      {
+        "name": "deals",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "is_class",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "neighborhood",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "distfrom",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "distfrommaxdistance",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "pricemax",
+        "type": "integer",
+        "description": ""
+      },
+      {
+        "name": "pricemin",
+        "type": "integer",
+        "description": ""
+      },
+      {
+        "name": "pagenumber",
+        "type": "integer",
+        "description": "Page number. The default page number is 1.",
+        "example_value": "1"
+      },
+      {
+        "name": "childrenages",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "brand",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "rating",
+        "type": "integer",
+        "description": ""
+      },
+      {
+        "name": "amenity",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "healthsafety",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "style",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "currencycode",
+        "type": "string",
+        "description": "**currencyCode** can be retrieved from **Get Currency** API from **Configs** collection.",
+        "example_value": "USD"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "Wikidata City Facts",
+    "api_name": "Entity Data",
+    "tool_description": "Read a Wikidata city entity by entity_id. P1082 statements give population with point-in-time qualifiers; preserve references, dates, ranks and administrative boundaries. Wikidata CC0.",
+    "api_description": "Read a Wikidata city entity by entity_id. P1082 statements give population with point-in-time qualifiers; preserve references, dates, ranks and administrative boundaries. Wikidata CC0.",
+    "required_parameters": [
+      {
+        "name": "entity_id",
+        "type": "string",
+        "description": "Native entity_id parameter; preserve the documented type."
+      }
+    ],
+    "optional_parameters": [],
+    "url": "https://www.wikidata.org/wiki/Special:EntityData/{entity_id}.json",
+    "method": "GET",
+    "documentation_url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+    "reconstruction_source": "public API observation; exact snapshot replay"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "World Airports Directory",
+    "api_name": "ListAllAirports",
+    "tool_description": "API returns all matching airpot details based on the most relevant keyword of city, airport code, city code etc. among collection of all airports around the world.",
+    "api_description": "API to explore all airports we have in our huge directory.",
+    "required_parameters": [
+      {
+        "name": "limit",
+        "type": "integer",
+        "description": "",
+        "example_value": 20
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "description": "",
+        "example_value": 1
+      },
+      {
+        "name": "sortby",
+        "type": "string",
+        "description": "Valid format to sort is `field:order`\ne.g. `name:asc`, `name:desc`\nwhere `asc` for sorting in ascending order\n`desc` for sorting in descending order",
+        "example_value": "name:asc"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "World Airports Directory",
+    "api_name": "SearchAirports",
+    "tool_description": "API returns all matching airpot details based on the most relevant keyword of city, airport code, city code etc. among collection of all airports around the world.",
+    "api_description": "Primary API to  get all the matching airports based on the keyword you pass in the params. API runs best matching algorithm to find most relevant airports matching with either city, city code or airport code and so on.\n**BONUS**: It returns complete `Airport Name, Lat, Long, Timezone, Country, Country Code, Airport Code and City Code.`\n\nNOTE: This API is case insensitive.\n\nFor e.g.\n1. When user trying with city `/v1/airports/dubai`\n2. When user trying with Airport Code `/v1/airports/dxb`\n3. When user trying with city code `/v1/airports/omdb`",
+    "required_parameters": [
+      {
+        "name": "matchingkeywordairportorcityorcode",
+        "type": "string",
+        "description": "",
+        "example_value": "dub"
+      },
+      {
+        "name": "sortby",
+        "type": "string",
+        "description": "Valid format to sort is `field:order`\ne.g. `AirportName:asc`, `AirportName:desc`\nwhere `asc` for sorting in ascending order\n`desc` for sorting in descending order",
+        "example_value": "AirportName:asc"
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "description": "This controls the pagination of results.\nDefault is `1`",
+        "example_value": 1
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "description": "This indicates how many results you would like to query in one time.\nDefault value is `10` if limit is not provided.\nMaximum limit is `20`",
+        "example_value": 20
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "World Dive Centres Api",
+    "api_name": "Query Dive Operators by a country or a region.",
+    "tool_description": "An API for diving centres,boats and shops that allow developers to access information about PADI, SSI, and SDI dive operators around the world.",
+    "api_description": "The endpoint returns a json list of dive sites which match the region or country entered as the query. The range of results depend but there is usually around 100-500 sites for each country. There are around 15'000 dive sites listed in the database.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "World Scuba Diving Sites Api",
+    "api_name": "Query Divesites by a country or a region.",
+    "tool_description": "Are you a scuba diver looking for interesting dive sites around the world? You can now easily search for them using a text query to the endpoint based on a location or region. With our list of GPS coordinates for scuba diving sites, you can quickly find the coordinates of the places you want to explore and add them to your diving itinerary. Simply enter the name of the location or region you are interested in, and our system will provide you with a list of relevant coordinates for you to use ...",
+    "api_description": "The endpoint returns a json list of dive sites which match the region or country entered as the query. The range of results depend but there is usually around 100-500 sites for each country. There are around 15'000 dive sites listed in the database.",
+    "required_parameters": [
+      {
+        "name": "country",
+        "type": "string",
+        "description": "",
+        "example_value": "thailand"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "World Scuba Diving Sites Api",
+    "api_name": "Query divesites by gps boundaries (For use with maps)",
+    "tool_description": "Are you a scuba diver looking for interesting dive sites around the world? You can now easily search for them using a text query to the endpoint based on a location or region. With our list of GPS coordinates for scuba diving sites, you can quickly find the coordinates of the places you want to explore and add them to your diving itinerary. Simply enter the name of the location or region you are interested in, and our system will provide you with a list of relevant coordinates for you to use ...",
+    "api_description": "The API endpoint that queries dive sites by GPS boundaries allows developers to search for dive sites within a specified geographical region, defined by a set of latitude and longitude coordinates. This endpoint can be particularly useful for creating interactive maps or applications that require displaying dive sites within a specific area. To use it add the four map bounds as query params",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "iata_airport_codes",
+    "api_name": "Get All iata airport codes",
+    "tool_description": "A list of world iata airport codes",
+    "api_description": "Get all iata airport codes",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "world cities by homicide rate",
+    "api_name": "Get by filter",
+    "tool_description": "World cities by homicide rate",
+    "api_description": "Get by filter",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Travel",
+    "tool_name": "world cities by homicide rate",
+    "api_name": "Get by homicide rate",
+    "tool_description": "World cities by homicide rate",
+    "api_description": "Get by homicide rate",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "tool_name": "OpenStreetMap Dive Sites",
+  "tool_description": "Query physical diving spots/wrecks via Overpass QL. Require scuba_diving:divespot=yes or sport=scuba_diving with historic=wreck; exclude dive centres, clubs and shops. OSM contributors, ODbL.",
+  "title": "OpenStreetMap Dive Sites",
+  "home_url": "https://wiki.openstreetmap.org/wiki/Tag:sport%3Dscuba_diving",
+  "api_list": [
+    {
+      "name": "Overpass Query",
+      "api_description": "Query physical diving spots/wrecks via Overpass QL. Require scuba_diving:divespot=yes or sport=scuba_diving with historic=wreck; exclude dive centres, clubs and shops. OSM contributors, ODbL.",
+      "required_parameters": [
+        {
+          "name": "data",
+          "type": "string",
+          "description": "Native data parameter; preserve the documented type."
+        }
+      ],
+      "optional_parameters": [],
+      "url": "https://overpass-api.de/api/interpreter",
+      "method": "GET",
+      "documentation_url": "https://wiki.openstreetmap.org/wiki/Tag:sport%3Dscuba_diving",
+      "reconstruction_source": "public API observation; exact snapshot replay",
+      "description": "Query physical diving spots/wrecks via Overpass QL. Require scuba_diving:divespot=yes or sport=scuba_diving with historic=wreck; exclude dive centres, clubs and shops. OSM contributors, ODbL."
+    }
+  ],
+  "provenance": {
+    "kind": "supplementary_public_api",
+    "retrieved_at": "2026-11-10T06:40:39.134030+00:00",
+    "documentation_url": "https://wiki.openstreetmap.org/wiki/Tag:sport%3Dscuba_diving"
+  }
+}

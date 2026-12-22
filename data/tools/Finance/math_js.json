@@ -1,0 +1,30 @@
+{
+  "tool_name": "Math.js",
+  "tool_description": "Evaluate a mathematical expression. For fixed-rate loan payment use P*r/(1-(1+r)^(-n)), r=annual percentage/1200 and n=12*years; zero rate uses P/n. This endpoint does not supply taxes or insurance.",
+  "title": "Math.js",
+  "home_url": "https://api.mathjs.org/",
+  "api_list": [
+    {
+      "name": "Evaluate Expression",
+      "api_description": "Evaluate a mathematical expression. For fixed-rate loan payment use P*r/(1-(1+r)^(-n)), r=annual percentage/1200 and n=12*years; zero rate uses P/n. This endpoint does not supply taxes or insurance.",
+      "required_parameters": [
+        {
+          "name": "expr",
+          "type": "string",
+          "description": "Native expr parameter; preserve the documented type."
+        }
+      ],
+      "optional_parameters": [],
+      "url": "https://api.mathjs.org/v4/",
+      "method": "GET",
+      "documentation_url": "https://api.mathjs.org/",
+      "reconstruction_source": "public API observation; exact snapshot replay",
+      "description": "Evaluate a mathematical expression. For fixed-rate loan payment use P*r/(1-(1+r)^(-n)), r=annual percentage/1200 and n=12*years; zero rate uses P/n. This endpoint does not supply taxes or insurance."
+    }
+  ],
+  "provenance": {
+    "kind": "supplementary_public_api",
+    "retrieved_at": "2026-11-10T06:52:09.751872+00:00",
+    "documentation_url": "https://api.mathjs.org/"
+  }
+}

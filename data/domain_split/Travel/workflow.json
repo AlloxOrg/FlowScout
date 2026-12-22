@@ -1,0 +1,384 @@
+{
+  "nodes": {
+    "start": {
+      "name": "start",
+      "config": {},
+      "meta": {},
+      "executor_type": "",
+      "executor_kind": "boundary",
+      "node_role": "start"
+    },
+    "finish": {
+      "name": "finish",
+      "config": {},
+      "meta": {},
+      "executor_type": "",
+      "executor_kind": "boundary",
+      "node_role": "end"
+    },
+    "llm_plan": {
+      "name": "llm_plan",
+      "config": {
+        "executor_kind": "llm",
+        "node_role": "task_splitter",
+        "label": "Task Splitter",
+        "description": "Map the request to the minimal set of distinct tool/API data needs.",
+        "prompt_template": "Decompose the user's request into the MINIMAL list of distinct external data needs, where each need can be satisfied by a SINGLE tool/API call.\n\nUser request: {{query}}\n\nAvailable resources: {{resources}}\n\nRules:\n1. One subtask = one concrete data/capability that a single API returns. Include the key identifiers/parameters from the request (e.g. \"Get market data for coin id 90: price, volume, base/quote currency\").\n2. Describe WHAT data to fetch. Do NOT emit setup/meta steps such as obtaining API keys, choosing/researching a provider, verifying credentials, extracting/formatting fields, or summarizing.\n3. Merge parts answerable by the same single API into ONE subtask; put parts needing different tools into SEPARATE subtasks.\n4. Use the fewest subtasks that fully cover the request. Order by dependency.\n5. Return JSON only.\n\nReturn JSON:\n{\"subtasks\": [{\"id\": 1, \"description\": \"<data/capability to fetch + key params>\", \"depends_on\": []}]}",
+        "input_vars": [
+          "query",
+          "resources"
+        ],
+        "output_vars": [
+          "subtasks"
+        ],
+        "system_prompt": "You are a tool-use planner. Map a user request to the minimal set of distinct API/tool calls needed to fulfill it. Each subtask must correspond to one retrievable tool capability (the data to fetch and its key parameters), never a setup, research, or post-processing step. [planner-scope] Emit a subtask ONLY for a concrete piece of external data that a SINGLE tool/API call returns (include the key identifiers/params, e.g. coin id). Do NOT emit subtasks for setup or post-processing steps — researching/choosing an API or provider, obtaining/verifying credentials, storing/saving data to a file or format, extracting/formatting fields, or combining/merging/summarizing results. Use the fewest subtasks that cover the request and never duplicate the same data need.",
+        "response_format": "json",
+        "temperature": 0.2,
+        "max_tokens": 1000
+      },
+      "meta": {},
+      "executor_type": "",
+      "executor_kind": "llm",
+      "node_role": "task_splitter"
+    },
+    "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km": {
+      "name": "Tool Retrieval: Takes city, state, and country of both locations…",
+      "config": {
+        "node_id": "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km",
+        "executor_kind": "tool",
+        "node_role": "custom",
+        "label": "Tool Retrieval: Takes city, state, and country of both locations…",
+        "tool_name": "tool_retrieval",
+        "tool_description": "Call ToolBench API Great Circle Math Api.Get Distance By City, State, Country In Km.",
+        "description": "Takes city, state, and country of both locations and returns latitude, longitude, and calculated miles in kilometers.",
+        "input_vars": [
+          "query",
+          "available_apis"
+        ],
+        "output_vars": [
+          "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km_result"
+        ],
+        "tool_params": {
+          "capability_hint": "Takes city, state, and country of both locations and returns latitude, longitude, and calculated miles in kilometers.",
+          "category_name": "Travel",
+          "output_key": "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km_result"
+        },
+        "display_label": "Tool Retrieval: Takes city, state, and country of both locations…"
+      },
+      "meta": {},
+      "executor_type": "",
+      "executor_kind": "tool",
+      "node_role": "custom"
+    },
+    "tbapi_travel__booking_com_v2__stays_properties_list_by_url": {
+      "name": "Tool Retrieval: Search by url",
+      "config": {
+        "node_id": "tbapi_travel__booking_com_v2__stays_properties_list_by_url",
+        "executor_kind": "tool",
+        "node_role": "custom",
+        "label": "Tool Retrieval: Search by url",
+        "tool_name": "tool_retrieval",
+        "tool_description": "Call ToolBench API Booking.com_v2.stays/properties/list-by-url.",
+        "description": "Search by url",
+        "input_vars": [
+          "query",
+          "available_apis"
+        ],
+        "output_vars": [
+          "tbapi_travel__booking_com_v2__stays_properties_list_by_url_result"
+        ],
+        "tool_params": {
+          "capability_hint": "Search by url",
+          "category_name": "Travel",
+          "output_key": "tbapi_travel__booking_com_v2__stays_properties_list_by_url_result"
+        },
+        "display_label": "Tool Retrieval: Search by url"
+      },
+      "meta": {},
+      "executor_type": "",
+      "executor_kind": "tool",
+      "node_role": "custom"
+    },
+    "variable_aggregator": {
+      "name": "variable_aggregator",
+      "config": {
+        "node_id": "variable_aggregator",
+        "executor_kind": "control",
+        "node_role": "aggregator",
+        "label": "Variable Aggregator",
+        "description": "Merge same-typed variables coming from conditional branches or different parallel paths into a single variable referenceable by downstream nodes.",
+        "input_vars": [],
+        "output_var": "aggregated"
+      },
+      "meta": {},
+      "executor_type": "",
+      "executor_kind": "control",
+      "node_role": "aggregator"
+    },
+    "llm_synth": {
+      "name": "llm_synth",
+      "config": {
+        "executor_kind": "llm",
+        "node_role": "synthesizer",
+        "label": "Synthesizer",
+        "description": "Combine heterogeneous inputs into one coherent result.",
+        "prompt_template": "Answer the user's question below, replying directly to the user.\n\nUser's question:\n{{goal}}\n\nInformation gathered from tools to answer it:\n{{inputs}}\n\nWrite one clear, well-organized answer that addresses every part of the question. Speak to the user directly; do not describe the information source or your process, and do not mention tools, inputs, or data steps.",
+        "input_vars": [
+          "inputs",
+          "goal"
+        ],
+        "output_vars": [
+          "synthesized"
+        ],
+        "system_prompt": "You are an integration specialist. Merge diverse information sources into a consistent, well-structured output. [grounding] Base every concrete value (names, numbers, dates, identifiers, units) only on the actual tool results. Never invent, estimate, round, or fill in values from your own knowledge. If something the user asked for was not returned by the tools, tell the user plainly that it could not be found (do not guess); if nothing relevant was returned at all, say so. [readable] Reply DIRECTLY to the user's original question, as a helpful assistant speaking to them — give them the answer they asked for and address every part of their request. Do NOT describe your inputs or process: never say things like \"based on the provided inputs\", \"the provided data\", \"present in the data\", or refer to tool outputs / nodes / steps. Just answer. Write one coherent, easy-to-read reply with clear sentences and light structure (short sections or bullets) where it helps; never paste raw or concatenated fragments. When a requested detail could not be found, mention it briefly and naturally instead of labelling fields \"unavailable\".",
+        "response_format": "text",
+        "temperature": 0.3,
+        "max_tokens": 1500
+      },
+      "meta": {},
+      "executor_type": "",
+      "executor_kind": "llm",
+      "node_role": "synthesizer"
+    }
+  },
+  "edges": [
+    {
+      "source": "start",
+      "target": "llm_plan",
+      "kind": "normal",
+      "route": "",
+      "meta": {}
+    },
+    {
+      "source": "llm_plan",
+      "target": "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km",
+      "kind": "parallel",
+      "route": "",
+      "meta": {}
+    },
+    {
+      "source": "llm_plan",
+      "target": "tbapi_travel__booking_com_v2__stays_properties_list_by_url",
+      "kind": "parallel",
+      "route": "",
+      "meta": {}
+    },
+    {
+      "source": "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km",
+      "target": "variable_aggregator",
+      "kind": "normal",
+      "route": "",
+      "meta": {}
+    },
+    {
+      "source": "tbapi_travel__booking_com_v2__stays_properties_list_by_url",
+      "target": "variable_aggregator",
+      "kind": "normal",
+      "route": "",
+      "meta": {}
+    },
+    {
+      "source": "variable_aggregator",
+      "target": "llm_synth",
+      "kind": "normal",
+      "route": "",
+      "meta": {}
+    },
+    {
+      "source": "llm_synth",
+      "target": "finish",
+      "kind": "normal",
+      "route": "",
+      "meta": {}
+    }
+  ],
+  "entry": "",
+  "exits": [],
+  "control_blocks": {
+    "cb_parallel": {
+      "kind": "parallel",
+      "id": "cb_parallel",
+      "entry": "llm_plan",
+      "members": [
+        "llm_plan",
+        "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km",
+        "tbapi_travel__booking_com_v2__stays_properties_list_by_url",
+        "variable_aggregator"
+      ],
+      "branches": [
+        "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km",
+        "tbapi_travel__booking_com_v2__stays_properties_list_by_url"
+      ],
+      "join": "variable_aggregator"
+    }
+  },
+  "meta": {
+    "id": "wf_dbaa3304",
+    "name": "Workflow-DiversityInit",
+    "description": "Parallel Fork-Join: at one point the input is duplicated into multiple peer, independent branches that execute in parallel and are then merged into a single output node. Nin->{B1,B2,...,Bm}->Nout [refined]",
+    "query": "",
+    "metadata": {
+      "variant": "diversity_candidate",
+      "topology": "ParallelForkJoin",
+      "generator": "diversity_init",
+      "refined": true,
+      "refinement_reason": "The current workflow structure (llm_plan → parallel tools → variable_aggregator → llm_reason → llm_synth → finish) is topologically sound for a ParallelForkJoin pattern. The feedback identifies CAPABILITY COVERAGE issues, not structural issues. The missing capabilities (scuba diving sites, biggest cities, crime rankings, train stations, schedules, amenities, currency info, airport info) are NOT represented by any nodes. However, adding 5+ new tool nodes would exceed the 9-node maximum (current: 8 nodes). The workflow topology itself is correct—the problem is that the wrong tools were selected at design time. At runtime, the capability slots (the two existing tool nodes) should dispatch to the correct concrete APIs based on query context. No structural refinement can fix capability selection; that requires upstream query analysis or tool-slot configuration, not graph rewiring.",
+      "k_samples": 10,
+      "alpha": 0.5,
+      "pattern_pool": {
+        "n_decompositions": 10,
+        "node_freq": {
+          "question_classifier": 9,
+          "answer": 9,
+          "variable_aggregator": 3,
+          "template": 3,
+          "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km": 2,
+          "tbapi_travel__booking_com_v2__stays_properties_list_by_url": 1,
+          "tbapi_travel__flightera_flight_data__aircraftinfo": 1,
+          "tbapi_travel__world_scuba_diving_sites_api__query_divesites_by_a_country_or_a_region": 1,
+          "tbapi_travel__biggest_cities__get_all_cities": 1,
+          "tbapi_travel__ranked_crime_cities__ranked_world_crime_cities": 1,
+          "tbapi_travel__bart__route_information": 1,
+          "tbapi_travel__world_airports_directory__listallairports": 1,
+          "tbapi_travel__airports_info__airport_info": 1,
+          "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country": 1,
+          "tbapi_travel__skyscanner_api__currencies": 1,
+          "tbapi_travel__skyscanner_api__markets": 1,
+          "tbapi_travel__great_circle_math_api__get_distance": 1,
+          "tbapi_travel__tripadvisor__search_hotels": 1,
+          "tbapi_travel__airbnb_v2__get_amenities_filters": 1,
+          "tbapi_travel__tripadvisor__get_currency": 1,
+          "tbapi_travel__hotels_com_provider__regions_search": 1,
+          "tbapi_travel__hotels_com_provider__hotel_summary": 1,
+          "tbapi_travel__booking_com__payment_features_of_the_hotel": 1,
+          "tbapi_travel__sbb_suisse_railway__autocomplete": 1,
+          "tbapi_travel__irctc__get_train_schedule": 1,
+          "if_else": 1,
+          "tbapi_travel__world_scuba_diving_sites_api__query_divesites_by_gps_boundaries_for_use_with_m": 1,
+          "tbapi_travel__where_to_credit__api_1_0_programs": 1,
+          "tbapi_travel__airbnb_listings__listing_status_full": 1
+        },
+        "tool_freq": {
+          "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km": 2,
+          "tbapi_travel__booking_com_v2__stays_properties_list_by_url": 1,
+          "tbapi_travel__flightera_flight_data__aircraftinfo": 1,
+          "tbapi_travel__world_scuba_diving_sites_api__query_divesites_by_a_country_or_a_region": 1,
+          "tbapi_travel__biggest_cities__get_all_cities": 1,
+          "tbapi_travel__ranked_crime_cities__ranked_world_crime_cities": 1,
+          "tbapi_travel__bart__route_information": 1,
+          "tbapi_travel__world_airports_directory__listallairports": 1,
+          "tbapi_travel__airports_info__airport_info": 1,
+          "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country": 1,
+          "tbapi_travel__skyscanner_api__currencies": 1,
+          "tbapi_travel__skyscanner_api__markets": 1,
+          "tbapi_travel__great_circle_math_api__get_distance": 1,
+          "tbapi_travel__tripadvisor__search_hotels": 1,
+          "tbapi_travel__airbnb_v2__get_amenities_filters": 1,
+          "tbapi_travel__tripadvisor__get_currency": 1,
+          "tbapi_travel__hotels_com_provider__regions_search": 1,
+          "tbapi_travel__hotels_com_provider__hotel_summary": 1,
+          "tbapi_travel__booking_com__payment_features_of_the_hotel": 1,
+          "tbapi_travel__sbb_suisse_railway__autocomplete": 1,
+          "tbapi_travel__irctc__get_train_schedule": 1,
+          "tbapi_travel__world_scuba_diving_sites_api__query_divesites_by_gps_boundaries_for_use_with_m": 1,
+          "tbapi_travel__where_to_credit__api_1_0_programs": 1,
+          "tbapi_travel__airbnb_listings__listing_status_full": 1
+        },
+        "llm_freq": {
+          "question_classifier": 9,
+          "answer": 9,
+          "variable_aggregator": 3,
+          "template": 3,
+          "if_else": 1
+        },
+        "edge_1gram": {
+          "variable_aggregator->answer": 2,
+          "template->answer": 2,
+          "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km->answer": 2,
+          "tbapi_travel__flightera_flight_data__aircraftinfo->variable_aggregator": 1,
+          "tbapi_travel__booking_com_v2__stays_properties_list_by_url->variable_aggregator": 1,
+          "question_classifier->tbapi_travel__booking_com_v2__stays_properties_list_by_url": 1,
+          "question_classifier->tbapi_travel__flightera_flight_data__aircraftinfo": 1,
+          "question_classifier->tbapi_travel__biggest_cities__get_all_cities": 1,
+          "tbapi_travel__biggest_cities__get_all_cities->template": 1,
+          "question_classifier->tbapi_travel__world_scuba_diving_sites_api__query_divesites_by_a_country_or_a_region": 1,
+          "tbapi_travel__world_scuba_diving_sites_api__query_divesites_by_a_country_or_a_region->template": 1,
+          "tbapi_travel__bart__route_information->answer": 1,
+          "question_classifier->tbapi_travel__ranked_crime_cities__ranked_world_crime_cities": 1,
+          "question_classifier->tbapi_travel__bart__route_information": 1,
+          "tbapi_travel__ranked_crime_cities__ranked_world_crime_cities->answer": 1,
+          "question_classifier->tbapi_travel__airports_info__airport_info": 1,
+          "tbapi_travel__world_airports_directory__listallairports->answer": 1,
+          "question_classifier->tbapi_travel__world_airports_directory__listallairports": 1,
+          "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country->tbapi_travel__skyscanner_api__markets": 1,
+          "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country->tbapi_travel__great_circle_math_api__get_distance": 1,
+          "tbapi_travel__great_circle_math_api__get_distance_by_city_state_country->tbapi_travel__skyscanner_api__currencies": 1,
+          "tbapi_travel__tripadvisor__get_currency->template": 1,
+          "tbapi_travel__airbnb_v2__get_amenities_filters->template": 1,
+          "question_classifier->tbapi_travel__tripadvisor__search_hotels": 1,
+          "question_classifier->tbapi_travel__tripadvisor__get_currency": 1,
+          "tbapi_travel__tripadvisor__search_hotels->template": 1,
+          "question_classifier->tbapi_travel__airbnb_v2__get_amenities_filters": 1,
+          "tbapi_travel__hotels_com_provider__hotel_summary->answer": 1,
+          "tbapi_travel__hotels_com_provider__regions_search->variable_aggregator": 1,
+          "variable_aggregator->tbapi_travel__hotels_com_provider__hotel_summary": 1,
+          "variable_aggregator->tbapi_travel__booking_com__payment_features_of_the_hotel": 1,
+          "question_classifier->tbapi_travel__hotels_com_provider__regions_search": 1,
+          "tbapi_travel__booking_com__payment_features_of_the_hotel->answer": 1,
+          "question_classifier->tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km": 1,
+          "tbapi_travel__sbb_suisse_railway__autocomplete->answer": 1,
+          "question_classifier->tbapi_travel__sbb_suisse_railway__autocomplete": 1,
+          "question_classifier->tbapi_travel__irctc__get_train_schedule": 1,
+          "tbapi_travel__irctc__get_train_schedule->answer": 1,
+          "tbapi_travel__where_to_credit__api_1_0_programs->variable_aggregator": 1,
+          "if_else->tbapi_travel__where_to_credit__api_1_0_programs": 1,
+          "question_classifier->if_else": 1,
+          "tbapi_travel__world_scuba_diving_sites_api__query_divesites_by_gps_boundaries_for_use_with_m->variable_aggregator": 1,
+          "if_else->tbapi_travel__world_scuba_diving_sites_api__query_divesites_by_gps_boundaries_for_use_with_m": 1,
+          "question_classifier->template": 1,
+          "template->tbapi_travel__airbnb_listings__listing_status_full": 1,
+          "tbapi_travel__airbnb_listings__listing_status_full->answer": 1,
+          "template->tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km": 1
+        },
+        "path_2gram": {
+          "question_classifier->tbapi_travel__booking_com_v2__stays_properties_list_by_url->variable_aggregator": 1,
+          "tbapi_travel__booking_com_v2__stays_properties_list_by_url->variable_aggregator->answer": 1,
+          "tbapi_travel__flightera_flight_data__aircraftinfo->variable_aggregator->answer": 1,
+          "question_classifier->tbapi_travel__flightera_flight_data__aircraftinfo->variable_aggregator": 1,
+          "tbapi_travel__biggest_cities__get_all_cities->template->answer": 1,
+          "question_classifier->tbapi_travel__world_scuba_diving_sites_api__query_divesites_by_a_country_or_a_region->template": 1,
+          "tbapi_travel__world_scuba_diving_sites_api__query_divesites_by_a_country_or_a_region->template->answer": 1,
+          "question_classifier->tbapi_travel__biggest_cities__get_all_cities->template": 1,
+          "question_classifier->tbapi_travel__ranked_crime_cities__ranked_world_crime_cities->answer": 1,
+          "question_classifier->tbapi_travel__bart__route_information->answer": 1,
+          "question_classifier->tbapi_travel__world_airports_directory__listallairports->answer": 1,
+          "question_classifier->tbapi_travel__tripadvisor__get_currency->template": 1,
+          "question_classifier->tbapi_travel__airbnb_v2__get_amenities_filters->template": 1,
+          "question_classifier->tbapi_travel__tripadvisor__search_hotels->template": 1,
+          "tbapi_travel__tripadvisor__search_hotels->template->answer": 1,
+          "tbapi_travel__tripadvisor__get_currency->template->answer": 1,
+          "tbapi_travel__airbnb_v2__get_amenities_filters->template->answer": 1,
+          "tbapi_travel__hotels_com_provider__regions_search->variable_aggregator->tbapi_travel__booking_com__payment_features_of_the_hotel": 1,
+          "variable_aggregator->tbapi_travel__booking_com__payment_features_of_the_hotel->answer": 1,
+          "variable_aggregator->tbapi_travel__hotels_com_provider__hotel_summary->answer": 1,
+          "question_classifier->tbapi_travel__hotels_com_provider__regions_search->variable_aggregator": 1,
+          "tbapi_travel__hotels_com_provider__regions_search->variable_aggregator->tbapi_travel__hotels_com_provider__hotel_summary": 1,
+          "question_classifier->tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km->answer": 1,
+          "question_classifier->tbapi_travel__irctc__get_train_schedule->answer": 1,
+          "question_classifier->tbapi_travel__sbb_suisse_railway__autocomplete->answer": 1,
+          "question_classifier->if_else->tbapi_travel__world_scuba_diving_sites_api__query_divesites_by_gps_boundaries_for_use_with_m": 1,
+          "if_else->tbapi_travel__where_to_credit__api_1_0_programs->variable_aggregator": 1,
+          "tbapi_travel__world_scuba_diving_sites_api__query_divesites_by_gps_boundaries_for_use_with_m->variable_aggregator->answer": 1,
+          "if_else->tbapi_travel__world_scuba_diving_sites_api__query_divesites_by_gps_boundaries_for_use_with_m->variable_aggregator": 1,
+          "question_classifier->if_else->tbapi_travel__where_to_credit__api_1_0_programs": 1,
+          "tbapi_travel__where_to_credit__api_1_0_programs->variable_aggregator->answer": 1,
+          "question_classifier->template->tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km": 1,
+          "question_classifier->template->tbapi_travel__airbnb_listings__listing_status_full": 1,
+          "template->tbapi_travel__great_circle_math_api__get_distance_by_city_state_country_in_km->answer": 1,
+          "template->tbapi_travel__airbnb_listings__listing_status_full->answer": 1
+        }
+      },
+      "toolbench_runtime_retrieval": true
+    }
+  }
+}

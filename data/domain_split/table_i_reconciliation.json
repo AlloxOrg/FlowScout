@@ -1,0 +1,130 @@
+{
+  "Finance": {
+    "paper": {
+      "seen_tools": 341,
+      "unseen_tools": 341,
+      "opt_queries": 467,
+      "dev_queries": 187,
+      "test_queries": 280,
+      "generalization_queries": 280
+    },
+    "historical_manifest": {
+      "seen_tools": 90,
+      "unseen_tools": 92,
+      "seen_apis": 341,
+      "unseen_apis": 345
+    },
+    "status": "Reconstructed complete reference dataset; original domain query totals preserved, provider/API counts and annotations differ from paper",
+    "current_queries": {
+      "opt": 450,
+      "dev": 184,
+      "test_seen_query": 280,
+      "test_unseen_tool": 280
+    },
+    "current_catalog": {
+      "catalog_tools": 77,
+      "catalog_apis": 349,
+      "reviewed_pairs": 35,
+      "review_type": "agent_endpoint_evidence_review",
+      "pair_candidates": 0,
+      "queries": 1194,
+      "reviewed_candidates": 35
+    }
+  },
+  "Sports": {
+    "paper": {
+      "seen_tools": 288,
+      "unseen_tools": 288,
+      "opt_queries": 253,
+      "dev_queries": 101,
+      "test_queries": 152,
+      "generalization_queries": 152
+    },
+    "historical_manifest": {
+      "seen_tools": 61,
+      "unseen_tools": 71,
+      "seen_apis": 288,
+      "unseen_apis": 295
+    },
+    "status": "Reconstructed complete reference dataset; original domain query totals preserved, provider/API counts and annotations differ from paper",
+    "current_queries": {
+      "opt": 247,
+      "dev": 97,
+      "test_seen_query": 152,
+      "test_unseen_tool": 152
+    },
+    "current_catalog": {
+      "catalog_tools": 33,
+      "catalog_apis": 157,
+      "reviewed_pairs": 16,
+      "review_type": "agent_endpoint_evidence_review",
+      "pair_candidates": 0,
+      "queries": 648,
+      "reviewed_candidates": 16
+    }
+  },
+  "Travel": {
+    "paper": {
+      "seen_tools": 101,
+      "unseen_tools": 101,
+      "opt_queries": 217,
+      "dev_queries": 87,
+      "test_queries": 130,
+      "generalization_queries": 130
+    },
+    "historical_manifest": {
+      "seen_tools": 31,
+      "unseen_tools": 21,
+      "seen_apis": 101,
+      "unseen_apis": 101
+    },
+    "status": "Reconstructed complete reference dataset; original domain query totals preserved, provider/API counts and annotations differ from paper",
+    "current_queries": {
+      "opt": 204,
+      "dev": 83,
+      "test_seen_query": 133,
+      "test_unseen_tool": 133
+    },
+    "current_catalog": {
+      "catalog_tools": 36,
+      "catalog_apis": 126,
+      "reviewed_pairs": 16,
+      "review_type": "agent_endpoint_evidence_review",
+      "pair_candidates": 0,
+      "queries": 553,
+      "reviewed_candidates": 16
+    }
+  },
+  "Weather": {
+    "paper": {
+      "seen_tools": 48,
+      "unseen_tools": 48,
+      "opt_queries": 83,
+      "dev_queries": 33,
+      "test_queries": 50,
+      "generalization_queries": 50
+    },
+    "historical_manifest": {
+      "seen_tools": 22,
+      "unseen_tools": 20,
+      "seen_apis": 48,
+      "unseen_apis": 49
+    },
+    "status": "Reconstructed complete reference dataset; original domain query totals preserved, provider/API counts and annotations differ from paper",
+    "current_queries": {
+      "opt": 83,
+      "dev": 33,
+      "test_seen_query": 50,
+      "test_unseen_tool": 50
+    },
+    "current_catalog": {
+      "catalog_tools": 19,
+      "catalog_apis": 69,
+      "reviewed_pairs": 9,
+      "review_type": "agent_endpoint_evidence_review",
+      "pair_candidates": 0,
+      "queries": 216,
+      "reviewed_candidates": 9
+    }
+  }
+}

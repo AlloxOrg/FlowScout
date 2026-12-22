@@ -1,0 +1,38 @@
+{
+  "Finance": {
+    "catalog_tools": 77,
+    "catalog_apis": 349,
+    "reviewed_pairs": 35,
+    "review_type": "agent_endpoint_evidence_review",
+    "pair_candidates": 0,
+    "queries": 1194,
+    "reviewed_candidates": 35
+  },
+  "Sports": {
+    "catalog_tools": 33,
+    "catalog_apis": 157,
+    "reviewed_pairs": 16,
+    "review_type": "agent_endpoint_evidence_review",
+    "pair_candidates": 0,
+    "queries": 648,
+    "reviewed_candidates": 16
+  },
+  "Travel": {
+    "catalog_tools": 36,
+    "catalog_apis": 126,
+    "reviewed_pairs": 16,
+    "review_type": "agent_endpoint_evidence_review",
+    "pair_candidates": 0,
+    "queries": 553,
+    "reviewed_candidates": 16
+  },
+  "Weather": {
+    "catalog_tools": 19,
+    "catalog_apis": 69,
+    "reviewed_pairs": 9,
+    "review_type": "agent_endpoint_evidence_review",
+    "pair_candidates": 0,
+    "queries": 216,
+    "reviewed_candidates": 9
+  }
+}

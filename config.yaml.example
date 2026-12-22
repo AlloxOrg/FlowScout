@@ -1,0 +1,40 @@
+# FlowScout model configuration template.
+# Copy this file to `config.yaml` and fill in your own API keys:
+#     cp config.yaml.example config.yaml
+# `config.yaml` is git-ignored and must never be committed.
+
+app:
+  # Set to true to run without any real LLM calls (deterministic mock responses).
+  mock_mode: false
+
+models:
+  "gpt-4o":
+    api_type: "openai"          # openai / azure / ollama / groq / qwen / deepseek ...
+    base_url: "https://api.openai.com/v1/"
+    api_key: "<YOUR_API_KEY>"
+    temperature: 0
+  "gpt-4o-mini":
+    api_type: "openai"
+    base_url: "https://api.openai.com/v1/"
+    api_key: "<YOUR_API_KEY>"
+    temperature: 0
+  "gpt-5.4":
+    api_type: "openai"
+    base_url: "https://api.openai.com/v1/"
+    api_key: "<YOUR_API_KEY>"
+    temperature: 0
+  "text-embedding-3-small":
+    api_type: "openai"
+    base_url: "https://api.openai.com/v1/"
+    api_key: "<YOUR_API_KEY>"
+  # Configure provider endpoints/model IDs for the two backbone-transfer experiments.
+  "DeepSeek-V3.2":
+    api_type: "openai"
+    base_url: "<YOUR_OPENAI_COMPATIBLE_ENDPOINT>"
+    api_key: "<YOUR_API_KEY>"
+    temperature: 0
+  "Qwen3-32B":
+    api_type: "openai"
+    base_url: "<YOUR_OPENAI_COMPATIBLE_ENDPOINT>"
+    api_key: "<YOUR_API_KEY>"
+    temperature: 0

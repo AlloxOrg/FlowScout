@@ -1,0 +1,2294 @@
+{
+  "domain": "Travel",
+  "seed": 20261110,
+  "method": "Reconstructed attributable successful records; disjoint provider holdout; conservative endpoint evidence review; deterministic quality replacements",
+  "test_seen_equals_unseen": true,
+  "seen_tools": [
+    "Airbnb_v2",
+    "BART",
+    "Biggest Cities",
+    "Booking",
+    "Booking com",
+    "Cities Cost of Living",
+    "Deutsche Bahn",
+    "Flight Fare Search",
+    "Flixbus",
+    "Great Circle Math Api",
+    "Open-Meteo Geocoding",
+    "Priceline com Provider",
+    "Real-Time PNR Status API for Indian Railways",
+    "Skyscanner API",
+    "World Airports Directory",
+    "World Scuba Diving Sites Api",
+    "iata_airport_codes",
+    "world cities by homicide rate"
+  ],
+  "unseen_tools": [
+    "Airbnb listings",
+    "Airports Finder",
+    "Airports Info (α)",
+    "Booking.com_v2",
+    "Flight Data_v2",
+    "Flixbus_v2",
+    "Gas Price",
+    "Hotels",
+    "IRCTC",
+    "Nomad List Cities",
+    "OpenStreetMap Dive Sites",
+    "Ranked Crime Cities",
+    "SBB Suisse railway",
+    "SEPTA",
+    "Skyscanner_v2",
+    "Tripadvisor",
+    "Wikidata City Facts",
+    "World Dive Centres Api"
+  ],
+  "train_tools": [
+    "Airbnb_v2",
+    "BART",
+    "Biggest Cities",
+    "Booking",
+    "Booking com",
+    "Cities Cost of Living",
+    "Deutsche Bahn",
+    "Flight Fare Search",
+    "Flixbus",
+    "Great Circle Math Api",
+    "Open-Meteo Geocoding",
+    "Priceline com Provider",
+    "Real-Time PNR Status API for Indian Railways",
+    "Skyscanner API",
+    "World Airports Directory",
+    "World Scuba Diving Sites Api",
+    "iata_airport_codes",
+    "world cities by homicide rate"
+  ],
+  "test_tools": [
+    "Airbnb listings",
+    "Airports Finder",
+    "Airports Info (α)",
+    "Booking.com_v2",
+    "Flight Data_v2",
+    "Flixbus_v2",
+    "Gas Price",
+    "Hotels",
+    "IRCTC",
+    "Nomad List Cities",
+    "OpenStreetMap Dive Sites",
+    "Ranked Crime Cities",
+    "SBB Suisse railway",
+    "SEPTA",
+    "Skyscanner_v2",
+    "Tripadvisor",
+    "Wikidata City Facts",
+    "World Dive Centres Api"
+  ],
+  "stats": {
+    "split_sizes": {
+      "opt": 204,
+      "dev": 83,
+      "test_seen_query": 133,
+      "test_unseen_tool": 133
+    },
+    "total_queries": 553,
+    "total_tools": 36,
+    "n_seen_tools": 18,
+    "n_unseen_tools": 18,
+    "seen_api": 61,
+    "unseen_api": 65,
+    "total_usable_api": 126
+  },
+  "historical_stats": {
+    "total_tools": 52,
+    "total_usable_api": 202,
+    "n_unseen_tools": 21,
+    "n_seen_tools": 31,
+    "seen_api": 101,
+    "unseen_api": 101,
+    "train_queries": 533,
+    "test_queries": 130,
+    "dropped_queries": 189,
+    "raw_g2_queries": 2301,
+    "usable_filtered_queries": 852,
+    "explicit_id_dropped": 0,
+    "id_filtered_queries": 852,
+    "seen_pool_size": 533,
+    "unseen_test_size": 130,
+    "seen_overflow_discarded": 99,
+    "split_sizes": {
+      "opt": 217,
+      "val": 87,
+      "test_seen_query": 130,
+      "test_unseen_tool": 130
+    }
+  },
+  "historical_seen_split_ratio": [
+    5,
+    2,
+    3
+  ],
+  "split_sizes": {
+    "opt": 204,
+    "dev": 83,
+    "test_seen_query": 133,
+    "test_unseen_tool": 133
+  },
+  "dataset_variant": "reconstructed_attributable_toolbench",
+  "original_paper_dataset": false,
+  "functional_pairs": [
+    {
+      "seen_tool": "Real-Time PNR Status API for Indian Railways",
+      "unseen_tool": "IRCTC",
+      "capability": "Indian railway running-service lookup",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Live train-service identity and origin lookup only; per-station delays and reservation/PNR status are outside the contract.",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "Real-Time PNR Status API for Indian Railways": {
+          "metadata_path": "data/tools/Travel/real_time_pnr_status_api_for_indian_railways.json",
+          "metadata_sha256": "9f64a8a2147b81df6464ca2776ac722edfed320c50c9e9a406e39004bdfe28d9",
+          "available_apis": [
+            "Live Train Running Status",
+            "PNR Status"
+          ],
+          "active": true
+        },
+        "IRCTC": {
+          "metadata_path": "data/tools/Travel/irctc.json",
+          "metadata_sha256": "435ba3153267a96243df63ab16fb93c7d4a02f482af758fbf8fbb4b7fb1e3941",
+          "available_apis": [
+            "Get Fare",
+            "Get Train Live Status",
+            "Get Train Schedule",
+            "GetTrainClasses",
+            "TrainsBetweenStations",
+            "TrainsBetweenStations V3"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Live Train Running Status",
+          "unseen_api": "Get Train Live Status",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {
+              "number": "Train number as a string."
+            },
+            "unseen": {
+              "trainno": "Same train number string."
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "trainNo",
+              "unseen_field": "data.train_number",
+              "semantics": "Indian railway train number."
+            },
+            {
+              "seen_field": "train_name",
+              "unseen_field": "data.train_name",
+              "semantics": "Train name."
+            },
+            {
+              "seen_field": "origin",
+              "unseen_field": "data.source",
+              "semantics": "Origin station code."
+            }
+          ],
+          "coverage_constraints": "Live train-service identity and origin lookup only; per-station delays and reservation/PNR status are outside the contract. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Live Train Running Status\",\"params\":{\"number\":\"12345\"},\"tool_name\":\"Real-Time PNR Status API for Indian Railways\"}",
+            "{\"api_name\":\"Get Train Live Status\",\"params\":{\"trainno\":\"12936\"},\"tool_name\":\"IRCTC\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Live Train Running Status\",\"params\":{\"number\":\"12345\"},\"tool_name\":\"Real-Time PNR Status API for Indian Railways\"}",
+              "response_sha256": "851f7758903ed5f7b83c78abfc99c4788722b9f5adc92a076df77cf5ee2958c2",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/12107_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "864e3c8ec1628e2095de3a4ea797d7bf25dbd4600784e4b1194e792e4ef2141f",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Get Train Live Status\",\"params\":{\"trainno\":\"12936\"},\"tool_name\":\"IRCTC\"}",
+              "response_sha256": "7897f7ecc8ec24671d75914568f591942cdeac544a4b43325b3b6835fa963dc7",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/79467_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "d9ae19c0608922f6e2d5b200b24e53efd371896b33ade54fc80dc4bed7c46b74",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": false,
+        "source_records_examined": {
+          "seen": 84,
+          "unseen": 43
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "Real-Time PNR Status API for Indian Railways",
+          "unseen_tool": "IRCTC"
+        },
+        "outcome": "corrected_endpoint_mapping",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "world cities by homicide rate",
+      "unseen_tool": "Ranked Crime Cities",
+      "capability": "city_directory_lookup",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Narrow to city-name/country directory lookup only. Homicide rate, composite crime rank, ordinal IDs, safety comparisons and rank ordering are excluded; the two crime metrics remain incompatible. Use valid named city entries only, not the target header row.",
+      "limitations": [
+        "Only the listed endpoint capability is supported; equal answers, whole-provider interchangeability and executable adapters are not established.",
+        "Agent review, not independent human validation or the original paper pairing."
+      ],
+      "evidence": {
+        "world cities by homicide rate": {
+          "metadata_path": "data/tools/Travel/world_cities_by_homicide_rate.json",
+          "metadata_sha256": "527d5d73aa34d3759252566cc9b21ebd62203dedbe6a8093bab845a8972718e4",
+          "available_apis": [
+            "Get by filter",
+            "Get by homicide rate"
+          ],
+          "active": true
+        },
+        "Ranked Crime Cities": {
+          "metadata_path": "data/tools/Travel/ranked_crime_cities.json",
+          "metadata_sha256": "16005bb6f170d5ab18433e35254b706cf1e5fd78175686383a49fdcb64e46df9",
+          "available_apis": [
+            "Get city by filter",
+            "Ranked World Crime cities"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Get by homicide rate",
+          "unseen_api": "Ranked World Crime cities",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {},
+            "unseen": {}
+          },
+          "response_mapping": [
+            {
+              "seen_field": "City",
+              "unseen_field": "Name",
+              "semantics": "City identity: target Name combines city and country; remove the literal City header and split the final country component."
+            }
+          ],
+          "coverage_constraints": "Narrow to city-name/country directory lookup only. Homicide rate, composite crime rank, ordinal IDs, safety comparisons and rank ordering are excluded; the two crime metrics remain incompatible. Use valid named city entries only, not the target header row.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Get by homicide rate\",\"params\":{},\"tool_name\":\"world cities by homicide rate\"}",
+            "{\"api_name\":\"Ranked World Crime cities\",\"params\":{},\"tool_name\":\"Ranked Crime Cities\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Get by homicide rate\",\"params\":{},\"tool_name\":\"world cities by homicide rate\"}",
+              "response_sha256": "48c9e1e522fd27909ee1eff84fafce4c91f00edf9462bcf038ff83f560686216",
+              "source": {
+                "source_path": "data/tool_response_cache/Travel/world_cities_by_homicide_rate_for_Travel/get_by_homicide_rate.json",
+                "sha256": "80856463e273ac18237f21bc25657df6d9d38f90f62b9701389fca103e68e1a7",
+                "cache_key": "{}",
+                "validation": "unique_provider_cache_exact_arguments_and_recorded_prefix",
+                "prefix_characters": 1024,
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Ranked World Crime cities\",\"params\":{},\"tool_name\":\"Ranked Crime Cities\"}",
+              "response_sha256": "bbfde6d8fb4a9b595410278442e5e32bf36ac2c111dc0158176965dbd1e643c6",
+              "source": {
+                "source_path": "data/tool_response_cache/Travel/ranked_crime_cities_for_Travel/ranked_world_crime_cities.json",
+                "sha256": "0b03304618598ea968dd90ab242299ec240719aed7e30145732a9b4df9742d9b",
+                "cache_key": "{}",
+                "validation": "unique_provider_cache_exact_arguments_and_recorded_prefix",
+                "prefix_characters": 1024,
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_status": "rejected",
+        "previous_approved": false,
+        "original_pair": {
+          "seen_tool": "world cities by homicide rate",
+          "unseen_tool": "Ranked Crime Cities"
+        },
+        "original_capability": "city safety and crime rankings",
+        "outcome": "replacement_or_narrowed_endpoint_contract",
+        "search_scope": [
+          "WorkflowGeneration recorded successful invocations",
+          "active exact replay snapshot",
+          "public API observations captured 2026-11-10"
+        ],
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Skyscanner API",
+      "unseen_tool": "Skyscanner_v2",
+      "capability": "Travel destination discovery",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Travel place discovery; source bulk directory must be locally filtered. Hotel availability and flight pricing are excluded.",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "Skyscanner API": {
+          "metadata_path": "data/tools/Travel/skyscanner_api.json",
+          "metadata_sha256": "075eb75fc29fdfc161a2f33e047ea543873c1971b5a2734fd89c3c6aafc92a96",
+          "available_apis": [
+            "Carriers",
+            "Currencies",
+            "Locales",
+            "Locations",
+            "Markets"
+          ],
+          "active": true
+        },
+        "Skyscanner_v2": {
+          "metadata_path": "data/tools/Travel/skyscanner_v2.json",
+          "metadata_sha256": "6565ffaba38c240c902319bf5aa10de357152f7959755ac628fec891c8b1e2ad",
+          "available_apis": [
+            "Get Hotel Details",
+            "Get Hotel Filters",
+            "Search Hotel",
+            "Search Place"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Locations",
+          "unseen_api": "Search Place",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {
+              "locale": "Choose consistent locale for location labels."
+            },
+            "unseen": {
+              "query": "Search text used to filter the source location directory."
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "places.*.name",
+              "unseen_field": "data.entityName",
+              "semantics": "Place name; filter city/airport/POI types explicitly."
+            },
+            {
+              "seen_field": "places.*.entityId",
+              "unseen_field": "data.entityId",
+              "semantics": "Skyscanner entity identifier; verify type and geography before reuse."
+            }
+          ],
+          "coverage_constraints": "Travel place discovery; source bulk directory must be locally filtered. Hotel availability and flight pricing are excluded. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Locations\",\"params\":{\"locale\":\"en-GB\"},\"tool_name\":\"Skyscanner API\"}",
+            "{\"api_name\":\"Search Place\",\"params\":{\"query\":\"Paris\"},\"tool_name\":\"Skyscanner_v2\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Locations\",\"params\":{\"locale\":\"en-GB\"},\"tool_name\":\"Skyscanner API\"}",
+              "response_sha256": "e13fea9c9dab35fc00b34849060cf180595ca5ecb3895d977d1462997fd2591b",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/29038_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "800911eb765a8d87a06a7ad20cdacfcadcbaf2002e4f457c26d7668a73941fed",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Search Place\",\"params\":{\"query\":\"Paris\"},\"tool_name\":\"Skyscanner_v2\"}",
+              "response_sha256": "fd0bfadd92794c3591986525757a6ba3c14b331214ea32adb4a87673b50c2f00",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/70956_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "970045822973c88d80c7772f5f7d26a4afd0042f1dddb75ecac31ab00d84f7e7",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": false,
+        "source_records_examined": {
+          "seen": 67,
+          "unseen": 27
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "Skyscanner API",
+          "unseen_tool": "Skyscanner_v2"
+        },
+        "outcome": "corrected_endpoint_mapping",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "World Scuba Diving Sites Api",
+      "unseen_tool": "OpenStreetMap Dive Sites",
+      "capability": "physical_dive_site_directory",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Replace commercial dive centres with physical OSM diving spots/wrecks. Restrict to tagged named point nodes, not shops/clubs/operators; way/relation centres require separate handling. Region coverage differs; coordinates are discovery evidence, not navigation or diving-safety guidance. Convert numeric strings to degrees without inventing missing coordinates.",
+      "limitations": [
+        "Only the listed endpoint capability is supported; equal answers, whole-provider interchangeability and executable adapters are not established.",
+        "Agent review, not independent human validation or the original paper pairing."
+      ],
+      "evidence": {
+        "World Scuba Diving Sites Api": {
+          "metadata_path": "data/tools/Travel/world_scuba_diving_sites_api.json",
+          "metadata_sha256": "e0bcef854388d99a86ed7039ed22dc961597843aa7a327832aeed5d7e32e9a23",
+          "available_apis": [
+            "Query Divesites by a country or a region.",
+            "Query divesites by gps boundaries (For use with maps)"
+          ],
+          "active": true
+        },
+        "OpenStreetMap Dive Sites": {
+          "metadata_path": "data/tools/Travel/openstreetmap_dive_sites.json",
+          "metadata_sha256": "1e3cbd1cd303d3925b7b37794bcb2c0de48b116fd3ed5d3e1e7391d3e3a5b991",
+          "available_apis": [
+            "Overpass Query"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Query divesites by gps boundaries (For use with maps)",
+          "unseen_api": "Overpass Query",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {},
+            "unseen": {
+              "data": "Resolve native data from the requested entity, period and scope; preserve its declared type."
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "data.name",
+              "unseen_field": "elements.tags.name",
+              "semantics": "Physical dive-site name."
+            },
+            {
+              "seen_field": "data.lat",
+              "unseen_field": "elements.lat",
+              "semantics": "Latitude in degrees for returned point nodes."
+            },
+            {
+              "seen_field": "data.lng",
+              "unseen_field": "elements.lon",
+              "semantics": "Longitude in degrees for returned point nodes."
+            }
+          ],
+          "coverage_constraints": "Replace commercial dive centres with physical OSM diving spots/wrecks. Restrict to tagged named point nodes, not shops/clubs/operators; way/relation centres require separate handling. Region coverage differs; coordinates are discovery evidence, not navigation or diving-safety guidance. Convert numeric strings to degrees without inventing missing coordinates.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Query divesites by gps boundaries (For use with maps)\",\"params\":{},\"tool_name\":\"World Scuba Diving Sites Api\"}",
+            "{\"api_name\":\"Overpass Query\",\"params\":{\"data\":\"[out:json][timeout:25];(nwr[\\\"scuba_diving:divespot\\\"=\\\"yes\\\"][\\\"name\\\"](35.7,14.1,36.1,14.7);nwr[\\\"sport\\\"=\\\"scuba_diving\\\"][\\\"historic\\\"=\\\"wreck\\\"][\\\"name\\\"](35.7,14.1,36.1,14.7););out center 15;\"},\"tool_name\":\"OpenStreetMap Dive Sites\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Query divesites by gps boundaries (For use with maps)\",\"params\":{},\"tool_name\":\"World Scuba Diving Sites Api\"}",
+              "response_sha256": "0ec26a818704efdd6c9476565b6f7d720eb4910fe937ef1c4b308e8616e59559",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/12116_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "45eed3e4325ea37137fddc5f9fd7585f59e0785b777ef51b7961a1b96fedfaa0",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Overpass Query\",\"params\":{\"data\":\"[out:json][timeout:25];(nwr[\\\"scuba_diving:divespot\\\"=\\\"yes\\\"][\\\"name\\\"](35.7,14.1,36.1,14.7);nwr[\\\"sport\\\"=\\\"scuba_diving\\\"][\\\"historic\\\"=\\\"wreck\\\"][\\\"name\\\"](35.7,14.1,36.1,14.7););out center 15;\"},\"tool_name\":\"OpenStreetMap Dive Sites\"}",
+              "response_sha256": "f0b475728aacfe3bd04615c7de65cfad5004aa11123cbac19bd0738db120b30c",
+              "source": {
+                "method": "GET",
+                "base_url": "https://overpass-api.de/api/interpreter",
+                "params": {
+                  "data": "[out:json][timeout:25];(nwr[\"scuba_diving:divespot\"=\"yes\"][\"name\"](35.7,14.1,36.1,14.7);nwr[\"sport\"=\"scuba_diving\"][\"historic\"=\"wreck\"][\"name\"](35.7,14.1,36.1,14.7););out center 15;"
+                },
+                "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%5B%22scuba_diving%3Adivespot%22%3D%22yes%22%5D%5B%22name%22%5D%2835.7%2C14.1%2C36.1%2C14.7%29%3Bnwr%5B%22sport%22%3D%22scuba_diving%22%5D%5B%22historic%22%3D%22wreck%22%5D%5B%22name%22%5D%2835.7%2C14.1%2C36.1%2C14.7%29%3B%29%3Bout+center+15%3B",
+                "status": 200,
+                "body_sha256": "e3681386f68f32a804c7118edb0de02f24164c35b35c35d445fead3a19d4f652",
+                "content_type": "application/json",
+                "retrieved_at": "2026-11-10T06:40:39.134030+00:00",
+                "validation": "live_public_http",
+                "native_invocation": {
+                  "tool_name": "OpenStreetMap Dive Sites",
+                  "api_name": "Overpass Query",
+                  "params": {
+                    "data": "[out:json][timeout:25];(nwr[\"scuba_diving:divespot\"=\"yes\"][\"name\"](35.7,14.1,36.1,14.7);nwr[\"sport\"=\"scuba_diving\"][\"historic\"=\"wreck\"][\"name\"](35.7,14.1,36.1,14.7););out center 15;"
+                  }
+                },
+                "manually_validated": false,
+                "documentation_url": "https://wiki.openstreetmap.org/wiki/Tag:sport%3Dscuba_diving"
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_status": "rejected",
+        "previous_approved": false,
+        "original_pair": {
+          "seen_tool": "World Scuba Diving Sites Api",
+          "unseen_tool": "World Dive Centres Api"
+        },
+        "original_capability": "diving destination and operator discovery",
+        "outcome": "replacement_or_narrowed_endpoint_contract",
+        "search_scope": [
+          "WorkflowGeneration recorded successful invocations",
+          "active exact replay snapshot",
+          "public API observations captured 2026-11-10"
+        ],
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "World Airports Directory",
+      "unseen_tool": "Airports Finder",
+      "capability": "airport lookup and metadata",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Source-backed endpoint mappings support the listed capability only: Retrieve airport information based on city or airport code",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "World Airports Directory": {
+          "metadata_path": "data/tools/Travel/world_airports_directory.json",
+          "metadata_sha256": "847f0561c6947da31a367d4dfd2dc4324b80317ae0d7fca0bd24e3c95f118a6b",
+          "available_apis": [
+            "ListAllAirports",
+            "SearchAirports"
+          ],
+          "active": true
+        },
+        "Airports Finder": {
+          "metadata_path": "data/tools/Travel/airports_finder.json",
+          "metadata_sha256": "5a8e5a7c27ccf505b278980fd0c285f218d4a42252a5baed506ab769920e2ec7",
+          "available_apis": [
+            "Get Airport Details By Code",
+            "Get Airports By City"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "SearchAirports",
+          "unseen_api": "Get Airports By City",
+          "argument_mapping": [
+            {
+              "seen_parameter": "matchingkeywordairportorcityorcode",
+              "unseen_parameter": "city",
+              "conversion": "direct match"
+            }
+          ],
+          "response_mapping": [
+            {
+              "seen_field": "results.AirportName",
+              "unseen_field": "name",
+              "semantics": "Airport name"
+            },
+            {
+              "seen_field": "results.lat",
+              "unseen_field": "lat",
+              "semantics": "Latitude"
+            },
+            {
+              "seen_field": "results.long",
+              "unseen_field": "lon",
+              "semantics": "Longitude"
+            },
+            {
+              "seen_field": "results.country",
+              "unseen_field": "country",
+              "semantics": "Country"
+            },
+            {
+              "seen_field": "results.AirportCode",
+              "unseen_field": "code",
+              "semantics": "IATA code"
+            }
+          ],
+          "coverage_constraints": "City names must match exactly. Match entity, location, period and units; resolve provider-local IDs independently. This is an endpoint capability contract, not an executable conversion or a claim of equal values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"SearchAirports\",\"params\":{\"limit\":1,\"matchingkeywordairportorcityorcode\":\"Tokyo\",\"page\":1,\"sortby\":\"AirportName:asc\"},\"tool_name\":\"World Airports Directory\"}",
+            "{\"api_name\":\"Get Airports By City\",\"params\":{\"city\":\"Dallas\"},\"tool_name\":\"Airports Finder\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"SearchAirports\",\"params\":{\"limit\":1,\"matchingkeywordairportorcityorcode\":\"Tokyo\",\"page\":1,\"sortby\":\"AirportName:asc\"},\"tool_name\":\"World Airports Directory\"}",
+              "response_sha256": "272476e7b581cb855a4eaa90da547d7833f63c703d37843dfdeea5782d0227de",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G2_answer/10087_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "87143a95c689b9d7b6438c8ca9f719193170bf9ee81935cec3ca6f69dbd66789",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Get Airports By City\",\"params\":{\"city\":\"Dallas\"},\"tool_name\":\"Airports Finder\"}",
+              "response_sha256": "2499adac9f7ca4a5a704e41c401b5af0e59493760a74c7ba035674824ed56166",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/20647_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "9a70afd9c3b8e4a2e0ea8381b2eaa03c348c09186d38213ea4f381f5c57fc30f",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false,
+          "input_bindings": {
+            "seen": {
+              "sortby": "Resolve native sortby for the requested entity/period; Valid format to sort is `field:order`\ne.g. `AirportName:asc`, `AirportName:desc`\nwhere `asc` for sorting in ascending order\n`desc` for sorting in descending order",
+              "page": "Resolve native page for the requested entity/period; This controls the pagination of results.\nDefault is `1`",
+              "limit": "Resolve native limit for the requested entity/period; This indicates how many results you would like to query in one time.\nDefault value is `10` if limit is not provided.\nMaximum limit is `20`"
+            },
+            "unseen": {}
+          }
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": true,
+        "source_records_examined": {
+          "seen": 64,
+          "unseen": 45
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "World Airports Directory",
+          "unseen_tool": "Airports Finder"
+        },
+        "outcome": "revalidated_existing_contract",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Cities Cost of Living",
+      "unseen_tool": "Nomad List Cities",
+      "capability": "European city discovery",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "European city discovery only; filter the global source directory to Europe. Cost-of-living and nomad ranking scores are outside this contract.",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "Cities Cost of Living": {
+          "metadata_path": "data/tools/Travel/cities_cost_of_living.json",
+          "metadata_sha256": "7bdfcaf77b46ae59d06738ee33357b5fc87b0d391bb99c1df7a683790248b90e",
+          "available_apis": [
+            "Get Cities List",
+            "Get Currencies List"
+          ],
+          "active": true
+        },
+        "Nomad List Cities": {
+          "metadata_path": "data/tools/Travel/nomad_list_cities.json",
+          "metadata_sha256": "0f5d96d6a5b5219bd5381d10fd7c4b39255aa5da660e0253cbb98e80bbdf453c",
+          "available_apis": [
+            "All citites",
+            "Asia",
+            "Europe",
+            "Latin America",
+            "Middle East",
+            "North America",
+            "Oceania"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Get Cities List",
+          "unseen_api": "Europe",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {},
+            "unseen": {}
+          },
+          "response_mapping": [
+            {
+              "seen_field": "cities.name",
+              "unseen_field": "name",
+              "semantics": "City name."
+            },
+            {
+              "seen_field": "cities.country",
+              "unseen_field": "country",
+              "semantics": "Country identifying the city."
+            }
+          ],
+          "coverage_constraints": "European city discovery only; filter the global source directory to Europe. Cost-of-living and nomad ranking scores are outside this contract. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Get Cities List\",\"params\":{},\"tool_name\":\"Cities Cost of Living\"}",
+            "{\"api_name\":\"Europe\",\"params\":{},\"tool_name\":\"Nomad List Cities\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Get Cities List\",\"params\":{},\"tool_name\":\"Cities Cost of Living\"}",
+              "response_sha256": "311daca2be0845490b2655faa320586a4215100400a289690b16f34a0518efd1",
+              "source": {
+                "source_path": "data/tool_response_cache/Travel/cities_cost_of_living_for_Travel/get_cities_list.json",
+                "sha256": "2b851e0d26efcca08c12543dd8551dfb05803b82857a474b8be736e7ffe96d4c",
+                "cache_key": "{}",
+                "validation": "unique_provider_cache_exact_arguments_and_recorded_prefix",
+                "prefix_characters": 1024,
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Europe\",\"params\":{},\"tool_name\":\"Nomad List Cities\"}",
+              "response_sha256": "c325859f96bfd865eb2078a3ca7befe644ae0896209867e75e4cb34d1fe0d87f",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/3469_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "b76436dd87da85aca35a646c6e0db418987a22d54d54c047dab9e39ba30a9940",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": false,
+        "source_records_examined": {
+          "seen": 56,
+          "unseen": 21
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "Cities Cost of Living",
+          "unseen_tool": "Nomad List Cities"
+        },
+        "outcome": "corrected_endpoint_mapping",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "BART",
+      "unseen_tool": "SEPTA",
+      "capability": "Transit station discovery",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Transit stop discovery within the respective BART/SEPTA networks. Apply equivalent area/stop filters; networks and local station IDs differ.",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "BART": {
+          "metadata_path": "data/tools/Travel/bart.json",
+          "metadata_sha256": "b7f4b003e7df535ed30ed42b6a232ed472907eec598b8966f703bda0a87e584b",
+          "available_apis": [
+            "Advisory information",
+            "Real-time information",
+            "Route information",
+            "Schedule information",
+            "Station information"
+          ],
+          "active": true
+        },
+        "SEPTA": {
+          "metadata_path": "data/tools/Travel/septa.json",
+          "metadata_sha256": "a93628422f37063352a21efc59a7c4c8e1179e074b3df1c218010209b295cfe1",
+          "available_apis": [
+            "Bus Detours",
+            "Bus/Trolley  Locations",
+            "Bus/Trolley Routes",
+            "Bus/Trolley Schedules",
+            "Get Alerts",
+            "Get Locations",
+            "Next to Arrive",
+            "Plain-text Bus Schedules",
+            "TrainView"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Station information",
+          "unseen_api": "Get Locations",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {
+              "cmd": "stns"
+            },
+            "unseen": {
+              "lat": "Latitude of the target regional station search.",
+              "lon": "Longitude of the target regional station search."
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "xml:root.stations.station.name",
+              "unseen_field": "location_name",
+              "semantics": "Transit station name."
+            },
+            {
+              "seen_field": "xml:root.stations.station.gtfs_latitude",
+              "unseen_field": "location_lat",
+              "semantics": "Station latitude."
+            },
+            {
+              "seen_field": "xml:root.stations.station.gtfs_longitude",
+              "unseen_field": "location_lon",
+              "semantics": "Station longitude."
+            }
+          ],
+          "coverage_constraints": "Transit stop discovery within the respective BART/SEPTA networks. Apply equivalent area/stop filters; networks and local station IDs differ. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Station information\",\"params\":{\"cmd\":\"stns\"},\"tool_name\":\"BART\"}",
+            "{\"api_name\":\"Get Locations\",\"params\":{\"lat\":39.9526,\"lon\":-75.1652,\"radius\":1,\"type\":\"bus_stops\"},\"tool_name\":\"SEPTA\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Station information\",\"params\":{\"cmd\":\"stns\"},\"tool_name\":\"BART\"}",
+              "response_sha256": "9875cf30f46ca00674aaf551449e4537a56daf1e6c8ced9f532f8cdb6e6d3e18",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/12123_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "9e0ca6e0c5586225be932d44b93791b21a58b285fd0cb9aa84e5213ae9125f50",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Get Locations\",\"params\":{\"lat\":39.9526,\"lon\":-75.1652,\"radius\":1,\"type\":\"bus_stops\"},\"tool_name\":\"SEPTA\"}",
+              "response_sha256": "77373ebd2abdead980dff8eb59fee4f21c8fc83bde2a1be33dee3e0b3428fd77",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/37237_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "5b94f0eeb450eef0f0e0919b286e7b87f4176a2461304d1a48ee89d8d9a87e33",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": false,
+        "source_records_examined": {
+          "seen": 72,
+          "unseen": 42
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "BART",
+          "unseen_tool": "SEPTA"
+        },
+        "outcome": "corrected_endpoint_mapping",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Open-Meteo Geocoding",
+      "unseen_tool": "Wikidata City Facts",
+      "capability": "city_population_facts",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Replace both ID-only city tools with actual city records. Evidence is London/Q84. Open-Meteo does not return population vintage; Wikidata has dated statements. Support separately attributed population lookup only; synchronized totals, city rankings and numeric equality are not approved. Select city entity and statement dates explicitly; Q84 paths are evidence-specific, not a universal entity ID.",
+      "limitations": [
+        "Only the listed endpoint capability is supported; equal answers, whole-provider interchangeability and executable adapters are not established.",
+        "Agent review, not independent human validation or the original paper pairing."
+      ],
+      "evidence": {
+        "Open-Meteo Geocoding": {
+          "metadata_path": "data/tools/Travel/open_meteo_geocoding.json",
+          "metadata_sha256": "4f832455daf9a7bf1a9f37cf343dc51efcb475c3868c36bf2547133d671783c6",
+          "available_apis": [
+            "Search"
+          ],
+          "active": true
+        },
+        "Wikidata City Facts": {
+          "metadata_path": "data/tools/Travel/wikidata_city_facts.json",
+          "metadata_sha256": "49ddb4f237856f258194f967e9aeb72a13bf9180d9b142782a685b791235f1f9",
+          "available_apis": [
+            "Entity Data"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Search",
+          "unseen_api": "Entity Data",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {
+              "name": "Resolve native name from the requested entity, period and scope; preserve its declared type.",
+              "count": "Resolve native count from the requested entity, period and scope; preserve its declared type.",
+              "language": "Resolve native language from the requested entity, period and scope; preserve its declared type.",
+              "format": "Resolve native format from the requested entity, period and scope; preserve its declared type.",
+              "countryCode": "Resolve native countryCode from the requested entity, period and scope; preserve its declared type."
+            },
+            "unseen": {
+              "entity_id": "Resolve native entity_id from the requested entity, period and scope; preserve its declared type."
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "results.name",
+              "unseen_field": "entities.Q84.labels.en.value",
+              "semantics": "City name, English label in this evidence."
+            },
+            {
+              "seen_field": "results.population",
+              "unseen_field": "entities.Q84.claims.P1082.mainsnak.datavalue.value.amount",
+              "semantics": "Reported population; preserve date, administrative boundary, statement rank and source."
+            }
+          ],
+          "coverage_constraints": "Replace both ID-only city tools with actual city records. Evidence is London/Q84. Open-Meteo does not return population vintage; Wikidata has dated statements. Support separately attributed population lookup only; synchronized totals, city rankings and numeric equality are not approved. Select city entity and statement dates explicitly; Q84 paths are evidence-specific, not a universal entity ID.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Search\",\"params\":{\"count\":1,\"countryCode\":\"GB\",\"format\":\"json\",\"language\":\"en\",\"name\":\"London\"},\"tool_name\":\"Open-Meteo Geocoding\"}",
+            "{\"api_name\":\"Entity Data\",\"params\":{\"entity_id\":\"Q84\"},\"tool_name\":\"Wikidata City Facts\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Search\",\"params\":{\"count\":1,\"countryCode\":\"GB\",\"format\":\"json\",\"language\":\"en\",\"name\":\"London\"},\"tool_name\":\"Open-Meteo Geocoding\"}",
+              "response_sha256": "0a09db2a5397adc29246d4830f95601d324b9e0a9ddb52a8881c40446c7189ef",
+              "source": {
+                "method": "GET",
+                "base_url": "https://geocoding-api.open-meteo.com/v1/search",
+                "params": {
+                  "name": "London",
+                  "count": 1,
+                  "language": "en",
+                  "format": "json",
+                  "countryCode": "GB"
+                },
+                "url": "https://geocoding-api.open-meteo.com/v1/search?name=London&count=1&language=en&format=json&countryCode=GB",
+                "status": 200,
+                "body_sha256": "c6634ae761f3d039c2421e846383d23131def3bcc8da9edbf744595258bbc3ae",
+                "content_type": "application/json; charset=utf-8",
+                "retrieved_at": "2026-11-10T06:39:52.010721+00:00",
+                "validation": "live_public_http",
+                "native_invocation": {
+                  "tool_name": "Open-Meteo Geocoding",
+                  "api_name": "Search",
+                  "params": {
+                    "name": "London",
+                    "count": 1,
+                    "language": "en",
+                    "format": "json",
+                    "countryCode": "GB"
+                  }
+                },
+                "manually_validated": false,
+                "documentation_url": "https://open-meteo.com/en/docs/geocoding-api"
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Entity Data\",\"params\":{\"entity_id\":\"Q84\"},\"tool_name\":\"Wikidata City Facts\"}",
+              "response_sha256": "ea2c887f494dd2aec25ae3d913fe85f9896b7569587a3f91b70275a3703c81e3",
+              "source": {
+                "method": "GET",
+                "base_url": "https://www.wikidata.org/wiki/Special:EntityData/Q84.json",
+                "params": {},
+                "url": "https://www.wikidata.org/wiki/Special:EntityData/Q84.json",
+                "status": 200,
+                "body_sha256": "96cb12a732222e2a39a66967426292c9ad03a50503af92e6116d6a654481dcce",
+                "content_type": "application/json; charset=UTF-8",
+                "retrieved_at": "2026-11-10T06:39:58.791996+00:00",
+                "validation": "live_public_http",
+                "native_invocation": {
+                  "tool_name": "Wikidata City Facts",
+                  "api_name": "Entity Data",
+                  "params": {
+                    "entity_id": "Q84"
+                  }
+                },
+                "manually_validated": false,
+                "documentation_url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+                "path_parameters": {
+                  "entity_id": "Q84"
+                },
+                "url_template": "https://www.wikidata.org/wiki/Special:EntityData/{entity_id}.json"
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_status": "insufficient_evidence",
+        "previous_approved": false,
+        "original_pair": {
+          "seen_tool": "Biggest Cities",
+          "unseen_tool": "BiggestCities"
+        },
+        "original_capability": "city population and largest city lookup",
+        "outcome": "replacement_or_narrowed_endpoint_contract",
+        "search_scope": [
+          "WorkflowGeneration recorded successful invocations",
+          "active exact replay snapshot",
+          "public API observations captured 2026-11-10"
+        ],
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Booking com",
+      "unseen_tool": "Hotels",
+      "capability": "hotel_location_discovery",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Replace failed Zumata with historical Hotels.com search evidence. Target suggestions must be filtered to HOTEL_GROUP and type HOTEL; city/district suggestions are not hotels. Scope is property location discovery only, with provider-native destination/query handling; no room availability, booking, price, rating or identical inventory is approved. Deprecated endpoint is replayable historical evidence, not confirmed live service.",
+      "limitations": [
+        "Only the listed endpoint capability is supported; equal answers, whole-provider interchangeability and executable adapters are not established.",
+        "Agent review, not independent human validation or the original paper pairing."
+      ],
+      "evidence": {
+        "Booking com": {
+          "metadata_path": "data/tools/Travel/booking_com.json",
+          "metadata_sha256": "dc728abfd12cb7e3a698c417284e2627e37b747978be32ba3528d0706f1e11ea",
+          "available_apis": [
+            "Hotels Search",
+            "List of Countries",
+            "List of Hotel chains",
+            "List of Hotel facility types",
+            "List of Hotel types",
+            "List of Room facility types",
+            "List of Room types",
+            "Meta Properties description"
+          ],
+          "active": true
+        },
+        "Hotels": {
+          "metadata_path": "data/tools/Travel/hotels.json",
+          "metadata_sha256": "31c0c219eb1f4f433f52cdae4c8fe18815e777ac1b37fd5ac05e62969440e8ff",
+          "available_apis": [
+            "locations/search (Deprecated)"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Hotels Search",
+          "unseen_api": "locations/search (Deprecated)",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {
+              "order_by": "Resolve native order_by from the requested entity, period and scope; preserve its declared type.",
+              "adults_number": "Resolve native adults_number from the requested entity, period and scope; preserve its declared type.",
+              "checkin_date": "Resolve native checkin_date from the requested entity, period and scope; preserve its declared type.",
+              "filter_by_currency": "Resolve native filter_by_currency from the requested entity, period and scope; preserve its declared type.",
+              "dest_id": "Resolve native dest_id from the requested entity, period and scope; preserve its declared type.",
+              "locale": "Resolve native locale from the requested entity, period and scope; preserve its declared type.",
+              "checkout_date": "Resolve native checkout_date from the requested entity, period and scope; preserve its declared type.",
+              "units": "Resolve native units from the requested entity, period and scope; preserve its declared type.",
+              "room_number": "Resolve native room_number from the requested entity, period and scope; preserve its declared type.",
+              "dest_type": "Resolve native dest_type from the requested entity, period and scope; preserve its declared type."
+            },
+            "unseen": {
+              "query": "Resolve native query from the requested entity, period and scope; preserve its declared type."
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "mapPageFields.propertyAnnotations.latitude",
+              "unseen_field": "suggestions.entities.latitude",
+              "semantics": "Latitude of hotel/property candidates."
+            },
+            {
+              "seen_field": "mapPageFields.propertyAnnotations.longitude",
+              "unseen_field": "suggestions.entities.longitude",
+              "semantics": "Longitude of hotel/property candidates."
+            }
+          ],
+          "coverage_constraints": "Replace failed Zumata with historical Hotels.com search evidence. Target suggestions must be filtered to HOTEL_GROUP and type HOTEL; city/district suggestions are not hotels. Scope is property location discovery only, with provider-native destination/query handling; no room availability, booking, price, rating or identical inventory is approved. Deprecated endpoint is replayable historical evidence, not confirmed live service.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Hotels Search\",\"params\":{\"adults_number\":1,\"checkin_date\":\"2023-10-01\",\"checkout_date\":\"2023-10-08\",\"dest_id\":20088325,\"dest_type\":\"landmark\",\"filter_by_currency\":\"USD\",\"locale\":\"en-us\",\"order_by\":\"popularity\",\"room_number\":1,\"units\":\"metric\"},\"tool_name\":\"Booking com\"}",
+            "{\"api_name\":\"locations/search (Deprecated)\",\"params\":{\"query\":\"relaxing\"},\"tool_name\":\"Hotels\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Hotels Search\",\"params\":{\"adults_number\":1,\"checkin_date\":\"2023-10-01\",\"checkout_date\":\"2023-10-08\",\"dest_id\":20088325,\"dest_type\":\"landmark\",\"filter_by_currency\":\"USD\",\"locale\":\"en-us\",\"order_by\":\"popularity\",\"room_number\":1,\"units\":\"metric\"},\"tool_name\":\"Booking com\"}",
+              "response_sha256": "3a9d95e576f0f61fd3020d29078466cb1f2aade2a3b899a72b5a58bca755ba26",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/3451_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "b140d15064466a8a159f556056543b088d7806fee5eed8f963584acce83e1e38",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"locations/search (Deprecated)\",\"params\":{\"query\":\"relaxing\"},\"tool_name\":\"Hotels\"}",
+              "response_sha256": "70c0e39738c0c558b0951289c9262b31433780d0e54dcc5afed1d8994cebec14",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G2_answer/40105_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "7bcfd38d52abe64fbd55fe484d6eee5957ba97ebc33f11135becb736e9dd6bec",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_status": "insufficient_evidence",
+        "previous_approved": false,
+        "original_pair": {
+          "seen_tool": "Booking com",
+          "unseen_tool": "Zumata"
+        },
+        "original_capability": "hotel search availability and booking information",
+        "outcome": "replacement_or_narrowed_endpoint_contract",
+        "search_scope": [
+          "WorkflowGeneration recorded successful invocations",
+          "active exact replay snapshot",
+          "public API observations captured 2026-11-10"
+        ],
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Airbnb_v2",
+      "unseen_tool": "Airbnb listings",
+      "capability": "short stay property information and availability",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Source-backed endpoint mappings support the listed capability only: Amenities retrieval",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "Airbnb_v2": {
+          "metadata_path": "data/tools/Travel/airbnb_v2.json",
+          "metadata_sha256": "880dc51eed3d433c4e42f64b0e74e88659e6bd4c3ccc176d578e62e3aa15903a",
+          "available_apis": [
+            "Get Amenities Filters",
+            "Get Currency",
+            "Get Host Language Filters",
+            "Get Property Type Filters",
+            "Get Top Tier Stays Filter",
+            "Get Type of Place Filters",
+            "Search Property By GEO Co-Ordinates (Deprecated)",
+            "Test API"
+          ],
+          "active": true
+        },
+        "Airbnb listings": {
+          "metadata_path": "data/tools/Travel/airbnb_listings.json",
+          "metadata_sha256": "bddc31e38b6a7c9752d6602ed1fd044e7fc2330eae692a53ea1fc6b93a65f1db",
+          "available_apis": [
+            "Amenities",
+            "Count listings by market",
+            "Listing Details",
+            "Listing status",
+            "Listings by lat lng"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Get Amenities Filters",
+          "unseen_api": "Amenities",
+          "argument_mapping": [],
+          "response_mapping": [
+            {
+              "seen_field": "data.title",
+              "unseen_field": "results.amenity",
+              "semantics": "Both provide names of amenities."
+            },
+            {
+              "seen_field": "data.id",
+              "unseen_field": "results.amenity_id",
+              "semantics": "Both provide identifiers for amenities."
+            }
+          ],
+          "coverage_constraints": "Different identifiers and response structures. Match entity, location, period and units; resolve provider-local IDs independently. This is an endpoint capability contract, not an executable conversion or a claim of equal values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Get Amenities Filters\",\"params\":{},\"tool_name\":\"Airbnb_v2\"}",
+            "{\"api_name\":\"Amenities\",\"params\":{\"offset\":0},\"tool_name\":\"Airbnb listings\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Get Amenities Filters\",\"params\":{},\"tool_name\":\"Airbnb_v2\"}",
+              "response_sha256": "6d0e39290bf68bb3499ed80c1fc8ca7f0529e5b4c2e8046e5ed6615a7ae8e35b",
+              "source": {
+                "source_path": "data/tool_response_cache/Travel/airbnb_v2_for_Travel/get_amenities_filters.json",
+                "sha256": "ae447e49486612d875713a820ca007a710dd12c6caabdefcd735cf9146f4d46d",
+                "cache_key": "{}",
+                "validation": "unique_provider_cache_exact_arguments_and_recorded_prefix",
+                "prefix_characters": 1024,
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Amenities\",\"params\":{\"offset\":0},\"tool_name\":\"Airbnb listings\"}",
+              "response_sha256": "1edced639ec8f9300a550f4650f2b4344d660e1e1f3597e22e9ca18e86700b81",
+              "source": {
+                "source_path": "data/tool_response_cache/Travel/airbnb_listings_for_Travel/amenities.json",
+                "sha256": "071578a20ff8a71455b23b482ad63fa80d105d6f43cacdc44d26590f221295bb",
+                "cache_key": "{'offset': 0}",
+                "validation": "unique_provider_cache_exact_arguments_and_recorded_prefix",
+                "prefix_characters": 1024,
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false,
+          "input_bindings": {
+            "seen": {},
+            "unseen": {
+              "offset": "Resolve native offset for the requested entity/period; index to start from"
+            }
+          }
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": true,
+        "source_records_examined": {
+          "seen": 53,
+          "unseen": 18
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "Airbnb_v2",
+          "unseen_tool": "Airbnb listings"
+        },
+        "outcome": "revalidated_existing_contract",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Priceline com Provider",
+      "unseen_tool": "Tripadvisor",
+      "capability": "Airport search",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Airport search only; extract and verify IATA identity from target labels before mapping source airport codes.",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "Priceline com Provider": {
+          "metadata_path": "data/tools/Travel/priceline_com_provider.json",
+          "metadata_sha256": "c29b81e901bd2b58967094fadf35fcf1a1a4cda3197d6a2ccae4d6a2f2f93409",
+          "available_apis": [
+            "Auto complete",
+            "Download airports",
+            "Download areas",
+            "Download chains",
+            "Download property types",
+            "Download states",
+            "Hotel reviews"
+          ],
+          "active": true
+        },
+        "Tripadvisor": {
+          "metadata_path": "data/tools/Travel/tripadvisor.json",
+          "metadata_sha256": "6b718af6ec5ad3cea76e17672d3e472f95afcb27513502cdf837952c351ba8aa",
+          "available_apis": [
+            "Get Cruises Details",
+            "Get Cruises Location",
+            "Get Currency",
+            "Search Airport",
+            "Search Cruises",
+            "Search Hotels"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Auto complete",
+          "unseen_api": "Search Airport",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {
+              "string": "Airport or city search text.",
+              "get_airports": "Literal true."
+            },
+            "unseen": {
+              "query": "Same airport/city search text."
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "getCarAutoComplete.results.airport_data.*.airport_name",
+              "unseen_field": "data.children.name",
+              "semantics": "Airport display label; target may include city, airport name and IATA code."
+            }
+          ],
+          "coverage_constraints": "Airport search only; extract and verify IATA identity from target labels before mapping source airport codes. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Auto complete\",\"params\":{\"get_airports\":false,\"get_airports_in_cities\":true,\"get_cities\":false,\"max_results\":5,\"string\":\"JFK\"},\"tool_name\":\"Priceline com Provider\"}",
+            "{\"api_name\":\"Search Airport\",\"params\":{\"query\":\"London\"},\"tool_name\":\"Tripadvisor\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Auto complete\",\"params\":{\"get_airports\":false,\"get_airports_in_cities\":true,\"get_cities\":false,\"max_results\":5,\"string\":\"JFK\"},\"tool_name\":\"Priceline com Provider\"}",
+              "response_sha256": "5523f9d09b007c5a3d047bd3bed7a3897f5f0041b86b8ec6dd7729470605f7f7",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/37207_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "1bf1dbb7133fab341ed1045e0e2ad7ab586f29d903a7e28356774385e1b79504",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Search Airport\",\"params\":{\"query\":\"London\"},\"tool_name\":\"Tripadvisor\"}",
+              "response_sha256": "4a12d56188a374636ed67c8fe6d34340d2629d9ec127b2ba56b701f441b135b8",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G2_answer/10709_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "976030df33d114374f204ebfccd0ffd282bb17954d8eff3be60267dc57cf4c55",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": false,
+        "source_records_examined": {
+          "seen": 41,
+          "unseen": 22
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "Priceline com Provider",
+          "unseen_tool": "Tripadvisor"
+        },
+        "outcome": "corrected_endpoint_mapping",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Flixbus",
+      "unseen_tool": "Flixbus_v2",
+      "capability": "intercity bus routes and trips",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Source-backed endpoint mappings support the listed capability only: city and station discovery",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "Flixbus": {
+          "metadata_path": "data/tools/Travel/flixbus.json",
+          "metadata_sha256": "b205cba17cdef6955e2f8d62aebf3fb480e8c73059acc826eca028901ef0f65e",
+          "available_apis": [
+            "cities",
+            "search-trips"
+          ],
+          "active": true
+        },
+        "Flixbus_v2": {
+          "metadata_path": "data/tools/Travel/flixbus_v2.json",
+          "metadata_sha256": "91f3f9d37d61a51a29aafcd5a14df3ec3249e396193e10d755441cf1e05045bc",
+          "available_apis": [
+            "Autocomplete",
+            "Get timetable"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "cities",
+          "unseen_api": "Autocomplete",
+          "argument_mapping": [],
+          "response_mapping": [
+            {
+              "seen_field": "name",
+              "unseen_field": "city.name",
+              "semantics": "City name"
+            }
+          ],
+          "coverage_constraints": "Flixbus provides a list of cities, while Flixbus_v2 provides an autocomplete feature for station names. Match entity, location, period and units; resolve provider-local IDs independently. This is an endpoint capability contract, not an executable conversion or a claim of equal values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"cities\",\"params\":{},\"tool_name\":\"Flixbus\"}",
+            "{\"api_name\":\"Autocomplete\",\"params\":{\"query\":\"Munich\"},\"tool_name\":\"Flixbus_v2\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"cities\",\"params\":{},\"tool_name\":\"Flixbus\"}",
+              "response_sha256": "1ad2853d8c4aecc38b0ed4e9c5187dab1b577820fedcc5f02a606d7b46cfd22b",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/20531_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "e4184760a8fad4f3ed89a45c60bb3d2ebfbbe42c884737bfb6db4ef04e364325",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Autocomplete\",\"params\":{\"query\":\"Munich\"},\"tool_name\":\"Flixbus_v2\"}",
+              "response_sha256": "90b4cbf1dde6218684041b8255a96a9655fd15a15e40077b8ad9a19c512b6198",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/29102_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "e08b828ebf360f556ddda0ca6db4a69c65933e3532bc40e080ee8f17bc111131",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false,
+          "input_bindings": {
+            "seen": {},
+            "unseen": {
+              "query": "Resolve native query for the requested entity/period; query string"
+            }
+          }
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": true,
+        "source_records_examined": {
+          "seen": 20,
+          "unseen": 12
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "Flixbus",
+          "unseen_tool": "Flixbus_v2"
+        },
+        "outcome": "revalidated_existing_contract",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Booking",
+      "unseen_tool": "Booking.com_v2",
+      "capability": "Hotel facilities",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Hotel facility descriptions only. Verify same hotel identity and locale; payment and closure attributes require separate handling.",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "Booking": {
+          "metadata_path": "data/tools/Travel/booking.json",
+          "metadata_sha256": "ba7811ce8745ea96b6f98dea9146f69f5f142a9919831c437f1261fba38e31b2",
+          "available_apis": [
+            "properties/get-description",
+            "properties/get-facilities",
+            "properties/get-featured-reviews",
+            "properties/get-policies",
+            "properties/list",
+            "properties/v2/get-rooms"
+          ],
+          "active": true
+        },
+        "Booking.com_v2": {
+          "metadata_path": "data/tools/Travel/booking_com_v2.json",
+          "metadata_sha256": "9962ec0da4fd0b26153bed31349e044a92fed8728791792571bd0b74ab0efcd8",
+          "available_apis": [
+            "currencies",
+            "stays/auto-complete",
+            "stays/properties/detail",
+            "stays/properties/detail/facilities",
+            "stays/properties/list"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "properties/get-facilities",
+          "unseen_api": "stays/properties/detail/facilities",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {
+              "hotel_ids": "Hotel ID resolved through source properties/list."
+            },
+            "unseen": {
+              "id_detail": "Independent target idDetail resolved through stays/properties/list."
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "facility_name",
+              "unseen_field": "data.facilities.instances.title",
+              "semantics": "Hotel facility name; normalize language and room-versus-property scope."
+            }
+          ],
+          "coverage_constraints": "Hotel facility descriptions only. Verify same hotel identity and locale; payment and closure attributes require separate handling. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"properties/get-facilities\",\"params\":{\"hotel_ids\":1528418},\"tool_name\":\"Booking\"}",
+            "{\"api_name\":\"stays/properties/detail/facilities\",\"params\":{\"id_detail\":\"cr/playa-grande-inn\"},\"tool_name\":\"Booking.com_v2\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"properties/get-facilities\",\"params\":{\"hotel_ids\":1528418},\"tool_name\":\"Booking\"}",
+              "response_sha256": "560ba9ad248c1bccd09e2240987cab2fa4c93ff4c446911dd393bc18f1ded45d",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/54145_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "1e8cf39bf501db1fad360b12891a31c8f9e93f577434332b90e5545631834b20",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"stays/properties/detail/facilities\",\"params\":{\"id_detail\":\"cr/playa-grande-inn\"},\"tool_name\":\"Booking.com_v2\"}",
+              "response_sha256": "d3d5a3b86a34d4151051313bf39aad43a5b900166c11c1f86cb67f7d60614b2e",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/12030_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "1475c121ceb31a277c35c3c5f13d5de3aa0341f06ebc8e92f32692757eb74104",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": false,
+        "source_records_examined": {
+          "seen": 15,
+          "unseen": 12
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "Booking",
+          "unseen_tool": "Booking.com_v2"
+        },
+        "outcome": "corrected_endpoint_mapping",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Deutsche Bahn",
+      "unseen_tool": "SBB Suisse railway",
+      "capability": "Railway station autocomplete",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Railway-location autocomplete only; geographic networks differ. Returned places may include broader POIs, so filter to transport stations.",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "Deutsche Bahn": {
+          "metadata_path": "data/tools/Travel/deutsche_bahn.json",
+          "metadata_sha256": "a9774b0db1a3fcaf2e3bf165844367c0d47b110528254e013cba4b6af2f7d8db",
+          "available_apis": [
+            "Autocomplete"
+          ],
+          "active": true
+        },
+        "SBB Suisse railway": {
+          "metadata_path": "data/tools/Travel/sbb_suisse_railway.json",
+          "metadata_sha256": "2e6eb6eec1e911255a1989b115aeca20997975b934b4023dba752b5db8494c36",
+          "available_apis": [
+            "Autocomplete"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Autocomplete",
+          "unseen_api": "Autocomplete",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {
+              "query": "Station or city text in the German-network coverage."
+            },
+            "unseen": {
+              "query": "Equivalent station/city search text in Swiss-network coverage."
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "name",
+              "unseen_field": "name",
+              "semantics": "Station/place label returned by text search."
+            },
+            {
+              "seen_field": "id",
+              "unseen_field": "id",
+              "semantics": "Provider-local location identifier; resolve separately and never copy between providers."
+            }
+          ],
+          "coverage_constraints": "Railway-location autocomplete only; geographic networks differ. Returned places may include broader POIs, so filter to transport stations. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Autocomplete\",\"params\":{\"query\":\"Hamburg\"},\"tool_name\":\"Deutsche Bahn\"}",
+            "{\"api_name\":\"Autocomplete\",\"params\":{\"query\":\"Geneva\"},\"tool_name\":\"SBB Suisse railway\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Autocomplete\",\"params\":{\"query\":\"Hamburg\"},\"tool_name\":\"Deutsche Bahn\"}",
+              "response_sha256": "5983f8cae36848ac74c42307fd0a01af7b20e7dd66e2c8bf65caadacaabca6e3",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G2_answer/40018_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "c98c0f19c140e27bb7890d9e7e382e8c0602320f1c0698e7343d3781f3136fc2",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Autocomplete\",\"params\":{\"query\":\"Geneva\"},\"tool_name\":\"SBB Suisse railway\"}",
+              "response_sha256": "ae7d8354814a792e229ff117e9e028f4ac1d26ed9c77008093e7c6211fad84e3",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/45688_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "e91f4ce5a51866940e8bfdf1abdb93b4bdfd3a6e407a61c81b284eaa82c4996c",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": false,
+        "source_records_examined": {
+          "seen": 14,
+          "unseen": 21
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "Deutsche Bahn",
+          "unseen_tool": "SBB Suisse railway"
+        },
+        "outcome": "corrected_endpoint_mapping",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "iata_airport_codes",
+      "unseen_tool": "Airports Info (α)",
+      "capability": "Airport code lookup",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "IATA airport identity lookup only; target coverage may be narrower than source list.",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "iata_airport_codes": {
+          "metadata_path": "data/tools/Travel/iata_airport_codes.json",
+          "metadata_sha256": "19b5f50bdaf716c560119f49a189db9e797e6ca329252fe58762c83ab74d5aab",
+          "available_apis": [
+            "Get All iata airport codes"
+          ],
+          "active": true
+        },
+        "Airports Info (α)": {
+          "metadata_path": "data/tools/Travel/airports_info.json",
+          "metadata_sha256": "9feb2d77162bb01ddcb03f62af971130aed50ac54c9807a56cd4f1cf80a83504",
+          "available_apis": [
+            "Airport Info"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Get All iata airport codes",
+          "unseen_api": "Airport Info",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {},
+            "unseen": {
+              "iata": "IATA code selected from source directory."
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "iata_code",
+              "unseen_field": "airport.IATA",
+              "semantics": "IATA airport code."
+            },
+            {
+              "seen_field": "airport_name",
+              "unseen_field": "airport.NAME",
+              "semantics": "Airport name."
+            }
+          ],
+          "coverage_constraints": "IATA airport identity lookup only; target coverage may be narrower than source list. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Get All iata airport codes\",\"params\":{},\"tool_name\":\"iata_airport_codes\"}",
+            "{\"api_name\":\"Airport Info\",\"params\":{\"iata\":\"LHR\"},\"tool_name\":\"Airports Info (α)\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Get All iata airport codes\",\"params\":{},\"tool_name\":\"iata_airport_codes\"}",
+              "response_sha256": "7e30d0cc13e73ed1ad39f88e3cfb7e04e61ba1df501001ad7fe258402a6e4f61",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/85684_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "3514854b66b610cf1689acad6fb583bca0f36f4109d3b2e6f34833b122910508",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Airport Info\",\"params\":{\"iata\":\"LHR\"},\"tool_name\":\"Airports Info (α)\"}",
+              "response_sha256": "59e5beecb5df584503a44e138d53cf1830263b9793e7ab31fdbfce3352045444",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/85692_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "d8f4261a945fb5de3da295e9cbd9a354a936b39d3486685ea3eed3d76cc408b1",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": false,
+        "source_records_examined": {
+          "seen": 8,
+          "unseen": 5
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "iata_airport_codes",
+          "unseen_tool": "Airports Info (α)"
+        },
+        "outcome": "corrected_endpoint_mapping",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Flight Fare Search",
+      "unseen_tool": "Flight Data_v2",
+      "capability": "Airport discovery",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Airport discovery only; locally filter target bulk list. Fares and live arrival/departure information are excluded.",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "Flight Fare Search": {
+          "metadata_path": "data/tools/Travel/flight_fare_search.json",
+          "metadata_sha256": "3ae49666d06cc17880de1dcaaecc1ef5b5b14ff4e93945fda6bcfd6901fa63b6",
+          "available_apis": [
+            "Airport Arrivals",
+            "Airport Departues",
+            "Airport Search"
+          ],
+          "active": true
+        },
+        "Flight Data_v2": {
+          "metadata_path": "data/tools/Travel/flight_data_v2.json",
+          "metadata_sha256": "d423b5d2e49b7c6681c1562ab919327179d91a90e4eeb42f1494c67bee8277b2",
+          "available_apis": [
+            "Airplane data in json format",
+            "Airport data in json format",
+            "Alliance data in json format",
+            "City data in json format",
+            "Data of countries in json format",
+            "Special offers"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Airport Search",
+          "unseen_api": "Airport data in json format",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {
+              "query": "Airport or city text used for lookup."
+            },
+            "unseen": {}
+          },
+          "response_mapping": [
+            {
+              "seen_field": "result.iata",
+              "unseen_field": "code",
+              "semantics": "IATA airport code; exclude city/rail codes using target iata_type."
+            },
+            {
+              "seen_field": "result.airportName",
+              "unseen_field": "name",
+              "semantics": "Airport name."
+            }
+          ],
+          "coverage_constraints": "Airport discovery only; locally filter target bulk list. Fares and live arrival/departure information are excluded. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Airport Search\",\"params\":{\"query\":\"LAX\"},\"tool_name\":\"Flight Fare Search\"}",
+            "{\"api_name\":\"Airport data in json format\",\"params\":{},\"tool_name\":\"Flight Data_v2\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Airport Search\",\"params\":{\"query\":\"LAX\"},\"tool_name\":\"Flight Fare Search\"}",
+              "response_sha256": "5b8491b2c87ebde42a296839a309e19d1a0edeebe8dd79304157808c6bbe325e",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/79559_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "92c2004cae6360c09cfa00a355070d6b937acf5413d1db5fe20cec515166338b",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Airport data in json format\",\"params\":{},\"tool_name\":\"Flight Data_v2\"}",
+              "response_sha256": "0e2f44b2dcc92f8c288ce46541923feb8e5061d726980a27ea10f5dd62b6872c",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/37307_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "3203edca897f6147440c5ff1c3dd3f2ee0b2f04ad10253458f0d9958c8d321e9",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": false,
+        "source_records_examined": {
+          "seen": 23,
+          "unseen": 16
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "Flight Fare Search",
+          "unseen_tool": "Flight Data_v2"
+        },
+        "outcome": "corrected_endpoint_mapping",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    }
+  ],
+  "functional_pair_review": "functional_pair_review.json",
+  "recorded_replay": {
+    "sha256": "902e6eebd50a30a0ee8313ce552ddf8f964a6b2b087fa63bbfae8387e830274a",
+    "splits": {
+      "opt": {
+        "records": 204,
+        "reference_calls": 472,
+        "missing_calls": 0,
+        "fully_covered_records": 204,
+        "incomplete_query_ids": []
+      },
+      "dev": {
+        "records": 83,
+        "reference_calls": 192,
+        "missing_calls": 0,
+        "fully_covered_records": 83,
+        "incomplete_query_ids": []
+      },
+      "test_seen_query": {
+        "records": 133,
+        "reference_calls": 317,
+        "missing_calls": 0,
+        "fully_covered_records": 133,
+        "incomplete_query_ids": []
+      },
+      "test_unseen_tool": {
+        "records": 133,
+        "reference_calls": 329,
+        "missing_calls": 0,
+        "fully_covered_records": 133,
+        "incomplete_query_ids": []
+      }
+    },
+    "all_reference_calls_present": true,
+    "scope": "Reference-call coverage only; generated workflows may invoke different arguments"
+  },
+  "pairing_protocol": "Independent provider holdout with a verified subset of endpoint-capability pairs; unpaired providers are explicitly retained to preserve query scale.",
+  "unpaired_seen_tools": [
+    "Biggest Cities",
+    "Great Circle Math Api"
+  ],
+  "unpaired_unseen_tools": [
+    "Gas Price",
+    "World Dive Centres Api"
+  ]
+}

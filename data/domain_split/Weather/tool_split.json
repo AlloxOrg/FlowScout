@@ -1,0 +1,1391 @@
+{
+  "domain": "Weather",
+  "seed": 20261110,
+  "method": "Reconstructed attributable successful records; disjoint provider holdout; conservative endpoint evidence review; deterministic quality replacements",
+  "test_seen_equals_unseen": true,
+  "seen_tools": [
+    "AI Weather by Meteosource",
+    "Air Quality",
+    "Air Quality by API-Ninjas",
+    "Cloud Cast",
+    "Indonesia Most Accurate Weather and Earthquake",
+    "RapidWeather",
+    "Sun Seeker API",
+    "Sunrise-Sunset.org",
+    "Weather by API-Ninjas",
+    "weather forecast 14 days"
+  ],
+  "unseen_tools": [
+    "Air Quality API",
+    "Easy Weather",
+    "Foreca Weather",
+    "Indonesia Latest Weather and Earthquake",
+    "Open-Meteo Air Quality",
+    "Sunrise Sunset Times",
+    "Weather API - By Any City",
+    "WeatherAPI.com",
+    "World Weather Online API"
+  ],
+  "train_tools": [
+    "AI Weather by Meteosource",
+    "Air Quality",
+    "Air Quality by API-Ninjas",
+    "Cloud Cast",
+    "Indonesia Most Accurate Weather and Earthquake",
+    "RapidWeather",
+    "Sun Seeker API",
+    "Sunrise-Sunset.org",
+    "Weather by API-Ninjas",
+    "weather forecast 14 days"
+  ],
+  "test_tools": [
+    "Air Quality API",
+    "Easy Weather",
+    "Foreca Weather",
+    "Indonesia Latest Weather and Earthquake",
+    "Open-Meteo Air Quality",
+    "Sunrise Sunset Times",
+    "Weather API - By Any City",
+    "WeatherAPI.com",
+    "World Weather Online API"
+  ],
+  "stats": {
+    "split_sizes": {
+      "opt": 83,
+      "dev": 33,
+      "test_seen_query": 50,
+      "test_unseen_tool": 50
+    },
+    "total_queries": 216,
+    "total_tools": 19,
+    "n_seen_tools": 10,
+    "n_unseen_tools": 9,
+    "seen_api": 37,
+    "unseen_api": 32,
+    "total_usable_api": 69
+  },
+  "historical_stats": {
+    "total_tools": 42,
+    "total_usable_api": 97,
+    "n_unseen_tools": 20,
+    "n_seen_tools": 22,
+    "seen_api": 48,
+    "unseen_api": 49,
+    "train_queries": 300,
+    "test_queries": 50,
+    "dropped_queries": 131,
+    "raw_g2_queries": 1288,
+    "usable_filtered_queries": 481,
+    "explicit_id_dropped": 0,
+    "id_filtered_queries": 481,
+    "seen_pool_size": 300,
+    "unseen_test_size": 50,
+    "seen_overflow_discarded": 134,
+    "split_sizes": {
+      "opt": 83,
+      "val": 33,
+      "test_seen_query": 50,
+      "test_unseen_tool": 50
+    }
+  },
+  "historical_seen_split_ratio": [
+    5,
+    2,
+    3
+  ],
+  "split_sizes": {
+    "opt": 83,
+    "dev": 33,
+    "test_seen_query": 50,
+    "test_unseen_tool": 50
+  },
+  "dataset_variant": "reconstructed_attributable_toolbench",
+  "original_paper_dataset": false,
+  "functional_pairs": [
+    {
+      "seen_tool": "Cloud Cast",
+      "unseen_tool": "WeatherAPI.com",
+      "capability": "current weather by location",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Source-backed endpoint mappings support the listed capability only: Get current weather information for a city",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "Cloud Cast": {
+          "metadata_path": "data/tools/Weather/cloud_cast.json",
+          "metadata_sha256": "36db9547e874d40baad4e66f4f96fa09e17a934b0f4af91b2f225119e70cf745",
+          "available_apis": [
+            "Get current weather",
+            "Get hourly forecast",
+            "Get humidty",
+            "Get the forecast",
+            "Get wind speed"
+          ],
+          "active": true
+        },
+        "WeatherAPI.com": {
+          "metadata_path": "data/tools/Weather/weatherapi_com.json",
+          "metadata_sha256": "b2559195a6297384008994d2ce6555b02cbbe83a7152734b29a830b07b1a1ade",
+          "available_apis": [
+            "Astronomy API",
+            "Forecast Weather API",
+            "Realtime Weather API",
+            "Search/Autocomplete API",
+            "Sports API"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Get current weather",
+          "unseen_api": "Realtime Weather API",
+          "argument_mapping": [
+            {
+              "seen_parameter": "city",
+              "unseen_parameter": "q",
+              "conversion": "Resolve the same entity/period independently in each provider namespace and preserve each native argument type; do not assume numeric IDs are portable."
+            }
+          ],
+          "response_mapping": [
+            {
+              "seen_field": "main.temp",
+              "unseen_field": "current.temp_c",
+              "semantics": "Celsius = Kelvin - 273.15."
+            },
+            {
+              "seen_field": "wind.speed",
+              "unseen_field": "current.wind_mph",
+              "semantics": "Metres per second = miles per hour * 0.44704."
+            },
+            {
+              "seen_field": "main.humidity",
+              "unseen_field": "current.humidity",
+              "semantics": "Relative humidity in percent."
+            }
+          ],
+          "coverage_constraints": "Different geographical coverage may apply. Match entity, location, period and units; resolve provider-local IDs independently. This is an endpoint capability contract, not an executable conversion or a claim of equal values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Get current weather\",\"params\":{\"city\":\"Paris\"},\"tool_name\":\"Cloud Cast\"}",
+            "{\"api_name\":\"Realtime Weather API\",\"params\":{\"q\":\"my backyard\"},\"tool_name\":\"WeatherAPI.com\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Get current weather\",\"params\":{\"city\":\"Paris\"},\"tool_name\":\"Cloud Cast\"}",
+              "response_sha256": "320dc2c5f9b3b493ab3241333c3d9075ef3ce333f6e33ffd90bed89541f170ed",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/30224_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "bf5995b8c601f34161a1fdad8c1fc64fc1006723432cdb432cb72146366276d9",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Realtime Weather API\",\"params\":{\"q\":\"my backyard\"},\"tool_name\":\"WeatherAPI.com\"}",
+              "response_sha256": "fe9eeebdf5aaf551d018fece177bf9cff446b57a14c16220c958a2c80de56f4a",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G2_answer/16066_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "f79d891f3ff4b7ea93fe09715466d8309dd99318e387a473b55e9e579c1338cd",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false,
+          "input_bindings": {
+            "seen": {},
+            "unseen": {}
+          }
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": true,
+        "source_records_examined": {
+          "seen": 54,
+          "unseen": 38
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "Cloud Cast",
+          "unseen_tool": "WeatherAPI.com"
+        },
+        "outcome": "revalidated_existing_contract",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "RapidWeather",
+      "unseen_tool": "Easy Weather",
+      "capability": "current weather by location",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Current location conditions only; align coordinates and observation timestamps, and select metric source units.",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "RapidWeather": {
+          "metadata_path": "data/tools/Weather/rapidweather.json",
+          "metadata_sha256": "8e4ff8b7da32d005f743877f4bc3ab4a41ae02ce7e6719d297e8032ff782d971",
+          "available_apis": [
+            "By ZIP code",
+            "By city ID",
+            "By city name",
+            "By geographic coordinates",
+            "Call 5 day / 3 hour forecast data - By city ID",
+            "Call 5 day / 3 hour forecast data - By geographic coordinates",
+            "Cities in circle",
+            "Coordinates by zip/post code",
+            "One Call API",
+            "Reverse geocoding"
+          ],
+          "active": true
+        },
+        "Easy Weather": {
+          "metadata_path": "data/tools/Weather/easy_weather.json",
+          "metadata_sha256": "bcba1610f763a3e6309beeedac8403311d9543eac6dbfa83aab6aaeb34b2ae10",
+          "available_apis": [
+            "Current conditions (basic)",
+            "Daily forecast (5 days)",
+            "Hourly forecast (48 hours)"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "One Call API",
+          "unseen_api": "Current conditions (basic)",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {
+              "lon": "Longitude in decimal degrees as a number.",
+              "lat": "Latitude in decimal degrees as a number.",
+              "units": "metric"
+            },
+            "unseen": {
+              "longitude": "Serialize the same decimal longitude without rounding.",
+              "latitude": "Serialize the same decimal latitude without rounding."
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "current.temp",
+              "unseen_field": "currentWeather.temperature",
+              "semantics": "Air temperature; use Celsius on both sides."
+            },
+            {
+              "seen_field": "current.humidity",
+              "unseen_field": "currentWeather.humidity",
+              "semantics": "Relative humidity: source percent = target fraction multiplied by 100."
+            }
+          ],
+          "coverage_constraints": "Current location conditions only; align coordinates and observation timestamps, and select metric source units. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"One Call API\",\"params\":{\"exclude\":\"alerts,minutely,daily\",\"lang\":\"en\",\"lat\":40.7128,\"lon\":-74.006,\"units\":\"metric\"},\"tool_name\":\"RapidWeather\"}",
+            "{\"api_name\":\"Current conditions (basic)\",\"params\":{\"latitude\":\"39.8283\",\"longitude\":\"-98.5795\"},\"tool_name\":\"Easy Weather\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"One Call API\",\"params\":{\"exclude\":\"alerts,minutely,daily\",\"lang\":\"en\",\"lat\":40.7128,\"lon\":-74.006,\"units\":\"metric\"},\"tool_name\":\"RapidWeather\"}",
+              "response_sha256": "91564c452cbb4b6f30f23fe39433ea64972d976cd5242f653447c671794423d3",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/38370_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "8b42fc51ae94efe8e7de71661c4ca925199956911ef01962a59655f9473a0e79",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Current conditions (basic)\",\"params\":{\"latitude\":\"39.8283\",\"longitude\":\"-98.5795\"},\"tool_name\":\"Easy Weather\"}",
+              "response_sha256": "9b0bd6a2c3bcaeed65158b30d8af3b1d379a3b776abbcbbdd714287c90b7ebee",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G2_answer/15935_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "a5a673291d06b35405c3d7e9eb23c59dd125dcb9b4b891726c2581467cdef1a2",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": false,
+        "source_records_examined": {
+          "seen": 32,
+          "unseen": 47
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "RapidWeather",
+          "unseen_tool": "Easy Weather"
+        },
+        "outcome": "corrected_endpoint_mapping",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "weather forecast 14 days",
+      "unseen_tool": "Foreca Weather",
+      "capability": "location weather forecasts",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Source-backed endpoint mappings support the listed capability only: Weather Forecasting",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "weather forecast 14 days": {
+          "metadata_path": "data/tools/Weather/weather_forecast_14_days.json",
+          "metadata_sha256": "d87c8e161a15555178faad2f401b0783f06c66013ad83795de599712292dce11",
+          "available_apis": [
+            "Get forecastdata by lat/lon",
+            "List of all Countries",
+            "List of cities in one Country",
+            "Search location by Name or zip code"
+          ],
+          "active": true
+        },
+        "Foreca Weather": {
+          "metadata_path": "data/tools/Weather/foreca_weather.json",
+          "metadata_sha256": "8b06426bbac7dc19a355776f7094c2c7462e00ebb13a3c17ca99633ff51037da",
+          "available_apis": [
+            "Current",
+            "Daily",
+            "Hourly",
+            "Latest observations",
+            "Location info",
+            "Location search",
+            "Nowcast",
+            "Three-hourly"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Get forecastdata by lat/lon",
+          "unseen_api": "Three-hourly",
+          "argument_mapping": [
+            {
+              "seen_parameter": "lat",
+              "unseen_parameter": "location",
+              "conversion": "location is derived from lat/lon"
+            },
+            {
+              "seen_parameter": "lon",
+              "unseen_parameter": "location",
+              "conversion": "location is derived from lat/lon"
+            }
+          ],
+          "response_mapping": [
+            {
+              "seen_field": "6_hourly_forecast",
+              "unseen_field": "forecast",
+              "semantics": "Both provide forecast data over time"
+            }
+          ],
+          "coverage_constraints": "Different formats and time intervals Match entity, location, period and units; resolve provider-local IDs independently. This is an endpoint capability contract, not an executable conversion or a claim of equal values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Get forecastdata by lat/lon\",\"params\":{\"lang\":\"en\",\"lat\":34.0522,\"lon\":-118.2437},\"tool_name\":\"weather forecast 14 days\"}",
+            "{\"api_name\":\"Three-hourly\",\"params\":{\"history\":true,\"location\":\"102643743\"},\"tool_name\":\"Foreca Weather\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Get forecastdata by lat/lon\",\"params\":{\"lang\":\"en\",\"lat\":34.0522,\"lon\":-118.2437},\"tool_name\":\"weather forecast 14 days\"}",
+              "response_sha256": "0dee9ae7c151827f59f9467e99531a83b47f8424d7e4b3bdf7e7768944199175",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/72229_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "a3e908a60a16f12f06ebe8604c844b1207cb475d2688e841e3d0aebd6148f29d",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Three-hourly\",\"params\":{\"history\":true,\"location\":\"102643743\"},\"tool_name\":\"Foreca Weather\"}",
+              "response_sha256": "6a7cf8c2e5f25bba9ba6598c63d862a212fd2c5f69ac352b34e88950a4857591",
+              "source": {
+                "source_path": "data/tool_response_cache/Weather/foreca_weather_for_Weather/three_hourly.json",
+                "sha256": "992f3dff187df7ca2337906ba0c4705be93a411830f5776ea35dee7189d42f93",
+                "cache_key": "{'location': '102643743', 'history': True}",
+                "validation": "unique_provider_cache_exact_arguments_and_recorded_prefix",
+                "prefix_characters": 1024,
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false,
+          "input_bindings": {
+            "seen": {},
+            "unseen": {}
+          }
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": true,
+        "source_records_examined": {
+          "seen": 42,
+          "unseen": 25
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "weather forecast 14 days",
+          "unseen_tool": "Foreca Weather"
+        },
+        "outcome": "revalidated_existing_contract",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "AI Weather by Meteosource",
+      "unseen_tool": "World Weather Online API",
+      "capability": "Weather-location discovery",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Place search for weather lookup only; current weather endpoints with missing location arguments are outside the contract.",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "AI Weather by Meteosource": {
+          "metadata_path": "data/tools/Weather/ai_weather_by_meteosource.json",
+          "metadata_sha256": "00450a36a8d195709c9c1007c21a18c9d072e6b028d6f07124ba98c08484518e",
+          "available_apis": [
+            "alerts",
+            "current",
+            "daily",
+            "find_places",
+            "historical_weather",
+            "hourly",
+            "minutely",
+            "nearest_place",
+            "weather_statistics"
+          ],
+          "active": true
+        },
+        "World Weather Online API": {
+          "metadata_path": "data/tools/Weather/world_weather_online_api.json",
+          "metadata_sha256": "5ea83ff5b879da04e1d0259b9716d66718dc156a46fdf381971e4f748515c0d3",
+          "available_apis": [
+            "Astronomy API",
+            "Local Weather API",
+            "Marine Weather API",
+            "Search API",
+            "Ski Weather API"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "find_places",
+          "unseen_api": "Search API",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {
+              "text": "Place name search text."
+            },
+            "unseen": {
+              "q": "Same search text.",
+              "format": "json"
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "name",
+              "unseen_field": "search_api.result.areaName.value",
+              "semantics": "Place name."
+            },
+            {
+              "seen_field": "country",
+              "unseen_field": "search_api.result.country.value",
+              "semantics": "Country identifying the place."
+            }
+          ],
+          "coverage_constraints": "Place search for weather lookup only; current weather endpoints with missing location arguments are outside the contract. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"find_places\",\"params\":{\"text\":\"Grand Canyon\"},\"tool_name\":\"AI Weather by Meteosource\"}",
+            "{\"api_name\":\"Search API\",\"params\":{\"format\":\"json\",\"q\":\"Tokyo\"},\"tool_name\":\"World Weather Online API\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"find_places\",\"params\":{\"text\":\"Grand Canyon\"},\"tool_name\":\"AI Weather by Meteosource\"}",
+              "response_sha256": "3f421cc62d0e028d64c2e29a8ca39c9b381b790330f32297a017c868af0569b2",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/38417_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "b7d2f74059690a0f6dd317bb6567099d5df3d97738fda63337cf1c4a7b746552",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Search API\",\"params\":{\"format\":\"json\",\"q\":\"Tokyo\"},\"tool_name\":\"World Weather Online API\"}",
+              "response_sha256": "6b7515019079701e89b06bb7ab3a3e402a66c481ee8032bd39f02f6f98a08330",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/80753_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "3b555e4a66da2fdf957c130b5e8d14d67719925b91f9abd770a5c2ad7aeb5f78",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": false,
+        "source_records_examined": {
+          "seen": 31,
+          "unseen": 33
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "AI Weather by Meteosource",
+          "unseen_tool": "World Weather Online API"
+        },
+        "outcome": "corrected_endpoint_mapping",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Air Quality",
+      "unseen_tool": "Air Quality API",
+      "capability": "air pollution measurements",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Source-backed endpoint mappings support the listed capability only: Air Quality Forecasting",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "Air Quality": {
+          "metadata_path": "data/tools/Weather/air_quality.json",
+          "metadata_sha256": "f04922078d5121a5c461417ba0d90f06292a649787ae30c625200df562230c5e",
+          "available_apis": [
+            "Air Quality Forecast",
+            "Air Quality History",
+            "Current Air Quality"
+          ],
+          "active": true
+        },
+        "Air Quality API": {
+          "metadata_path": "data/tools/Weather/air_quality_api.json",
+          "metadata_sha256": "127811d9054f58afcd5468b6e4f0d4073a19f8b83879a3278721503fa788181d",
+          "available_apis": [
+            "Air Quality Forecasts",
+            "Air Quality Measurements",
+            "Current Air Quality"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Current Air Quality",
+          "unseen_api": "Current Air Quality",
+          "argument_mapping": [
+            {
+              "seen_parameter": "lat",
+              "unseen_parameter": "lat",
+              "conversion": "Resolve the same entity/period independently in each provider namespace and preserve each native argument type; do not assume numeric IDs are portable."
+            },
+            {
+              "seen_parameter": "lon",
+              "unseen_parameter": "lon",
+              "conversion": "Resolve the same entity/period independently in each provider namespace and preserve each native argument type; do not assume numeric IDs are portable."
+            }
+          ],
+          "response_mapping": [
+            {
+              "seen_field": "data",
+              "unseen_field": "current",
+              "semantics": "Both provide current air quality data including AQI."
+            }
+          ],
+          "coverage_constraints": "The seen API is global, while the unseen API is city-specific. Match entity, location, period and units; resolve provider-local IDs independently. This is an endpoint capability contract, not an executable conversion or a claim of equal values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Current Air Quality\",\"params\":{\"lat\":\"40.7128\",\"lon\":\"74.0060\"},\"tool_name\":\"Air Quality\"}",
+            "{\"api_name\":\"Current Air Quality\",\"params\":{\"city\":\"Amsterdam\",\"country\":\"Netherlands\"},\"tool_name\":\"Air Quality API\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Current Air Quality\",\"params\":{\"lat\":\"40.7128\",\"lon\":\"74.0060\"},\"tool_name\":\"Air Quality\"}",
+              "response_sha256": "90fcbd799a267ce65ba30f437f2bdda8dba235c910f484ddee35be811d219a92",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/63517_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "48c72cf77c9158fea7e1c7f2279f55231c67a056d2a856404f114fd8daee9730",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Current Air Quality\",\"params\":{\"city\":\"Amsterdam\",\"country\":\"Netherlands\"},\"tool_name\":\"Air Quality API\"}",
+              "response_sha256": "09a08aaf68169e29b17f2df59adfc568a32df7aa5f2f7176b855a620535d9626",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/21736_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "5065a4a611d78ac1ef39789915817b02fd6d8b76d38a970c011a3f0487171300",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false,
+          "input_bindings": {
+            "seen": {},
+            "unseen": {
+              "country": "Resolve native country for the requested entity/period; ",
+              "city": "Resolve native city for the requested entity/period; "
+            }
+          }
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": true,
+        "source_records_examined": {
+          "seen": 39,
+          "unseen": 34
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "Air Quality",
+          "unseen_tool": "Air Quality API"
+        },
+        "outcome": "revalidated_existing_contract",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Indonesia Most Accurate Weather and Earthquake",
+      "unseen_tool": "Indonesia Latest Weather and Earthquake",
+      "capability": "Latest Indonesian earthquake event",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Latest BMKG earthquake event lookup. Historical snapshots may describe different events; match timestamp and coordinates before comparing values.",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "Indonesia Most Accurate Weather and Earthquake": {
+          "metadata_path": "data/tools/Weather/indonesia_most_accurate_weather_and_earthquake.json",
+          "metadata_sha256": "dbeff9ce7f78225848133a2d814eba84d448cd02fb1f0fc90f6b27e665dd5fa6",
+          "available_apis": [
+            "Latest earth quake happened on Indonesia BMKG",
+            "Weather forecast for Indonesian cities BMKG"
+          ],
+          "active": true
+        },
+        "Indonesia Latest Weather and Earthquake": {
+          "metadata_path": "data/tools/Weather/indonesia_latest_weather_and_earthquake.json",
+          "metadata_sha256": "f8894e3c444b055964215db88ecaee26ef3f838b70359213f6713cef0009901c",
+          "available_apis": [
+            "Latest Earthquake",
+            "Latest Top 15 Earthquake",
+            "Latest Top 15 Earthquake (felt by local)",
+            "Top Cities Weather in Indonesia",
+            "Weather Cities in Indonesia filtered by Province (Code)"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Latest earth quake happened on Indonesia BMKG",
+          "unseen_api": "Latest Earthquake",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {},
+            "unseen": {}
+          },
+          "response_mapping": [
+            {
+              "seen_field": "data.datetime",
+              "unseen_field": "DateTime",
+              "semantics": "Earthquake origin timestamp in ISO format."
+            },
+            {
+              "seen_field": "data.coordinates",
+              "unseen_field": "Coordinates",
+              "semantics": "Latitude and longitude, ordered as provided."
+            },
+            {
+              "seen_field": "data.magnitude",
+              "unseen_field": "Magnitude",
+              "semantics": "Reported earthquake magnitude."
+            },
+            {
+              "seen_field": "data.kedalaman",
+              "unseen_field": "Kedalaman",
+              "semantics": "Depth with km unit."
+            }
+          ],
+          "coverage_constraints": "Latest BMKG earthquake event lookup. Historical snapshots may describe different events; match timestamp and coordinates before comparing values. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Latest earth quake happened on Indonesia BMKG\",\"params\":{},\"tool_name\":\"Indonesia Most Accurate Weather and Earthquake\"}",
+            "{\"api_name\":\"Latest Earthquake\",\"params\":{},\"tool_name\":\"Indonesia Latest Weather and Earthquake\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Latest earth quake happened on Indonesia BMKG\",\"params\":{},\"tool_name\":\"Indonesia Most Accurate Weather and Earthquake\"}",
+              "response_sha256": "07303d1aaf3ed42bf8c19329cf2a6998fb6356e282d84788b233c88dee24ab16",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/13242_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "b489f569dbb7344b493ff8e47fe6e185ae2a54e05cef56517cce3594d991e4c1",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Latest Earthquake\",\"params\":{},\"tool_name\":\"Indonesia Latest Weather and Earthquake\"}",
+              "response_sha256": "9fe9bcdfb0d28204fbf91cf196f699a11dd3357d5c8e38a7436a01cb0922f06f",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/21762_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "f144994aa1ef00184d66aebaf63f9b477c45b7141b0a1573ae0172cc2bd21088",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": false,
+        "source_records_examined": {
+          "seen": 59,
+          "unseen": 33
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "Indonesia Most Accurate Weather and Earthquake",
+          "unseen_tool": "Indonesia Latest Weather and Earthquake"
+        },
+        "outcome": "corrected_endpoint_mapping",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Sunrise-Sunset.org",
+      "unseen_tool": "Sunrise Sunset Times",
+      "capability": "sunrise_sunset_event_times",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Replace solar-angle endpoint with sunrise/sunset events. Align coordinates, local date and timezone; use the provider solar-event definition and allow documented refraction/precision differences. No azimuth/elevation equivalence is claimed. Evidence includes the same New York coordinates and 2021-12-25 date; compare offsets and minute-level rounding, not raw strings.",
+      "limitations": [
+        "Only the listed endpoint capability is supported; equal answers, whole-provider interchangeability and executable adapters are not established.",
+        "Agent review, not independent human validation or the original paper pairing."
+      ],
+      "evidence": {
+        "Sunrise-Sunset.org": {
+          "metadata_path": "data/tools/Weather/sunrise_sunset_org.json",
+          "metadata_sha256": "e1e7e0385745e5b329042098bb8db49e8599143f63d2788205b56f33353a661c",
+          "available_apis": [
+            "Sun Events"
+          ],
+          "active": true
+        },
+        "Sunrise Sunset Times": {
+          "metadata_path": "data/tools/Weather/sunrise_sunset_times.json",
+          "metadata_sha256": "efd7683c4c7a293c79cbad909125ab009384b672b2147f54d894c946cd1ea3ee",
+          "available_apis": [
+            "Get Sunrise and Sunset Times"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "Sun Events",
+          "unseen_api": "Get Sunrise and Sunset Times",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {
+              "lat": "Resolve native lat from the requested entity, period and scope; preserve its declared type.",
+              "lng": "Resolve native lng from the requested entity, period and scope; preserve its declared type.",
+              "date": "Resolve native date from the requested entity, period and scope; preserve its declared type.",
+              "tz": "Resolve native tz from the requested entity, period and scope; preserve its declared type."
+            },
+            "unseen": {
+              "latitude": "Resolve native latitude from the requested entity, period and scope; preserve its declared type.",
+              "date": "Resolve native date from the requested entity, period and scope; preserve its declared type.",
+              "longitude": "Resolve native longitude from the requested entity, period and scope; preserve its declared type."
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "sunrise",
+              "unseen_field": "sunrise",
+              "semantics": "Sunrise timestamp; parse timezone offset and optional bracketed IANA zone."
+            },
+            {
+              "seen_field": "sunset",
+              "unseen_field": "sunset",
+              "semantics": "Sunset timestamp; preserve native date/timezone."
+            }
+          ],
+          "coverage_constraints": "Replace solar-angle endpoint with sunrise/sunset events. Align coordinates, local date and timezone; use the provider solar-event definition and allow documented refraction/precision differences. No azimuth/elevation equivalence is claimed. Evidence includes the same New York coordinates and 2021-12-25 date; compare offsets and minute-level rounding, not raw strings.",
+          "evidence_invocations": [
+            "{\"api_name\":\"Sun Events\",\"params\":{\"date\":\"2021-12-25\",\"lat\":40.7128,\"lng\":-74.006,\"tz\":\"America/New_York\"},\"tool_name\":\"Sunrise-Sunset.org\"}",
+            "{\"api_name\":\"Get Sunrise and Sunset Times\",\"params\":{\"date\":\"2021-12-25\",\"latitude\":40.7128,\"longitude\":-74.006},\"tool_name\":\"Sunrise Sunset Times\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"Sun Events\",\"params\":{\"date\":\"2021-12-25\",\"lat\":40.7128,\"lng\":-74.006,\"tz\":\"America/New_York\"},\"tool_name\":\"Sunrise-Sunset.org\"}",
+              "response_sha256": "a7610a6b7ba871a566bba2a086fa1bd43117f7b139a629a6356bd50b9335f9a7",
+              "source": {
+                "method": "GET",
+                "base_url": "https://api.sunrise-sunset.org/v2",
+                "params": {
+                  "lat": 40.7128,
+                  "lng": -74.006,
+                  "date": "2021-12-25",
+                  "tz": "America/New_York"
+                },
+                "url": "https://api.sunrise-sunset.org/v2?lat=40.7128&lng=-74.006&date=2021-12-25&tz=America%2FNew_York",
+                "status": 200,
+                "body_sha256": "b3532c89f62a198be007218d5a6a201df9d309ca83f396dd208371fe9a12b936",
+                "content_type": "application/json",
+                "retrieved_at": "2026-11-10T06:49:12.888193+00:00",
+                "validation": "live_public_http",
+                "native_invocation": {
+                  "tool_name": "Sunrise-Sunset.org",
+                  "api_name": "Sun Events",
+                  "params": {
+                    "lat": 40.7128,
+                    "lng": -74.006,
+                    "date": "2021-12-25",
+                    "tz": "America/New_York"
+                  }
+                },
+                "manually_validated": false,
+                "documentation_url": "https://sunrise-sunset.org/api"
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Get Sunrise and Sunset Times\",\"params\":{\"date\":\"2021-12-25\",\"latitude\":40.7128,\"longitude\":-74.006},\"tool_name\":\"Sunrise Sunset Times\"}",
+              "response_sha256": "ce43f7b451a547069aa9fe1e62743c855ce1db15a01ca6b5e49d679adf2fa0f3",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/86839_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "62188db9a10669e9cef02a1deec948231b876212f17f3c8277c0b29c3386102c",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_status": "rejected",
+        "previous_approved": false,
+        "original_pair": {
+          "seen_tool": "Sun Seeker API",
+          "unseen_tool": "Sunrise Sunset Times"
+        },
+        "original_capability": "sunrise and sunset times",
+        "outcome": "replacement_or_narrowed_endpoint_contract",
+        "search_scope": [
+          "WorkflowGeneration recorded successful invocations",
+          "active exact replay snapshot",
+          "public API observations captured 2026-11-10"
+        ],
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Weather by API-Ninjas",
+      "unseen_tool": "Weather API - By Any City",
+      "capability": "Current weather at the recorded default location",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Current conditions for Seattle, fixed by the seen native implementation default. General location transfer is not claimed for its empty active schema.",
+      "limitations": [
+        "Approval covers only the listed endpoint capability, not every provider endpoint or equal historical answers.",
+        "This is an agent-reviewed descriptive contract, not an executable adapter or human-validated original paper pairing."
+      ],
+      "evidence": {
+        "Weather by API-Ninjas": {
+          "metadata_path": "data/tools/Weather/weather_by_api_ninjas.json",
+          "metadata_sha256": "c861f0624f1bc9308a0de350bffffe2d35a30c081dbc67b7fcfb02239a9cb6c1",
+          "available_apis": [
+            "/v1/weather"
+          ],
+          "active": true
+        },
+        "Weather API - By Any City": {
+          "metadata_path": "data/tools/Weather/weather_api_by_any_city.json",
+          "metadata_sha256": "30dc092acffe06e429e4ba614d3369410ab34d58c5ad4e0ab4144faee85c09aa",
+          "available_apis": [
+            "Get Weather Updates"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "/v1/weather",
+          "unseen_api": "Get Weather Updates",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {},
+            "unseen": {
+              "city": "Seattle, the source function default for the observed no-argument call."
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "temp",
+              "unseen_field": "current.temp_c",
+              "semantics": "Current Celsius air temperature."
+            },
+            {
+              "seen_field": "humidity",
+              "unseen_field": "current.humidity",
+              "semantics": "Relative humidity in percent."
+            }
+          ],
+          "coverage_constraints": "Current conditions for Seattle, fixed by the seen native implementation default. General location transfer is not claimed for its empty active schema. Native arguments and provider IDs are preserved. Match entity, measurement definition, units and observation time before comparing values.",
+          "evidence_invocations": [
+            "{\"api_name\":\"/v1/weather\",\"params\":{},\"tool_name\":\"Weather by API-Ninjas\"}",
+            "{\"api_name\":\"Get Weather Updates\",\"params\":{\"city\":\"Tokyo\"},\"tool_name\":\"Weather API - By Any City\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"/v1/weather\",\"params\":{},\"tool_name\":\"Weather by API-Ninjas\"}",
+              "response_sha256": "1d4983bcc12b98eaaf474d64ead2110f974e5a5da0372acf1dd488d3c79d3eb0",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/86864_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "da63f6c54fa6c56357382d4ce689dacaf46a9d0842109c81232070fa778e3022",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Get Weather Updates\",\"params\":{\"city\":\"Tokyo\"},\"tool_name\":\"Weather API - By Any City\"}",
+              "response_sha256": "d372b0c86ea85de65ad047e2e89e7a9ebaa98f89cd56e247506c71a6d674adac",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/86848_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "1a1efd3216086b46991dcba68569208079355fabb5c6cf730aa2a8741eb42780",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            }
+          ],
+          "executable_adapter": false,
+          "native_default_evidence": [
+            {
+              "path": "data/tools/Weather/weather_by_api_ninjas/api.py",
+              "sha256": "a5f0b3cf858a5192b0f21902ebe97b7bfbf1ba0cee88657f5f5e840b9e5d6726",
+              "function": "v1_weather",
+              "defaults": {
+                "city": "Seattle"
+              }
+            }
+          ]
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_approved": false,
+        "source_records_examined": {
+          "seen": 16,
+          "unseen": 9
+        },
+        "search_scope": [
+          "active reference traces and exact replay snapshot",
+          "attributable local cache and native tool definitions",
+          "WorkflowGeneration successful domain-reference pool"
+        ],
+        "original_pair": {
+          "seen_tool": "Weather by API-Ninjas",
+          "unseen_tool": "Weather API - By Any City"
+        },
+        "outcome": "corrected_endpoint_mapping",
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    },
+    {
+      "seen_tool": "Air Quality by API-Ninjas",
+      "unseen_tool": "Open-Meteo Air Quality",
+      "capability": "particulate_concentration_lookup",
+      "approved": true,
+      "reviewer": "Codex",
+      "review_type": "agent_endpoint_evidence_review",
+      "manually_validated": false,
+      "original_paper_pair": false,
+      "rationale": "Replace access-denied Ambee with observed CAMS modeled concentrations from Open-Meteo. Ninja omitted city defaults to Seattle in native source. Match pollutant units, location, averaging period and time before numerical comparison. Historical Ninja evidence lacks a timestamp/averaging period, so equality and station-measurement equivalence are not approved. Provider AQI scores/standards are excluded.",
+      "limitations": [
+        "Only the listed endpoint capability is supported; equal answers, whole-provider interchangeability and executable adapters are not established.",
+        "Agent review, not independent human validation or the original paper pairing."
+      ],
+      "evidence": {
+        "Air Quality by API-Ninjas": {
+          "metadata_path": "data/tools/Weather/air_quality_by_api_ninjas.json",
+          "metadata_sha256": "2166eac03337ee9ee2b109bec5d8ae3b1d78ccc19e58626ec9ac53de95f560af",
+          "available_apis": [
+            "/v1/airquality"
+          ],
+          "active": true
+        },
+        "Open-Meteo Air Quality": {
+          "metadata_path": "data/tools/Weather/open_meteo_air_quality.json",
+          "metadata_sha256": "0e5ec813d67c090c0dd3329a367df2334d2282bbf817162c43ce514a86f4da65",
+          "available_apis": [
+            "Current Concentrations"
+          ],
+          "active": true
+        }
+      },
+      "approval_scope": "listed_endpoint_capabilities_only",
+      "endpoint_pairs": [
+        {
+          "seen_api": "/v1/airquality",
+          "unseen_api": "Current Concentrations",
+          "argument_mapping": [],
+          "input_bindings": {
+            "seen": {},
+            "unseen": {
+              "latitude": "Resolve native latitude from the requested entity, period and scope; preserve its declared type.",
+              "longitude": "Resolve native longitude from the requested entity, period and scope; preserve its declared type.",
+              "current": "Resolve native current from the requested entity, period and scope; preserve its declared type.",
+              "timezone": "Resolve native timezone from the requested entity, period and scope; preserve its declared type.",
+              "forecast_days": "Resolve native forecast_days from the requested entity, period and scope; preserve its declared type."
+            }
+          },
+          "response_mapping": [
+            {
+              "seen_field": "PM10.concentration",
+              "unseen_field": "current.pm10",
+              "semantics": "PM10 mass concentration in micrograms per cubic metre."
+            },
+            {
+              "seen_field": [
+                "PM2.5",
+                "concentration"
+              ],
+              "unseen_field": "current.pm2_5",
+              "semantics": "PM2.5 mass concentration in micrograms per cubic metre."
+            }
+          ],
+          "coverage_constraints": "Replace access-denied Ambee with observed CAMS modeled concentrations from Open-Meteo. Ninja omitted city defaults to Seattle in native source. Match pollutant units, location, averaging period and time before numerical comparison. Historical Ninja evidence lacks a timestamp/averaging period, so equality and station-measurement equivalence are not approved. Provider AQI scores/standards are excluded.",
+          "evidence_invocations": [
+            "{\"api_name\":\"/v1/airquality\",\"params\":{},\"tool_name\":\"Air Quality by API-Ninjas\"}",
+            "{\"api_name\":\"Current Concentrations\",\"params\":{\"current\":\"pm10,pm2_5,carbon_monoxide,nitrogen_dioxide\",\"forecast_days\":1,\"latitude\":47.6062,\"longitude\":-122.3321,\"timezone\":\"UTC\"},\"tool_name\":\"Open-Meteo Air Quality\"}"
+          ],
+          "evidence": [
+            {
+              "invocation_key": "{\"api_name\":\"/v1/airquality\",\"params\":{},\"tool_name\":\"Air Quality by API-Ninjas\"}",
+              "response_sha256": "247f29002c82eb88d219a42450de5e4b711da70623e71c813d2898c464d38e2f",
+              "source": {
+                "source_path": "data/ToolBench/data/answer/G1_answer/86828_ChatGPT_DFS_woFilter_w2.json",
+                "sha256": "a2016d7e05e1812a29780d5cbd898a3dd5018fbe23211bef405f87b68d563a01",
+                "validation": "upstream_win",
+                "manually_validated": false
+              }
+            },
+            {
+              "invocation_key": "{\"api_name\":\"Current Concentrations\",\"params\":{\"current\":\"pm10,pm2_5,carbon_monoxide,nitrogen_dioxide\",\"forecast_days\":1,\"latitude\":47.6062,\"longitude\":-122.3321,\"timezone\":\"UTC\"},\"tool_name\":\"Open-Meteo Air Quality\"}",
+              "response_sha256": "6a8389ac7ee4638ebb825fcde68e0a0efb7a19e16b62f6025c6d9e48d40270e5",
+              "source": {
+                "method": "GET",
+                "base_url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+                "params": {
+                  "latitude": 47.6062,
+                  "longitude": -122.3321,
+                  "current": "pm10,pm2_5,carbon_monoxide,nitrogen_dioxide",
+                  "timezone": "UTC",
+                  "forecast_days": 1
+                },
+                "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=47.6062&longitude=-122.3321&current=pm10%2Cpm2_5%2Ccarbon_monoxide%2Cnitrogen_dioxide&timezone=UTC&forecast_days=1",
+                "status": 200,
+                "body_sha256": "5d86aa516264a9deac3ddafe3c0f7fc9b27ab9e88bfd779e1d7de560cd2a0eba",
+                "content_type": "application/json; charset=utf-8",
+                "retrieved_at": "2026-11-10T06:39:57.190728+00:00",
+                "validation": "live_public_http",
+                "native_invocation": {
+                  "tool_name": "Open-Meteo Air Quality",
+                  "api_name": "Current Concentrations",
+                  "params": {
+                    "latitude": 47.6062,
+                    "longitude": -122.3321,
+                    "current": "pm10,pm2_5,carbon_monoxide,nitrogen_dioxide",
+                    "timezone": "UTC",
+                    "forecast_days": 1
+                  }
+                },
+                "manually_validated": false,
+                "documentation_url": "https://open-meteo.com/en/docs/air-quality-api"
+              }
+            }
+          ],
+          "executable_adapter": false,
+          "native_default_evidence": [
+            {
+              "path": "data/tools/Weather/air_quality_by_api_ninjas/api.py",
+              "sha256": "b7e549baa2e76fa0d342a536b2c0e699d7d0a0d102c3fb4120a202a46aa13377",
+              "function": "v1_airquality",
+              "defaults": {
+                "city": "Seattle"
+              }
+            }
+          ]
+        }
+      ],
+      "endpoint_review": {
+        "status": "approved",
+        "review_type": "agent_endpoint_evidence_review",
+        "checks": [
+          "native endpoint schemas and input bindings",
+          "nonerror source-backed response fields",
+          "exact snapshot replay",
+          "scope and provider-partition consistency"
+        ],
+        "manually_validated": false
+      },
+      "resolution_review": {
+        "previous_status": "insufficient_evidence",
+        "previous_approved": false,
+        "original_pair": {
+          "seen_tool": "Air Quality by API-Ninjas",
+          "unseen_tool": "Ambee Air Quality"
+        },
+        "original_capability": "air quality by location",
+        "outcome": "replacement_or_narrowed_endpoint_contract",
+        "search_scope": [
+          "WorkflowGeneration recorded successful invocations",
+          "active exact replay snapshot",
+          "public API observations captured 2026-11-10"
+        ],
+        "active_providers": {
+          "seen": true,
+          "unseen": true
+        }
+      },
+      "review_status": "approved"
+    }
+  ],
+  "functional_pair_review": "functional_pair_review.json",
+  "recorded_replay": {
+    "sha256": "902e6eebd50a30a0ee8313ce552ddf8f964a6b2b087fa63bbfae8387e830274a",
+    "splits": {
+      "opt": {
+        "records": 83,
+        "reference_calls": 238,
+        "missing_calls": 0,
+        "fully_covered_records": 83,
+        "incomplete_query_ids": []
+      },
+      "dev": {
+        "records": 33,
+        "reference_calls": 95,
+        "missing_calls": 0,
+        "fully_covered_records": 33,
+        "incomplete_query_ids": []
+      },
+      "test_seen_query": {
+        "records": 50,
+        "reference_calls": 156,
+        "missing_calls": 0,
+        "fully_covered_records": 50,
+        "incomplete_query_ids": []
+      },
+      "test_unseen_tool": {
+        "records": 50,
+        "reference_calls": 124,
+        "missing_calls": 0,
+        "fully_covered_records": 50,
+        "incomplete_query_ids": []
+      }
+    },
+    "all_reference_calls_present": true,
+    "scope": "Reference-call coverage only; generated workflows may invoke different arguments"
+  },
+  "pairing_protocol": "Independent provider holdout with a verified subset of endpoint-capability pairs; unpaired providers are explicitly retained to preserve query scale.",
+  "unpaired_seen_tools": [
+    "Sun Seeker API"
+  ],
+  "unpaired_unseen_tools": []
+}

@@ -1,0 +1,1778 @@
+[
+  {
+    "category_name": "Weather",
+    "tool_name": "AI Weather by Meteosource",
+    "api_name": "alerts",
+    "tool_description": "Accurate hyper-local weather forecasts, powered by our cutting-edge machine learning (ML) models. Historical weather, current weather, weather statistics , and hour-by-hour forecast - all weather data updated in real-time!",
+    "api_description": "**Severe weather alerts** for the USA, Europe, and Canada. **Define your location** using GPS coordinates or `place_id` from `Location` endpoints.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "AI Weather by Meteosource",
+    "api_name": "current",
+    "tool_description": "Accurate hyper-local weather forecasts, powered by our cutting-edge machine learning (ML) models. Historical weather, current weather, weather statistics , and hour-by-hour forecast - all weather data updated in real-time!",
+    "api_description": "**Current weather** conditions based on weather stations around the world.  Updated every 10 minutes. **Define your location** using GPS coordinates or `place_id` from `Location endpoints`.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "AI Weather by Meteosource",
+    "api_name": "daily",
+    "tool_description": "Accurate hyper-local weather forecasts, powered by our cutting-edge machine learning (ML) models. Historical weather, current weather, weather statistics , and hour-by-hour forecast - all weather data updated in real-time!",
+    "api_description": "**Daily weather** forecast for the next 21 days. **Global** data are based on our **AI technology**, which uses many different models. **Define your location** using GPS coordinates or `place_id` from `Location endpoints`.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "AI Weather by Meteosource",
+    "api_name": "find_places",
+    "tool_description": "Accurate hyper-local weather forecasts, powered by our cutting-edge machine learning (ML) models. Historical weather, current weather, weather statistics , and hour-by-hour forecast - all weather data updated in real-time!",
+    "api_description": "**Search places by name** to get **place_id** for the `Weather Forecast Endpoints` and detailed **geographical information** (country, region, elevation, timezone, etc.) for a given location.\n\nThe response can contain multiple places, sorted by relevance. You can then identify the one you want by coordinates, country, region, or type.\n\nUnlike the *find\\_places\\_prefix* endpoint, complete words are required here. You can search for cities, mountains, lakes, countries, etc.",
+    "required_parameters": [
+      {
+        "name": "text",
+        "type": "string",
+        "description": "Place name to search for",
+        "example_value": "fishermans wharf"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "language",
+        "type": "string",
+        "description": "The language the place names. Available languages are:\n\n- `en`: English\n- `es`: Spanish\n- `fr`: French\n- `de`: German\n- `pl`: Polish\n- `cs`: Czech\n",
+        "example_value": "en"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "AI Weather by Meteosource",
+    "api_name": "historical_weather",
+    "tool_description": "Accurate hyper-local weather forecasts, powered by our cutting-edge machine learning (ML) models. Historical weather, current weather, weather statistics , and hour-by-hour forecast - all weather data updated in real-time!",
+    "api_description": "Receive **historical weather** data for a **given day** in the past **8 years**. Define your location using GPS coordinates or `place_id` from `Location endpoints`.",
+    "required_parameters": [
+      {
+        "name": "date",
+        "type": "string",
+        "description": "The UTC day of the data in the past in `YYYY-MM-DD` format.",
+        "example_value": "2021-08-24"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "lat",
+        "type": "string",
+        "description": "Latitude in format 12N, 12.3N, 12.3, or 13S, 13.2S, -13.4. **Alternatively, you can specify the location by parameter `place_id`.**",
+        "example_value": "37.81021"
+      },
+      {
+        "name": "place_id",
+        "type": "string",
+        "description": "Identifier of a place. To obtain the `place_id` for the location you want, please use `Location endpoints`. **Alternatively, you can specify the location by parameters `lat` and `lon`.**"
+      },
+      {
+        "name": "units",
+        "type": "string",
+        "description": "Unit system to be used. The available values are:\n\n- `auto`: Select the system automatically, based on the forecast location.\n- `metric`: Metric (SI) units (`°C`, `mm/h`, `m/s`, `cm`, `km`, `hPa`).\n- `us`: Imperial units (`°F`, `in/h`, `mph`, `in`, `mi`, `",
+        "example_value": "auto"
+      },
+      {
+        "name": "lon",
+        "type": "string",
+        "description": "Longitude in format 12E, 12.3E, 12.3, or 13W, 13.2W, -13.4. **Alternatively, you can specify the location by parameter `place_id`.**",
+        "example_value": "-122.42282"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "AI Weather by Meteosource",
+    "api_name": "hourly",
+    "tool_description": "Accurate hyper-local weather forecasts, powered by our cutting-edge machine learning (ML) models. Historical weather, current weather, weather statistics , and hour-by-hour forecast - all weather data updated in real-time!",
+    "api_description": "**Hourly weather** forecast for the next 5 days. **Global** data are based on our **AI technology**, which uses many different models. **Define your location** using GPS coordinates or `place_id` from `Location endpoints`.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "AI Weather by Meteosource",
+    "api_name": "minutely",
+    "tool_description": "Accurate hyper-local weather forecasts, powered by our cutting-edge machine learning (ML) models. Historical weather, current weather, weather statistics , and hour-by-hour forecast - all weather data updated in real-time!",
+    "api_description": "**Minute-by-minute** precipitation forecast for the next 60 minutes. Updated in **real-time** based on our **AI nowcasting models**. **Define your location** using GPS coordinates or `place_id` from `Location endpoints`.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "AI Weather by Meteosource",
+    "api_name": "nearest_place",
+    "tool_description": "Accurate hyper-local weather forecasts, powered by our cutting-edge machine learning (ML) models. Historical weather, current weather, weather statistics , and hour-by-hour forecast - all weather data updated in real-time!",
+    "api_description": "Use this endpoint to search for the **nearest named place** (village/town/city) from a given GPS coordinates. You will get **place_id** for the `Weather Forecast Endpoints` and detailed **geographical information**.\n\n*Note: If you specify coordinates of a secluded place (e.g. middle of the ocean), the nearest point can be very far from the coordinates.*",
+    "required_parameters": [
+      {
+        "name": "lon",
+        "type": "string",
+        "description": "Longitude in format 12E, 12.3E, 12.3, or 13W, 13.2W, -13.4",
+        "example_value": "-122.42282"
+      },
+      {
+        "name": "lat",
+        "type": "string",
+        "description": "Latitude in format 12N, 12.3N, 12.3, or 13S, 13.2S, -13.4",
+        "example_value": "37.81021"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "language",
+        "type": "string",
+        "description": "The language the place names. Available languages are:\n\n- `en`: English\n- `es`: Spanish\n- `fr`: French\n- `de`: German\n- `pl`: Polish\n- `cs`: Czech\n\n",
+        "example_value": "en"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "AI Weather by Meteosource",
+    "api_name": "weather_statistics",
+    "tool_description": "Accurate hyper-local weather forecasts, powered by our cutting-edge machine learning (ML) models. Historical weather, current weather, weather statistics , and hour-by-hour forecast - all weather data updated in real-time!",
+    "api_description": "Get average weather: **long-term normals** for a given place for the next 30 days. Define your location using GPS coordinates or `place_id` from `Location endpoints`.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Air Quality",
+    "api_name": "Air Quality Forecast",
+    "tool_description": "Retrieve current, forecasted, and historical air quality for any point in the world.",
+    "api_description": "Returns a 3 day (72 hour) air quality forecast for any point in the world given a lat/lon. ",
+    "required_parameters": [
+      {
+        "name": "lat",
+        "type": "number",
+        "description": "Latitude",
+        "example_value": "35.779",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "lon",
+        "type": "number",
+        "description": "Longitude",
+        "example_value": "-78.638",
+        "recorded_declaration_type": "integer"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "hours",
+        "type": "integer",
+        "description": "Limits response forecast hours (default 72). ",
+        "example_value": "72"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Air Quality",
+    "api_name": "Air Quality History",
+    "tool_description": "Retrieve current, forecasted, and historical air quality for any point in the world.",
+    "api_description": "Returns the past 24 hours of air quality observations for any point in the world given a lat/lon.",
+    "required_parameters": [
+      {
+        "name": "lat",
+        "type": "number",
+        "description": "Latitude",
+        "example_value": "35.779",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "lon",
+        "type": "number",
+        "description": "Longitude",
+        "example_value": "-78.638",
+        "recorded_declaration_type": "integer"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Air Quality",
+    "api_name": "Current Air Quality",
+    "tool_description": "Retrieve current, forecasted, and historical air quality for any point in the world.",
+    "api_description": "Retrieves current air quality conditions for any location in the world, given a lat/lon.",
+    "required_parameters": [
+      {
+        "name": "lon",
+        "type": "string",
+        "description": "Longitude",
+        "example_value": "-73.00597"
+      },
+      {
+        "name": "lat",
+        "type": "string",
+        "description": "Latitude",
+        "example_value": "40.71427"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Air Quality API",
+    "api_name": "Air Quality Forecasts",
+    "tool_description": "Retrieve current, forecasted, and extensive measurement data for any city in the world!",
+    "api_description": "Gives hourly air quality forecast for a given city!",
+    "required_parameters": [
+      {
+        "name": "country",
+        "type": "string",
+        "description": "",
+        "example_value": "netherlands"
+      },
+      {
+        "name": "city",
+        "type": "string",
+        "description": "",
+        "example_value": "amsterdam"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "lat",
+        "type": "string",
+        "description": "",
+        "example_value": "52.377956"
+      },
+      {
+        "name": "lon",
+        "type": "string",
+        "description": "",
+        "example_value": "4.897070"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Air Quality API",
+    "api_name": "Air Quality Measurements",
+    "tool_description": "Retrieve current, forecasted, and extensive measurement data for any city in the world!",
+    "api_description": "Gives current air quality measurements per hour for a given city!",
+    "required_parameters": [
+      {
+        "name": "country",
+        "type": "string",
+        "description": "",
+        "example_value": "netherlands"
+      },
+      {
+        "name": "city",
+        "type": "string",
+        "description": "",
+        "example_value": "amsterdam"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "lon",
+        "type": "string",
+        "description": "",
+        "example_value": "4.897070"
+      },
+      {
+        "name": "lat",
+        "type": "string",
+        "description": "",
+        "example_value": "52.377956"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Air Quality API",
+    "api_name": "Current Air Quality",
+    "tool_description": "Retrieve current, forecasted, and extensive measurement data for any city in the world!",
+    "api_description": "Gives back data of current air quality in a specified city!",
+    "required_parameters": [
+      {
+        "name": "country",
+        "type": "string",
+        "description": "",
+        "example_value": "netherlands"
+      },
+      {
+        "name": "city",
+        "type": "string",
+        "description": "",
+        "example_value": "amsterdam"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "lat",
+        "type": "string",
+        "description": "",
+        "example_value": "52.377956"
+      },
+      {
+        "name": "lon",
+        "type": "string",
+        "description": "",
+        "example_value": "4.897070"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Air Quality by API-Ninjas",
+    "api_name": "/v1/airquality",
+    "tool_description": "Get current air quality data for any region. See more info at See more info at https://api-ninjas.com/api/airquality.",
+    "api_description": "API Ninjas Air Quality API endpoint.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Cloud Cast",
+    "api_name": "Get current weather",
+    "tool_description": "Cloudcast is a simple and efficient API built with Node.js and Express, designed to provide real-time weather information for any city in the world. It is able to fetch and deliver current weather conditions including temperature, humidity, wind speed, and other vital meteorological data.",
+    "api_description": "Gets the current weather for the inputted city name",
+    "required_parameters": [
+      {
+        "name": "city",
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Cloud Cast",
+    "api_name": "Get hourly forecast",
+    "tool_description": "Cloudcast is a simple and efficient API built with Node.js and Express, designed to provide real-time weather information for any city in the world. It is able to fetch and deliver current weather conditions including temperature, humidity, wind speed, and other vital meteorological data.",
+    "api_description": "Get the hourly forecast",
+    "required_parameters": [
+      {
+        "name": "city",
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Cloud Cast",
+    "api_name": "Get humidty",
+    "tool_description": "Cloudcast is a simple and efficient API built with Node.js and Express, designed to provide real-time weather information for any city in the world. It is able to fetch and deliver current weather conditions including temperature, humidity, wind speed, and other vital meteorological data.",
+    "api_description": "Get the humidity for the current city",
+    "required_parameters": [
+      {
+        "name": "city",
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Cloud Cast",
+    "api_name": "Get the forecast",
+    "tool_description": "Cloudcast is a simple and efficient API built with Node.js and Express, designed to provide real-time weather information for any city in the world. It is able to fetch and deliver current weather conditions including temperature, humidity, wind speed, and other vital meteorological data.",
+    "api_description": "Get the forecast for the current city",
+    "required_parameters": [
+      {
+        "name": "city",
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Cloud Cast",
+    "api_name": "Get wind speed",
+    "tool_description": "Cloudcast is a simple and efficient API built with Node.js and Express, designed to provide real-time weather information for any city in the world. It is able to fetch and deliver current weather conditions including temperature, humidity, wind speed, and other vital meteorological data.",
+    "api_description": "Get the current wind speed",
+    "required_parameters": [
+      {
+        "name": "city",
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Easy Weather",
+    "api_name": "Current conditions (basic)",
+    "tool_description": "Detailed current conditions, hourly forecasts, daily forecasts, and weather alerts by latitude and longitude in JSON format.",
+    "api_description": "Get (basic) current conditions for the given latitude and longitude.",
+    "required_parameters": [
+      {
+        "name": "longitude",
+        "type": "string",
+        "description": "",
+        "example_value": "-80.13"
+      },
+      {
+        "name": "latitude",
+        "type": "string",
+        "description": "",
+        "example_value": "25.77"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Easy Weather",
+    "api_name": "Daily forecast (5 days)",
+    "tool_description": "Detailed current conditions, hourly forecasts, daily forecasts, and weather alerts by latitude and longitude in JSON format.",
+    "api_description": "Get a 5-day daily forecast for the given latitude and longitude.",
+    "required_parameters": [
+      {
+        "name": "longitude",
+        "type": "string",
+        "description": "",
+        "example_value": "103.86"
+      },
+      {
+        "name": "latitude",
+        "type": "string",
+        "description": "",
+        "example_value": "1.28"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Easy Weather",
+    "api_name": "Hourly forecast (48 hours)",
+    "tool_description": "Detailed current conditions, hourly forecasts, daily forecasts, and weather alerts by latitude and longitude in JSON format.",
+    "api_description": "Get a 48-hour forecast for the given latitude and longitude.",
+    "required_parameters": [
+      {
+        "name": "latitude",
+        "type": "string",
+        "description": "",
+        "example_value": "-22.95"
+      },
+      {
+        "name": "longitude",
+        "type": "string",
+        "description": "",
+        "example_value": "-43.21"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Foreca Weather",
+    "api_name": "Current",
+    "tool_description": "Everything you need to build a weather app",
+    "api_description": "Current weather estimate for location.",
+    "required_parameters": [
+      {
+        "name": "location",
+        "type": "string",
+        "description": "",
+        "example_value": "102643743"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "windunit",
+        "type": "string",
+        "description": "Wind speed unit in response.",
+        "example_value": "MS"
+      },
+      {
+        "name": "alt",
+        "type": "integer",
+        "description": "Altitude (meters)",
+        "example_value": "0"
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "Language (ISO 639-1 codes). Options: de, en, es, fr, it, pl, ru, fi, sv, nl, ko, pt, th, tr, zh, zh_TW (Chinese in Taiwan), zh_CN (Chinese in China). (default en)",
+        "example_value": "en"
+      },
+      {
+        "name": "tz",
+        "type": "string",
+        "description": "Time zone in response (IANA time zone database names)",
+        "example_value": "Europe/London"
+      },
+      {
+        "name": "tempunit",
+        "type": "string",
+        "description": "Temperature unit in response",
+        "example_value": "C"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Foreca Weather",
+    "api_name": "Daily",
+    "tool_description": "Everything you need to build a weather app",
+    "api_description": "Daily forecast.",
+    "required_parameters": [
+      {
+        "name": "location",
+        "type": "string",
+        "description": "",
+        "example_value": "102643743"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "alt",
+        "type": "integer",
+        "description": "Altitude (meters)",
+        "example_value": "0"
+      },
+      {
+        "name": "dataset",
+        "type": "string",
+        "description": "Variable set",
+        "example_value": "full"
+      },
+      {
+        "name": "tempunit",
+        "type": "string",
+        "description": "Temperature unit in response",
+        "example_value": "C"
+      },
+      {
+        "name": "windunit",
+        "type": "string",
+        "description": "Wind speed unit in response.",
+        "example_value": "MS"
+      },
+      {
+        "name": "periods",
+        "type": "integer",
+        "description": "Number of time steps (default 8, maximum 12)",
+        "example_value": "8"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Foreca Weather",
+    "api_name": "Hourly",
+    "tool_description": "Everything you need to build a weather app",
+    "api_description": "Hourly forecast.",
+    "required_parameters": [
+      {
+        "name": "location",
+        "type": "string",
+        "description": "",
+        "example_value": "102643743"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "alt",
+        "type": "integer",
+        "description": "Altitude (meters)",
+        "example_value": "0"
+      },
+      {
+        "name": "history",
+        "type": "boolean",
+        "description": "Whether to include 24 hours of past data.",
+        "example_value": "0"
+      },
+      {
+        "name": "dataset",
+        "type": "string",
+        "description": "Variable set",
+        "example_value": "full"
+      },
+      {
+        "name": "tz",
+        "type": "string",
+        "description": "Time zone in response (IANA time zone database names)",
+        "example_value": "Europe/London"
+      },
+      {
+        "name": "periods",
+        "type": "integer",
+        "description": "Number of time steps (default 8, maximum 12)",
+        "example_value": "8"
+      },
+      {
+        "name": "windunit",
+        "type": "string",
+        "description": "Wind speed unit in response.",
+        "example_value": "MS"
+      },
+      {
+        "name": "tempunit",
+        "type": "string",
+        "description": "Temperature unit in response",
+        "example_value": "C"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Foreca Weather",
+    "api_name": "Latest observations",
+    "tool_description": "Everything you need to build a weather app",
+    "api_description": "Observations from nearby representative weather stations.",
+    "required_parameters": [
+      {
+        "name": "location",
+        "type": "string",
+        "description": "",
+        "example_value": "102643743"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "",
+        "example_value": "en"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Foreca Weather",
+    "api_name": "Location info",
+    "tool_description": "Everything you need to build a weather app",
+    "api_description": "Metadata for location.",
+    "required_parameters": [
+      {
+        "name": "location",
+        "type": "string",
+        "description": "",
+        "example_value": "101275339"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Foreca Weather",
+    "api_name": "Location search",
+    "tool_description": "Everything you need to build a weather app",
+    "api_description": "Search for locations by name.",
+    "required_parameters": [
+      {
+        "name": "query",
+        "type": "string",
+        "description": "",
+        "example_value": "mumbai"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "",
+        "example_value": "en"
+      },
+      {
+        "name": "country",
+        "type": "string",
+        "description": "",
+        "example_value": "in"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Foreca Weather",
+    "api_name": "Nowcast",
+    "tool_description": "Everything you need to build a weather app",
+    "api_description": "3-hour forecast in 15-minute time steps.",
+    "required_parameters": [
+      {
+        "name": "location",
+        "type": "string",
+        "description": "",
+        "example_value": "102643743"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "dataset",
+        "type": "string",
+        "description": "Variable set",
+        "example_value": "full"
+      },
+      {
+        "name": "windunit",
+        "type": "string",
+        "description": "Wind speed unit in response.",
+        "example_value": "MS"
+      },
+      {
+        "name": "tz",
+        "type": "string",
+        "description": "Time zone in response (IANA time zone database names)",
+        "example_value": "Europe/London"
+      },
+      {
+        "name": "tempunit",
+        "type": "string",
+        "description": "Temperature unit in response",
+        "example_value": "C"
+      },
+      {
+        "name": "alt",
+        "type": "integer",
+        "description": "Altitude (meters)",
+        "example_value": "0"
+      },
+      {
+        "name": "periods",
+        "type": "integer",
+        "description": "Number of time steps (default 8, maximum 12)",
+        "example_value": "8"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Foreca Weather",
+    "api_name": "Three-hourly",
+    "tool_description": "Everything you need to build a weather app",
+    "api_description": "A longer three-hourly forecast up to 14 days.",
+    "required_parameters": [
+      {
+        "name": "location",
+        "type": "string",
+        "description": "",
+        "example_value": "102643743"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "history",
+        "type": "boolean",
+        "description": "Whether to include 24 hours of past data.",
+        "example_value": "0"
+      },
+      {
+        "name": "tz",
+        "type": "string",
+        "description": "Time zone in response (IANA time zone database names)",
+        "example_value": "Europe/London"
+      },
+      {
+        "name": "dataset",
+        "type": "string",
+        "description": "Variable set",
+        "example_value": "full"
+      },
+      {
+        "name": "tempunit",
+        "type": "string",
+        "description": "Temperature unit in response",
+        "example_value": "C"
+      },
+      {
+        "name": "alt",
+        "type": "integer",
+        "description": "Altitude (meters)",
+        "example_value": "0"
+      },
+      {
+        "name": "periods",
+        "type": "integer",
+        "description": "Number of time steps (default 8, maximum 12)",
+        "example_value": "8"
+      },
+      {
+        "name": "windunit",
+        "type": "string",
+        "description": "Wind speed unit in response.",
+        "example_value": "MS"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Indonesia Latest Weather and Earthquake",
+    "api_name": "Latest Earthquake",
+    "tool_description": "This API provides Weather forecast data for districts and cities in Indonesia within 3 days and data on earthquake events that occur throughout Indonesia.",
+    "api_description": "Latest Earthquake",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Indonesia Latest Weather and Earthquake",
+    "api_name": "Latest Top 15 Earthquake",
+    "tool_description": "This API provides Weather forecast data for districts and cities in Indonesia within 3 days and data on earthquake events that occur throughout Indonesia.",
+    "api_description": "Latest Top 15 Earthquake",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Indonesia Latest Weather and Earthquake",
+    "api_name": "Latest Top 15 Earthquake (felt by local)",
+    "tool_description": "This API provides Weather forecast data for districts and cities in Indonesia within 3 days and data on earthquake events that occur throughout Indonesia.",
+    "api_description": "Latest Top 15 Earthquake (felt by local)",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Indonesia Latest Weather and Earthquake",
+    "api_name": "Top Cities Weather in Indonesia",
+    "tool_description": "This API provides Weather forecast data for districts and cities in Indonesia within 3 days and data on earthquake events that occur throughout Indonesia.",
+    "api_description": "Top Cities Weather in Indonesia",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Indonesia Latest Weather and Earthquake",
+    "api_name": "Weather Cities in Indonesia filtered by Province (Code)",
+    "tool_description": "This API provides Weather forecast data for districts and cities in Indonesia within 3 days and data on earthquake events that occur throughout Indonesia.",
+    "api_description": "Weather Cities in Indonesia filtered by Province (Code)\n\nHere is the list of Povince Code (kode_bps)\n- 11\tProvinsi Aceh\n- 51\tProvinsi Bali\n- 19\tProvinsi Bangka Belitung\n- 36\tProvinsi Banten\n- 17\tProvinsi Bengkulu\n- 34\tProvinsi DI Yogyakarta\n- 31\tProvinsi DKI Jakarta\n- 75\tProvinsi Gorontalo\n- 15\tProvinsi Jambi\n- 32\tProvinsi Jawa Barat\n- 33\tProvinsi Jawa Tengah\n- 35\tProvinsi Jawa Timur\n- 61\tProvinsi Kalimantan Barat\n- 63\tProvinsi Kalimantan Selatan\n- 62\tProvinsi Kalimantan Tengah\n- 64\tProvinsi Kalimantan Timur\n- 65\tProvinsi Kalimantan Utara\n- 21\tProvinsi Kepulauan Riau\n- 18\tProvinsi Lampung\n- 81\tProvinsi Maluku\n- 82\tProvinsi Maluku Utara\n- 52\tProvinsi Nusa Tenggara Barat\n- 53\tProvinsi Nusa Tenggara Timur\n- 94\tProvinsi Papua\n- 91\tProvinsi Papua Barat\n- 14\tProvinsi Riau\n- 76\tProvinsi Sulawesi Barat\n- 73\tProvinsi Sulawesi Selatan\n- 72\tProvinsi Sulawesi Tengah\n- 74\tProvinsi Sulawesi Tenggara\n- 71\tProvinsi Sulawesi Utara\n- 13\tProvinsi Sumatera Barat\n- 16\tProvinsi Sumatera Selatan\n- 12\tProvinsi Sumatera Utara",
+    "required_parameters": [
+      {
+        "name": "kode_bps",
+        "type": "string",
+        "description": "",
+        "example_value": "11"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Indonesia Most Accurate Weather and Earthquake",
+    "api_name": "Latest earth quake happened on Indonesia BMKG",
+    "tool_description": "Provide most accurate data of Indonesian cities weather and forecast plus latest earthquake alert.\n\nPrakiraan cuaca, suhu udara, kelembapan udara, kecepatan angin, dan arah angin untuk kota-kota besar di 34 provinsi di Indonesia dalam waktu 3 harian dan gempa terbaru dengan format JSON yang lebih ramah.",
+    "api_description": "Latest earth quake happened on Indonesia",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Indonesia Most Accurate Weather and Earthquake",
+    "api_name": "Weather forecast for Indonesian cities BMKG",
+    "tool_description": "Provide most accurate data of Indonesian cities weather and forecast plus latest earthquake alert.\n\nPrakiraan cuaca, suhu udara, kelembapan udara, kecepatan angin, dan arah angin untuk kota-kota besar di 34 provinsi di Indonesia dalam waktu 3 harian dan gempa terbaru dengan format JSON yang lebih ramah.",
+    "api_description": "Weather forecast for Indonesian cities BMKG",
+    "required_parameters": [
+      {
+        "name": "province",
+        "type": "string",
+        "description": "",
+        "example_value": "jawa-timur"
+      },
+      {
+        "name": "city",
+        "type": "string",
+        "description": "",
+        "example_value": "surabaya"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Open-Meteo Air Quality",
+    "api_name": "Current Concentrations",
+    "tool_description": "Read current modeled CAMS pollutant concentrations, their units and time at requested coordinates. Not a monitoring-station measurement or an interchangeable AQI score. Attribution: CAMS ENSEMBLE via Open-Meteo, CC BY 4.0.",
+    "api_description": "Read current modeled CAMS pollutant concentrations, their units and time at requested coordinates. Not a monitoring-station measurement or an interchangeable AQI score. Attribution: CAMS ENSEMBLE via Open-Meteo, CC BY 4.0.",
+    "required_parameters": [
+      {
+        "name": "latitude",
+        "type": "number",
+        "description": "Native latitude parameter; preserve the documented type."
+      },
+      {
+        "name": "longitude",
+        "type": "number",
+        "description": "Native longitude parameter; preserve the documented type."
+      },
+      {
+        "name": "current",
+        "type": "string",
+        "description": "Native current parameter; preserve the documented type."
+      },
+      {
+        "name": "timezone",
+        "type": "string",
+        "description": "Native timezone parameter; preserve the documented type."
+      },
+      {
+        "name": "forecast_days",
+        "type": "integer",
+        "description": "Native forecast_days parameter; preserve the documented type."
+      }
+    ],
+    "optional_parameters": [],
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "method": "GET",
+    "documentation_url": "https://open-meteo.com/en/docs/air-quality-api",
+    "reconstruction_source": "public API observation; exact snapshot replay"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "RapidWeather",
+    "api_name": "By ZIP code",
+    "tool_description": "The proprietary convolutional neural network collects and processes wide range of data sources to cover any location and consider the local nuances of climate.\n\nWe collect and process weather data from different sources such as global and local weather models, satellites, radars and vast network of weather stations.\n\nFor each point on the globe, RapidWeather provides historical, current and forecasted weather data via light-speed APIs.",
+    "api_description": "Please note if country is not specified then the search works for USA as a default.",
+    "required_parameters": [
+      {
+        "name": "zip",
+        "type": "string",
+        "description": "Zip code",
+        "example_value": "94040"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "You can use the **lang **parameter to get the output in your language"
+      },
+      {
+        "name": "units",
+        "type": "string",
+        "description": "Units of measurement. **standard**, **metric **and **imperial **units are available. If you do not use the **units **parameter, **standard **units will be applied by default."
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "RapidWeather",
+    "api_name": "By city ID",
+    "tool_description": "The proprietary convolutional neural network collects and processes wide range of data sources to cover any location and consider the local nuances of climate.\n\nWe collect and process weather data from different sources such as global and local weather models, satellites, radars and vast network of weather stations.\n\nFor each point on the globe, RapidWeather provides historical, current and forecasted weather data via light-speed APIs.",
+    "api_description": "You can make an API call by city ID.\nWe recommend to call API by city ID to get unambiguous result for your city.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "City ID. ",
+        "example_value": "524901"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "units",
+        "type": "string",
+        "description": "Units of measurement. **standard**, **metric **and **imperial **units are available. If you do not use the **units **parameter, **standard **units will be applied by default."
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "You can use the **lang **parameter to get the output in your language"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "RapidWeather",
+    "api_name": "By city name",
+    "tool_description": "The proprietary convolutional neural network collects and processes wide range of data sources to cover any location and consider the local nuances of climate.\n\nWe collect and process weather data from different sources such as global and local weather models, satellites, radars and vast network of weather stations.\n\nFor each point on the globe, RapidWeather provides historical, current and forecasted weather data via light-speed APIs.",
+    "api_description": "You can call by city name or city name, state code and country code. Please note that searching by states available only for the USA locations.",
+    "required_parameters": [
+      {
+        "name": "q",
+        "type": "string",
+        "description": "City name, state code and country code divided by comma, Please, refer to [ISO 3166](https://www.iso.org/obp/ui/#search) for the state codes or country codes.\nYou can specify the parameter not only in English. In this case, the API response should be retur",
+        "example_value": "London,UK"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "units",
+        "type": "string",
+        "description": "Units of measurement. **standard**, **metric **and **imperial **units are available. If you do not use the **units **parameter, **standard **units will be applied by default."
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "You can use the **lang **parameter to get the output in your language"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "RapidWeather",
+    "api_name": "By geographic coordinates",
+    "tool_description": "The proprietary convolutional neural network collects and processes wide range of data sources to cover any location and consider the local nuances of climate.\n\nWe collect and process weather data from different sources such as global and local weather models, satellites, radars and vast network of weather stations.\n\nFor each point on the globe, RapidWeather provides historical, current and forecasted weather data via light-speed APIs.",
+    "api_description": "By geographic coordinates",
+    "required_parameters": [
+      {
+        "name": "lon",
+        "type": "number",
+        "description": "Geographical coordinates (latitude, longitude)",
+        "example_value": "139",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "lat",
+        "type": "number",
+        "description": "Geographical coordinates (latitude, longitude)",
+        "example_value": "35",
+        "recorded_declaration_type": "integer"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "units",
+        "type": "string",
+        "description": "Units of measurement. **standard**, **metric **and **imperial **units are available. If you do not use the **units **parameter, **standard **units will be applied by default."
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "You can use the **lang **parameter to get the output in your language"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "RapidWeather",
+    "api_name": "Call 5 day / 3 hour forecast data - By city ID",
+    "tool_description": "The proprietary convolutional neural network collects and processes wide range of data sources to cover any location and consider the local nuances of climate.\n\nWe collect and process weather data from different sources such as global and local weather models, satellites, radars and vast network of weather stations.\n\nFor each point on the globe, RapidWeather provides historical, current and forecasted weather data via light-speed APIs.",
+    "api_description": "You can search weather forecast for 5 days with data every 3 hours by city ID. We recommend to call API by city ID to get unambiguous result for your city.",
+    "required_parameters": [
+      {
+        "name": "is_id",
+        "type": "integer",
+        "description": "City ID.",
+        "example_value": "524901"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "You can use the **lang **parameter to get the output in your language"
+      },
+      {
+        "name": "cnt",
+        "type": "string",
+        "description": "A number of timestamps, which will be returned in the API response."
+      },
+      {
+        "name": "units",
+        "type": "string",
+        "description": "Units of measurement. **standard**, **metric **and **imperial **units are available. If you do not use the **units **parameter, **standard **units will be applied by default."
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "RapidWeather",
+    "api_name": "Call 5 day / 3 hour forecast data - By geographic coordinates",
+    "tool_description": "The proprietary convolutional neural network collects and processes wide range of data sources to cover any location and consider the local nuances of climate.\n\nWe collect and process weather data from different sources such as global and local weather models, satellites, radars and vast network of weather stations.\n\nFor each point on the globe, RapidWeather provides historical, current and forecasted weather data via light-speed APIs.",
+    "api_description": "You can search weather forecast for 5 days with data every 3 hours by geographic coordinates.",
+    "required_parameters": [
+      {
+        "name": "lon",
+        "type": "number",
+        "description": "Geographical coordinates (latitude, longitude)",
+        "example_value": "139",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "lat",
+        "type": "number",
+        "description": "Geographical coordinates (latitude, longitude)",
+        "example_value": "35",
+        "recorded_declaration_type": "integer"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "units",
+        "type": "string",
+        "description": "Units of measurement. **standard**, **metric **and **imperial **units are available. If you do not use the **units **parameter, **standard **units will be applied by default."
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "You can use the **lang **parameter to get the output in your language."
+      },
+      {
+        "name": "cnt",
+        "type": "integer",
+        "description": "A number of timestamps, which will be returned in the API response."
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "RapidWeather",
+    "api_name": "Cities in circle",
+    "tool_description": "The proprietary convolutional neural network collects and processes wide range of data sources to cover any location and consider the local nuances of climate.\n\nWe collect and process weather data from different sources such as global and local weather models, satellites, radars and vast network of weather stations.\n\nFor each point on the globe, RapidWeather provides historical, current and forecasted weather data via light-speed APIs.",
+    "api_description": "API returns data from cities laid within definite circle that is specified by center point",
+    "required_parameters": [
+      {
+        "name": "lon",
+        "type": "number",
+        "description": "Geographical coordinates (latitude, longitude)",
+        "example_value": "37.5",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "lat",
+        "type": "number",
+        "description": "Geographical coordinates (latitude, longitude)",
+        "example_value": "55.5",
+        "recorded_declaration_type": "integer"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "cnt",
+        "type": "integer",
+        "description": "Number of cities around the point that should be returned. The default number of cities is 5, the maximum is 50."
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "You can use the **lang **parameter to get the output in your language"
+      },
+      {
+        "name": "units",
+        "type": "string",
+        "description": "Units of measurement. **standard**, **metric **and **imperial **units are available. If you do not use the **units **parameter, **standard **units will be applied by default."
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "RapidWeather",
+    "api_name": "Coordinates by zip/post code",
+    "tool_description": "The proprietary convolutional neural network collects and processes wide range of data sources to cover any location and consider the local nuances of climate.\n\nWe collect and process weather data from different sources such as global and local weather models, satellites, radars and vast network of weather stations.\n\nFor each point on the globe, RapidWeather provides historical, current and forecasted weather data via light-speed APIs.",
+    "api_description": "Coordinates by zip/post code",
+    "required_parameters": [
+      {
+        "name": "zip",
+        "type": "string",
+        "description": "Zip/post code and country code divided by comma. Please use ISO 3166 country codes",
+        "example_value": "E14,GB"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "RapidWeather",
+    "api_name": "One Call API",
+    "tool_description": "The proprietary convolutional neural network collects and processes wide range of data sources to cover any location and consider the local nuances of climate.\n\nWe collect and process weather data from different sources such as global and local weather models, satellites, radars and vast network of weather stations.\n\nFor each point on the globe, RapidWeather provides historical, current and forecasted weather data via light-speed APIs.",
+    "api_description": "The One Call API provides the following weather data for any geographical coordinates:\n\n- Current weather\n- Minute forecast for 1 hour\n- Hourly forecast for 48 hours\n- Daily forecast for 7 days\n- National weather alerts\n- Historical weather data for the previous 5 days",
+    "required_parameters": [
+      {
+        "name": "lon",
+        "type": "number",
+        "description": "Geographical coordinates (latitude, longitude)",
+        "example_value": "94.04",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "lat",
+        "type": "number",
+        "description": "Geographical coordinates (latitude, longitude)",
+        "example_value": "33.44",
+        "recorded_declaration_type": "integer"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "lang",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "units",
+        "type": "string",
+        "description": "Units of measurement. **standard**, **metric **and **imperial **units are available. If you do not use the **units **parameter, **standard **units will be applied by default"
+      },
+      {
+        "name": "exclude",
+        "type": "string",
+        "description": "By using this parameter you can exclude some parts of the weather data from the API response. It should be a comma-delimited list (without spaces).\nAvailable values:\n\n- current\n- minutely\n- hourly\n- daily\n- alerts"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "RapidWeather",
+    "api_name": "Reverse geocoding",
+    "tool_description": "The proprietary convolutional neural network collects and processes wide range of data sources to cover any location and consider the local nuances of climate.\n\nWe collect and process weather data from different sources such as global and local weather models, satellites, radars and vast network of weather stations.\n\nFor each point on the globe, RapidWeather provides historical, current and forecasted weather data via light-speed APIs.",
+    "api_description": "Reverse geocoding allows to get name of the location (city name or area name) by using geografical coordinates (lat, lon). The **limit **parameter in the API call allows you to cap how many location names you will see in the API response.",
+    "required_parameters": [
+      {
+        "name": "lat",
+        "type": "number",
+        "description": "Geographical coordinates (latitude, longitude)",
+        "example_value": "51.5098",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "lon",
+        "type": "number",
+        "description": "Geographical coordinates (latitude, longitude)",
+        "example_value": "-0.1180",
+        "recorded_declaration_type": "integer"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "limit",
+        "type": "integer",
+        "description": "Number of the location names in the API response (several results can be returned in the API response)",
+        "example_value": "5"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Sun Seeker API",
+    "api_name": "sunposition",
+    "tool_description": "Get live solar position (azimuth and elevation) with a simple API request for given Latitude and Longitude\n",
+    "api_description": "Parameters:\nlat (float): The latitude of the location for which you want to get the solar position. The value should be between -90 and 90 degrees.\nlon (float): The longitude of the location for which you want to get the solar position. The value should be between -180 and 180 degrees.",
+    "required_parameters": [
+      {
+        "name": "lat",
+        "type": "string",
+        "description": "",
+        "example_value": "37.788022"
+      },
+      {
+        "name": "lon",
+        "type": "string",
+        "description": "",
+        "example_value": "-122.399797"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Sunrise Sunset Times",
+    "api_name": "Get Sunrise and Sunset Times",
+    "tool_description": "Get sunrise and sunset times using date, latitude, and longitude.",
+    "api_description": "Get sunrise and sunset times by date, latitude, and longitude.",
+    "required_parameters": [
+      {
+        "name": "latitude",
+        "type": "number",
+        "description": "",
+        "example_value": "51.5072",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "description": "",
+        "example_value": "2021-10-31"
+      },
+      {
+        "name": "longitude",
+        "type": "number",
+        "description": "",
+        "example_value": "-0.1276",
+        "recorded_declaration_type": "integer"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "timezoneid",
+        "type": "string",
+        "description": "",
+        "example_value": "America/New_York"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Sunrise-Sunset.org",
+    "api_name": "Sun Events",
+    "tool_description": "Return sunrise and sunset event timestamps for latitude, longitude, date and timezone. Preserve offsets; date/time conventions must be aligned. Attribution: sunrise-sunset.org.",
+    "api_description": "Return sunrise and sunset event timestamps for latitude, longitude, date and timezone. Preserve offsets; date/time conventions must be aligned. Attribution: sunrise-sunset.org.",
+    "required_parameters": [
+      {
+        "name": "lat",
+        "type": "number",
+        "description": "Native lat parameter; preserve the documented type."
+      },
+      {
+        "name": "lng",
+        "type": "number",
+        "description": "Native lng parameter; preserve the documented type."
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "description": "Native date parameter; preserve the documented type."
+      },
+      {
+        "name": "tz",
+        "type": "string",
+        "description": "Native tz parameter; preserve the documented type."
+      }
+    ],
+    "optional_parameters": [],
+    "url": "https://api.sunrise-sunset.org/v2",
+    "method": "GET",
+    "documentation_url": "https://sunrise-sunset.org/api",
+    "reconstruction_source": "public API observation; exact snapshot replay"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Weather API - By Any City",
+    "api_name": "Get Weather Updates",
+    "tool_description": "The API provides current weather information for a specific city worldwide. It allows users to retrieve up-to-date information on weather conditions, such as temperature, humidity, wind speed, and precipitation, for a specified location. ",
+    "api_description": "This endpoint get all necessary weather information",
+    "required_parameters": [
+      {
+        "name": "city",
+        "type": "string",
+        "description": "",
+        "example_value": "London"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "Weather by API-Ninjas",
+    "api_name": "/v1/weather",
+    "tool_description": "Get the latest weather data for any region in the world. See more info at https://api-ninjas.com/api/weather.",
+    "api_description": "API Ninjas Weather API endpoint.",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "WeatherAPI.com",
+    "api_name": "Astronomy API",
+    "tool_description": "WeatherAPI.com is a powerful fully managed free weather and geolocation API provider that provides extensive APIs that range from the weather forecast, historical weather, future weather, weather alerts, air quality data, IP lookup, and astronomy through to sports, time zone, and geolocation.",
+    "api_description": "Astronomy API method allows a user to get up to date information for sunrise, sunset, moonrise, moonset, moon phase and illumination in json.",
+    "required_parameters": [
+      {
+        "name": "q",
+        "type": "string",
+        "description": "Query parameter based on which data is sent back. It could be following:\n\nLatitude and Longitude (Decimal degree) e.g: q=48.8567,2.3508\ncity name e.g.: q=Paris\nUS zip e.g.: q=10001\nUK postcode e.g: q=SW1\nCanada postal code e.g: q=G2J\nmetar:<metar code> e.g",
+        "example_value": "London"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "dt",
+        "type": "string",
+        "description": "Date"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "WeatherAPI.com",
+    "api_name": "Forecast Weather API",
+    "tool_description": "WeatherAPI.com is a powerful fully managed free weather and geolocation API provider that provides extensive APIs that range from the weather forecast, historical weather, future weather, weather alerts, air quality data, IP lookup, and astronomy through to sports, time zone, and geolocation.",
+    "api_description": "Forecast weather API method returns upto next 14 day weather forecast and weather alert as json. It contains astronomy data, day weather forecast and hourly interval weather information for a given city.",
+    "required_parameters": [
+      {
+        "name": "q",
+        "type": "string",
+        "description": "Query parameter based on which data is sent back. It could be following:\n\nLatitude and Longitude (Decimal degree) e.g: q=48.8567,2.3508\ncity name e.g.: q=Paris\nUS zip e.g.: q=10001\nUK postcode e.g: q=SW1\nCanada postal code e.g: q=G2J\nmetar:<metar code> e.g",
+        "example_value": "London"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "days",
+        "type": "integer",
+        "description": "Number of days of forecast required.",
+        "example_value": "3"
+      },
+      {
+        "name": "dt",
+        "type": "string",
+        "description": "If passing 'dt', it should be between today and next 10 day in yyyy-MM-dd format."
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "Returns 'condition:text' field in API in the desired language"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "WeatherAPI.com",
+    "api_name": "Realtime Weather API",
+    "tool_description": "WeatherAPI.com is a powerful fully managed free weather and geolocation API provider that provides extensive APIs that range from the weather forecast, historical weather, future weather, weather alerts, air quality data, IP lookup, and astronomy through to sports, time zone, and geolocation.",
+    "api_description": "Current weather or realtime weather API method allows a user to get up to date current weather information in json and xml. The data is returned as a Current Object.",
+    "required_parameters": [
+      {
+        "name": "q",
+        "type": "string",
+        "description": "Query parameter based on which data is sent back. It could be following:  Latitude and Longitude (Decimal degree) e.g: q=48.8567,2.3508 city name e.g.: q=Paris US zip e.g.: q=10001 UK postcode e.g: q=SW1 Canada postal code e.g: q=G2J metar:<metar code> e.g",
+        "example_value": "53.1,-0.13"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "WeatherAPI.com",
+    "api_name": "Search/Autocomplete API",
+    "tool_description": "WeatherAPI.com is a powerful fully managed free weather and geolocation API provider that provides extensive APIs that range from the weather forecast, historical weather, future weather, weather alerts, air quality data, IP lookup, and astronomy through to sports, time zone, and geolocation.",
+    "api_description": "Search or Autocomplete API returns matching cities and towns.",
+    "required_parameters": [
+      {
+        "name": "q",
+        "type": "string",
+        "description": "Query parameter based on which data is sent back. It could be following:\n\nLatitude and Longitude (Decimal degree) e.g: q=48.8567,2.3508\ncity name e.g.: q=Paris\nUS zip e.g.: q=10001\nUK postcode e.g: q=SW1\nCanada postal code e.g: q=G2J\nmetar:<metar code> e.g"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "WeatherAPI.com",
+    "api_name": "Sports API",
+    "tool_description": "WeatherAPI.com is a powerful fully managed free weather and geolocation API provider that provides extensive APIs that range from the weather forecast, historical weather, future weather, weather alerts, air quality data, IP lookup, and astronomy through to sports, time zone, and geolocation.",
+    "api_description": "Sports API method allows a user to get listing of all upcoming sports events for football, cricket and golf in json.",
+    "required_parameters": [
+      {
+        "name": "q",
+        "type": "string",
+        "description": "",
+        "example_value": "London"
+      }
+    ],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "World Weather Online API",
+    "api_name": "Astronomy API",
+    "tool_description": "Free Weather API and Geo API for worldwide locations, hourly weather, 14-day weather, historical weather, and Marine and Ski weather API for developers and businesses in XML and JSON format.",
+    "api_description": "The Astronomy and Lunar API method allows you to access astronomy information for any given date.",
+    "required_parameters": [
+      {
+        "name": "q",
+        "type": "string",
+        "description": "",
+        "example_value": "53,-0.13"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "description": "",
+        "example_value": "2023-05-20"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "format",
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "World Weather Online API",
+    "api_name": "Local Weather API",
+    "tool_description": "Free Weather API and Geo API for worldwide locations, hourly weather, 14-day weather, historical weather, and Marine and Ski weather API for developers and businesses in XML and JSON format.",
+    "api_description": "The Local Weather REST API (also called City and Town Weather API) method allows you to access current weather conditions, the next 14 days of accurate and reliable weather forecast, Air Quality Data, Weather Alerts and Monthly Climate Averages for over 4 million cities and towns worldwide. The Local Weather API returns weather elements such as temperature, precipitation (rainfall), weather description, weather icon, wind speed, etc.",
+    "required_parameters": [
+      {
+        "name": "q",
+        "type": "string",
+        "description": "",
+        "example_value": "40.73,-73"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "tp",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "aqi",
+        "type": "string",
+        "description": "",
+        "example_value": "yes"
+      },
+      {
+        "name": "format",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "",
+        "example_value": "en"
+      },
+      {
+        "name": "alerts",
+        "type": "string",
+        "description": "",
+        "example_value": "no"
+      },
+      {
+        "name": "num_of_days",
+        "type": "integer",
+        "description": "",
+        "example_value": "3"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "World Weather Online API",
+    "api_name": "Marine Weather API",
+    "tool_description": "Free Weather API and Geo API for worldwide locations, hourly weather, 14-day weather, historical weather, and Marine and Ski weather API for developers and businesses in XML and JSON format.",
+    "api_description": "Marine Weather API provides worldwide marine weather forecast and tide data for upto 7-days.",
+    "required_parameters": [
+      {
+        "name": "q",
+        "type": "string",
+        "description": "",
+        "example_value": "49.597, -8.19"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "tp",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "format",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "",
+        "example_value": "en"
+      },
+      {
+        "name": "tide",
+        "type": "string",
+        "description": "",
+        "example_value": "no"
+      },
+      {
+        "name": "num_of_days",
+        "type": "integer",
+        "description": "",
+        "example_value": "1"
+      }
+    ]
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "World Weather Online API",
+    "api_name": "Search API",
+    "tool_description": "Free Weather API and Geo API for worldwide locations, hourly weather, 14-day weather, historical weather, and Marine and Ski weather API for developers and businesses in XML and JSON format.",
+    "api_description": "The Location search API method takes a query value and returns information about the location, including area name, country, latitude/longitude, population, and a URL for the weather information.",
+    "required_parameters": [
+      {
+        "name": "q",
+        "type": "string",
+        "description": "",
+        "example_value": "london"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "format",
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "World Weather Online API",
+    "api_name": "Ski Weather API",
+    "tool_description": "Free Weather API and Geo API for worldwide locations, hourly weather, 14-day weather, historical weather, and Marine and Ski weather API for developers and businesses in XML and JSON format.",
+    "api_description": "Ski Weather API provides worldwide ski and mountain weather forecast for upto 7-days.",
+    "required_parameters": [
+      {
+        "name": "q",
+        "type": "string",
+        "description": "",
+        "example_value": "45.45,6.7"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "tp",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "",
+        "example_value": "en"
+      },
+      {
+        "name": "format",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "num_of_days",
+        "type": "integer",
+        "description": "",
+        "example_value": "1"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "weather forecast 14 days",
+    "api_name": "Get forecastdata by lat/lon",
+    "tool_description": "weather forecast world wide  14 days 6hourly",
+    "api_description": "get forecast for 14 days for the location Lat/Lon",
+    "required_parameters": [
+      {
+        "name": "lat",
+        "type": "number",
+        "description": "Latitude",
+        "example_value": "51.5",
+        "recorded_declaration_type": "integer"
+      },
+      {
+        "name": "lon",
+        "type": "number",
+        "description": "Longitude",
+        "example_value": "-0.6",
+        "recorded_declaration_type": "integer"
+      }
+    ],
+    "optional_parameters": [
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "Language [en,de,nl,fr,pl,gr,it,cn,ru,cz,pt,es]",
+        "example_value": "en"
+      }
+    ],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "weather forecast 14 days",
+    "api_name": "List of all Countries",
+    "tool_description": "weather forecast world wide  14 days 6hourly",
+    "api_description": "List of all Countries",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "weather forecast 14 days",
+    "api_name": "List of cities in one Country",
+    "tool_description": "weather forecast world wide  14 days 6hourly",
+    "api_description": "List of cities in one Country",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  },
+  {
+    "category_name": "Weather",
+    "tool_name": "weather forecast 14 days",
+    "api_name": "Search location by Name or zip code",
+    "tool_description": "weather forecast world wide  14 days 6hourly",
+    "api_description": "Search location by Name or zip code and get the key for the forecast",
+    "required_parameters": [],
+    "optional_parameters": [],
+    "parameter_schema_source": "Recorded argument names; parameter types reconciled with provider metadata and attributable native calls"
+  }
+]

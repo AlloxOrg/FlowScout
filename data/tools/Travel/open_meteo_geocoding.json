@@ -1,0 +1,50 @@
+{
+  "tool_name": "Open-Meteo Geocoding",
+  "tool_description": "Search named places with country filter; return coordinates, administrative context and reported population. Population vintage is not returned; no ranking or synchronized population comparison. GeoNames via Open-Meteo, CC BY 4.0.",
+  "title": "Open-Meteo Geocoding",
+  "home_url": "https://open-meteo.com/en/docs/geocoding-api",
+  "api_list": [
+    {
+      "name": "Search",
+      "api_description": "Search named places with country filter; return coordinates, administrative context and reported population. Population vintage is not returned; no ranking or synchronized population comparison. GeoNames via Open-Meteo, CC BY 4.0.",
+      "required_parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Native name parameter; preserve the documented type."
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "description": "Native count parameter; preserve the documented type."
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "description": "Native language parameter; preserve the documented type."
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "description": "Native format parameter; preserve the documented type."
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "description": "Native countryCode parameter; preserve the documented type."
+        }
+      ],
+      "optional_parameters": [],
+      "url": "https://geocoding-api.open-meteo.com/v1/search",
+      "method": "GET",
+      "documentation_url": "https://open-meteo.com/en/docs/geocoding-api",
+      "reconstruction_source": "public API observation; exact snapshot replay",
+      "description": "Search named places with country filter; return coordinates, administrative context and reported population. Population vintage is not returned; no ranking or synchronized population comparison. GeoNames via Open-Meteo, CC BY 4.0."
+    }
+  ],
+  "provenance": {
+    "kind": "supplementary_public_api",
+    "retrieved_at": "2026-11-10T06:39:52.010721+00:00",
+    "documentation_url": "https://open-meteo.com/en/docs/geocoding-api"
+  }
+}
